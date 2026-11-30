@@ -1,6 +1,6 @@
 # 🎬 Cinéthèque
 
-**Version 2.8.1**
+**Version 2.8.2**
 
 **Ton suivi personnel de films, séries et jeux vidéo, dans l'esprit de Kodi (skin Arctic Fuse 3).**
 Une seule app, sur ton PC et ton téléphone, synchronisée entre les deux. Gratuite, sans pub, sans abonnement, et sans compte à créer chez quelqu'un d'autre : **tes données restent chez toi**.
@@ -11,12 +11,11 @@ Une seule app, sur ton PC et ton téléphone, synchronisée entre les deux. Grat
 
 ---
 
-## Nouveautés de la 2.8.1
+## Nouveautés de la 2.8.2
 
-- **Mes teams, en privé** : la liste de tes teams et de leurs couleurs est rangée dans tes données privées (synchronisées avec ton téléphone), avec un éditeur dans ⚙ Paramètres → Mes teams : nom, type par défaut, dégradé de couleurs, import et export.
-- **La bonne piste audio** : quand le NFO contient plusieurs pistes, l'app prend le débit de celle qui correspond à tes boutons Son (codec, canaux, Atmos/DTS:X) et Langue (VF, VO, VFQ…). La liste des pistes s'affiche pour corriger d'un clic si le NFO est mal étiqueté.
-- **Import du NFO / MediaInfo** : importe le fichier .nfo (ou glisse-le, ou colle le texte) et l'app remplit les détails techniques : nom de la release, type, team, codec, débits et taille. Les supports (qualité, son, langue) restent à choisir toi-même.
-- **Type de release et team** : Remux, 4KLight, HDLight, Encode, WEB-DL, WEBRip, et tes teams favorites en boutons, chacune avec sa couleur.
+- **Réglages privés** : certains réglages personnels des détails techniques restent dans tes données privées (synchronisées avec ton téléphone), avec leur éditeur dans ⚙ Paramètres.
+- **La bonne piste audio** : quand la fiche MediaInfo contient plusieurs pistes, l'app prend le débit de celle qui correspond à tes boutons Son (codec, canaux, Atmos/DTS:X) et Langue (VF, VO…). La liste des pistes s'affiche pour corriger d'un clic.
+- **Import MediaInfo** : importe une fiche MediaInfo (.nfo ou .txt, en glissant le fichier ou en collant le texte) et l'app remplit les détails techniques : codec, débits et taille. Les supports (qualité, son, langue) restent à choisir toi-même.
 - **Diaporama de fanarts** : coche autant de fanarts que tu veux pour un film, une série, un jeu ou une Saga. Ils défilent en fondu sur l'Accueil et dans la fiche, au rythme choisi (30 secondes par défaut, de 10 secondes à 10 minutes).
 - **Jaquettes et logos des jeux avec SteamGridDB** : avec une clé gratuite, chaque jeu reçoit automatiquement une jaquette verticale et un logo, et l'éditeur d'images propose toutes les jaquettes, fanarts et logos de SteamGridDB.
 - **Planning toujours à jour** : un film ou un épisode marqué vu depuis n'importe où (Accueil, fiche, Historique…) quitte aussi le planning. Plus de faux « En retard » ni de faux revisionnage.
@@ -26,7 +25,7 @@ Une seule app, sur ton PC et ton téléphone, synchronisée entre les deux. Grat
 - **Synchro plus sûre** : un appareil resté longtemps sans être ouvert ne peut plus écraser les modifications faites sur l'autre. À l'ouverture, il récupère d'abord la version en ligne.
 - **« Récupérer des données perdues »** (⚙ Paramètres → Synchronisation) : retrouve dans les anciennes versions de ta synchro les steelbooks, plannings et détails techniques disparus, et te propose de les remettre.
 - **Séries : détails techniques par saison** : les débits et le codec notés sur un seul épisode s'appliquent tout seuls aux autres épisodes de la même saison, déjà vus ou cochés ensuite. Une correction suit sur toute la saison ; un épisode où tu as mis d'autres valeurs n'est pas modifié.
-- **Codecs x265 et x264** ajoutés à côté de HEVC et AVC, pour distinguer un réencodage d'un remux.
+- **Codecs x265 et x264** ajoutés à côté de HEVC et AVC, pour noter l'encodeur vidéo utilisé.
 - **Saisie plus simple** : « 58,2 » ou « 58200 » donnent tous les deux « 58,2 Mb/s », et la taille du fichier s'affiche avec son unité (Go pour un film ; pour un épisode, Mo à partir de 100, Go en dessous).
 - **Planning** : un nouvel onglet pour planifier tes prochains visionnages, en liste (par mois et par jour) ou en calendrier. Bouton « C'est vu » en un clic, titres en retard signalés, rangée « Prochainement » sur l'accueil, et les sorties de tes films « À voir » affichées à leur date.
 - **Onglet « Saga »** : l'ancien onglet « Dossiers » change de nom, s'affiche bien mieux sur téléphone, et propose beaucoup plus de fanarts (dont des fanarts sans texte, choisis par défaut).
@@ -145,13 +144,13 @@ Le détail de chaque version est dans l'[Historique des versions](#historique-de
   - **le lecteur** : Shield, Ugoos, Zidoo, Dune HD, Apple TV, Fire TV Stick, Chromecast / Google TV, Xbox, PlayStation, lecteur Blu-ray 4K… ;
   - **la qualité** : SD, 720p, 1080p, 1080p HDR10, 4K, 4K HDR10, 4K HDR10+, 4K Dolby Vision, HDR. **IMAX, Open Matte, DCP et 3D** se cumulent avec la qualité (un clic les active, un autre les retire) ;
   - **l'écran** : TV, vidéoprojecteur, IMAX, Dolby Cinema, 4DX, 3D… (au cinéma, la source « Cinéma » suffit pour une salle classique) ;
-  - **le son**, composé comme dans un nom de release : codec (DDP, TrueHD, DTS-HD MA, LPCM…), canaux (2.0, 5.1, 7.1), son immersif (Dolby Atmos ou DTS:X) et source de la piste (LD, VHS, CD-ROM). Ça donne par exemple « DDP 5.1 Atmos » ou « DTS:X 7.1 » ;
+  - **le son**, composé comme sur une fiche technique : codec (DDP, TrueHD, DTS-HD MA, LPCM…), canaux (2.0, 5.1, 7.1), son immersif (Dolby Atmos ou DTS:X) et source de la piste (LD, VHS, CD-ROM). Ça donne par exemple « DDP 5.1 Atmos » ou « DTS:X 7.1 » ;
   - **la langue** : VF, VO, VOSTFR ;
   - en option, les **détails techniques** (section repliée) : débit vidéo, débit audio (avec des raccourcis 448, 640, 768, 1 024 et 1 509 kb/s), codec vidéo (HEVC, AVC, x265, x264, AV1, VC-1, MPEG-2) et taille du fichier. Tu tapes juste le nombre, en kb/s ou en Mb/s : « 58,3 » et « 58300 » donnent tous les deux « 58,3 Mb/s ». L'unité s'affiche comme dans MediaInfo, en kb/s jusqu'à 10 000 puis en Mb/s. La taille se tape aussi sans unité : pour un film, c'est en Go (« 61,7 » → « 61,7 Go », « 120 » → « 120 Go ») ; pour un épisode, un nombre à partir de 100 est en Mo (« 850 » → « 850 Mo »), en dessous en Go (« 2,3 » → « 2,3 Go »), et 1 000 Mo ou plus s'affichent en Go (« 1500 » → « 1,5 Go »). Une lettre après le nombre force l'unité (« 850m », « 2g », « 1,2t »), et l'aperçu sous la case montre ce qui a été compris. Pour une série, les débits et le codec notés sur un épisode s'appliquent tout seuls aux autres épisodes de la même saison, déjà vus ou cochés ensuite (la taille reste propre à chaque épisode). Un épisode où tu as mis d'autres valeurs n'est pas modifié.
-  - dans ces mêmes détails : le **nom complet de la release**, le **type** (Remux, 4KLight, HDLight, Encode, WEB-DL, WEBRip) et la **team**. Tes teams favorites s'affichent en boutons, chacune avec sa couleur (dégradé de 1 à 4 couleurs). Elles se gèrent dans **⚙ Paramètres → Mes teams** : ajouter, renommer, choisir le type par défaut et les couleurs, importer ou exporter la liste. Cette liste est rangée dans tes données privées, synchronisées avec ton téléphone : elle n'apparaît pas dans l'app publiée. « Autre team… » en ajoute une à la volée. Coller un nom de release remplit tout seul le type, la team et le codec.
-  - **Importer un NFO** : bouton « Importer un NFO », glisser-déposer du fichier sur PC, ou « Coller un NFO » pour coller le texte de MediaInfo (anglais ou français). L'app lit le nom de la release, le type, la team, le codec vidéo (x265/x264 repérés dans la bibliothèque d'encodage), les débits vidéo et audio (piste audio principale) et la taille. Les boutons de supports (qualité d'image, son, langue…) ne sont pas touchés : tu les choisis toujours toi-même. Tu vérifies, puis tu enregistres.
-  - **plusieurs pistes audio** : l'app lit toutes les pistes du NFO et prend le débit de celle qui correspond à tes boutons **Son** (codec, canaux, Atmos ou DTS:X) et **Langue** (VF → piste française, de préférence VFF ; VO → piste originale ; une langue perso « VFQ » → piste canadienne). Choisis tes boutons avant ou après l'import : si tu en changes un ensuite, la piste suit. La liste « Piste audio regardée » (par exemple « VFF · TrueHD 7.1 Atmos · 3 090 kb/s ») permet de corriger d'un clic quand le NFO est mal étiqueté. Cette liste sert seulement à choisir le débit : elle n'est pas enregistrée. Le fichier est lu sur ton appareil, rien n'est envoyé.
-  - pour une série, le type et la team suivent eux aussi toute la saison.
+  - dans ces mêmes détails : le **nom du fichier** et quelques **étiquettes perso**, gérées dans ⚙ Paramètres et rangées dans tes données privées (synchronisées avec ton téléphone, jamais dans l'app publiée).
+  - **Importer une fiche MediaInfo** : bouton « Importer », glisser-déposer du fichier sur PC, ou « Coller » pour coller le texte de MediaInfo (anglais ou français). L'app lit le nom du fichier, le codec vidéo (x265/x264 repérés dans la bibliothèque d'encodage), les débits vidéo et audio et la taille. Les boutons de supports (qualité d'image, son, langue…) ne sont pas touchés : tu les choisis toujours toi-même. Tu vérifies, puis tu enregistres.
+  - **plusieurs pistes audio** : l'app lit toutes les pistes de la fiche et prend le débit de celle qui correspond à tes boutons **Son** (codec, canaux, Atmos ou DTS:X) et **Langue** (VF → piste française ; VO → piste originale ; une langue perso « VFQ » → piste canadienne). Si tu changes un bouton ensuite, la piste suit. La liste « Piste audio regardée » (par exemple « VF · TrueHD 7.1 Atmos · 3 090 kb/s ») permet de corriger d'un clic. Elle sert seulement à choisir le débit et n'est pas enregistrée. Le fichier est lu sur ton appareil, rien n'est envoyé.
+  - pour une série, ces réglages suivent eux aussi toute la saison.
 
   Chaque liste a un bouton « + Autre » pour ajouter tes propres choix. La fenêtre est **pré-remplie avec ton dernier support**.
 - Les épisodes de séries sont enregistrés automatiquement, sans fenêtre.
@@ -169,7 +168,7 @@ Le détail de chaque version est dans l'[Historique des versions](#historique-de
 *L'historique : statistiques, calendrier de l'année, supports et frise des visionnages.*
 
 ![Fenêtre de visionnage](captures/08-visionnage.webp)
-*La fenêtre de visionnage : date, source, qualité, écran, son façon release et langue.*
+*La fenêtre de visionnage : date, source, qualité, écran, son et langue.*
 
 ### Jeux vidéo
 - Les jeux s'ajoutent par une recherche dans une base de plus de 500 000 jeux (RAWG), ou manuellement.
@@ -382,13 +381,14 @@ Les numéros suivent la convention **MAJEUR.MINEUR.CORRECTIF** : une nouveauté 
 
 | Version | Contenu |
 |---|---|
-| **2.8.1** | Le fichier de teams s'importe aussi depuis « Sauvegarde → Importer » |
-| 2.8.0 | Teams privées : liste et couleurs dans tes données, éditeur dans les paramètres |
-| 2.7.1 | Boutons des teams sans pastille de couleur (la couleur apparaît à la sélection) |
-| 2.7.0 | NFO à plusieurs pistes audio : débit de la piste qui correspond aux boutons Son et Langue, liste des pistes pour corriger |
-| 2.6.2 | Nouvelle team avec sa couleur |
-| 2.6.1 | Le NFO ne remplit plus que les détails techniques ; diaporama à 30 s par défaut, réglable dans l'éditeur d'images, fondu plus lent |
-| 2.6.0 | Import NFO / MediaInfo, type de release, teams colorées, nom de la release |
+| **2.8.2** | Textes du guide simplifiés ; détails techniques plus sobres pour un nouvel utilisateur |
+| 2.8.1 | Correction de l'import d'un fichier de réglages depuis « Sauvegarde → Importer » |
+| 2.8.0 | Réglages privés des détails techniques, avec leur éditeur dans les paramètres |
+| 2.7.1 | Boutons plus sobres dans les détails techniques |
+| 2.7.0 | Fiche MediaInfo à plusieurs pistes audio : débit de la piste qui correspond aux boutons Son et Langue, liste des pistes pour corriger |
+| 2.6.2 | Petite correction de couleurs |
+| 2.6.1 | L'import MediaInfo ne remplit plus que les détails techniques ; diaporama à 30 s par défaut, réglable dans l'éditeur d'images, fondu plus lent |
+| 2.6.0 | Import d'une fiche MediaInfo dans les détails techniques |
 | 2.5.0 | Diaporama de fanarts en fondu (films, séries, jeux, Sagas), rythme réglable |
 | 2.4.0 | Jaquettes, fanarts et logos des jeux avec SteamGridDB (automatiques et au choix) ; un visionnage noté depuis n'importe où retire le planning correspondant ; bouton « Prévu… » de la fiche sur deux lignes ; mentions TMDB et raccourcis affichés seulement sur l'Accueil, textes d'aide retirés des pages |
 | 2.3.0 | Planning : bloc de plusieurs épisodes le même jour, bouton « Décaler la suite » et décalage des épisodes suivants |
