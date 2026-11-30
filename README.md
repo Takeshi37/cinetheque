@@ -1,6 +1,6 @@
 # 🎬 Cinéthèque
 
-**Version 2.8.2**
+**Version 2.8.3**
 
 **Ton suivi personnel de films, séries et jeux vidéo, dans l'esprit de Kodi (skin Arctic Fuse 3).**
 Une seule app, sur ton PC et ton téléphone, synchronisée entre les deux. Gratuite, sans pub, sans abonnement, et sans compte à créer chez quelqu'un d'autre : **tes données restent chez toi**.
@@ -11,7 +11,7 @@ Une seule app, sur ton PC et ton téléphone, synchronisée entre les deux. Grat
 
 ---
 
-## Nouveautés de la 2.8.2
+## Nouveautés de la 2.8.3
 
 - **Réglages privés** : certains réglages personnels des détails techniques restent dans tes données privées (synchronisées avec ton téléphone), avec leur éditeur dans ⚙ Paramètres.
 - **La bonne piste audio** : quand la fiche MediaInfo contient plusieurs pistes, l'app prend le débit de celle qui correspond à tes boutons Son (codec, canaux, Atmos/DTS:X) et Langue (VF, VO…). La liste des pistes s'affiche pour corriger d'un clic.
@@ -71,7 +71,10 @@ Le détail de chaque version est dans l'[Historique des versions](#historique-de
 - Le bouton **« Au hasard »** (le dé) tire un film de ta liste « À voir » quand tu n'arrives pas à choisir.
 
 ![Rangées de l'accueil](captures/02-accueil-rangees.webp)
-*Les rangées de l'accueil : ajoutés récemment, tes genres, soirée courte…*
+*Les rangées de l'accueil : en cours, prochainement (le planning), ta file d'attente numérotée…*
+
+![Sagas et genres sur l'accueil](captures/02b-accueil-sagas.webp)
+*… puis tes sagas, les ajouts récents et une rangée par genre.*
 
 ### Ajouter des films et des séries
 - Il y a trois façons d'ajouter un titre :
@@ -81,8 +84,8 @@ Le détail de chaque version est dans l'[Historique des versions](#historique-de
 - Les jaquettes, fanarts, logos, le résumé (en français), le casting, la bande-annonce, la durée et la note sont récupérés automatiquement.
 - Tu peux ajouter un titre en « À voir » ou en « Déjà vu », et le ranger directement dans un dossier.
 
-![Liste À voir](captures/03-liste-a-voir.webp)
-*La liste « À voir », numérotée comme une file d'attente, avec filtres et tri.*
+![Liste des films vus](captures/03-liste.webp)
+*Une liste (ici « Vus ») : recherche, genres, tri, dossiers, films ou séries, jaquettes ou fanarts.*
 
 ### La fiche d'un titre
 - La fiche affiche une bannière avec le logo, le résumé, le réalisateur (ou le créateur pour une série), le **directeur de la photo**, le **compositeur**, la date de sortie, la durée, le pays et la note.
@@ -97,7 +100,10 @@ Le détail de chaque version est dans l'[Historique des versions](#historique-de
 - Les fiches ajoutées avant la 2.0.0 récupèrent toutes seules le directeur de la photo et le compositeur à leur première ouverture.
 
 ![Fiche d'un film](captures/04-fiche-film.webp)
-*La fiche d'un film : logo, résumé, infos, statut, note et notes perso.*
+*La fiche d'un film : logo, résumé, réalisation, directeur de la photo, musique, statut, note, steelbook.*
+
+![Fiche d'une série](captures/04b-fiche-serie.webp)
+*La fiche d'une série : création, musique, épisodes vus, et le bouton du planning (« Prévu aujourd'hui · S02E09 »).*
 
 ### Séries : saison par saison, épisode par épisode
 - Chaque saison peut se déplier. Tu y trouves la liste des épisodes avec leur image, leur titre, leur date et leur résumé, et une case à cocher pour chacun.
@@ -109,6 +115,9 @@ Le détail de chaque version est dans l'[Historique des versions](#historique-de
   - elle passe en « Vu » quand tu es à jour ;
   - elle repasse en « En cours » quand de nouveaux épisodes sortent.
 - Sur l'accueil, le bouton **« Marquer S02E05 vu »** te permet d'avancer sans ouvrir la fiche.
+
+![Saisons et épisodes](captures/13-episodes.webp)
+*Les saisons et épisodes d'une série : progression, prochain épisode, « Saison vue », image et résumé de chaque épisode.*
 
 ### Saga
 - L'onglet **Saga** regroupe tes sagas officielles et tes dossiers perso.
@@ -136,6 +145,12 @@ Le détail de chaque version est dans l'[Historique des versions](#historique-de
 - Un épisode coché vu depuis la fiche de la série quitte aussi le planning tout seul. De même, un film marqué vu depuis l'Accueil, sa fiche ou l'Historique quitte le planning (s'il était prévu au plus tard deux jours après la date du visionnage ; un revisionnage prévu plus loin reste en place).
 - Un titre dont la date est passée sans avoir été vu apparaît dans **« En retard »**, en orange.
 - Les films « À voir » qui ne sont **pas encore sortis** apparaissent automatiquement à leur date de sortie TMDB, avec un contour en pointillés.
+
+![Planning en liste](captures/11-planning-liste.webp)
+*Le planning en liste : par mois et par jour, avec l'heure, l'épisode et le support prévus.*
+
+![Planning en calendrier](captures/12-planning-calendrier.webp)
+*Le planning en calendrier : une mini-jaquette par visionnage prévu, les sorties en pointillés.*
 
 ### Historique de visionnage
 - Quand tu marques un film comme vu, une petite fenêtre te demande :
@@ -187,7 +202,7 @@ Le détail de chaque version est dans l'[Historique des versions](#historique-de
 - **Diaporama** : dans l'onglet Fanart, le petit **＋** en haut à gauche de chaque image l'ajoute au diaporama (sans limite de nombre). Les fanarts choisis sont numérotés, le fanart principal compris, et défilent en fondu sur l'Accueil et en haut de la fiche. Le rythme (30 secondes par défaut) se choisit directement dans la ligne « Diaporama » de l'éditeur, ou dans **⚙ Paramètres → Défilement des fanarts** : 10, 20, 30 ou 45 secondes, 1, 2, 5 ou 10 minutes, ou jamais. Le fondu entre deux fanarts dure un peu plus de 2 secondes. « Retirer le diaporama » enlève tous les fanarts du diaporama de ce titre (le fanart principal reste). Le défilement se met en pause quand l'app n'est pas affichée, et ne demande quasiment rien à l'appareil.
 
 ![Éditeur d'images](captures/05-editeur-images.webp)
-*L'éditeur d'images : toutes les jaquettes, fanarts et logos de TMDB, filtrables par langue.*
+*L'éditeur d'images : toutes les jaquettes, fanarts et logos, filtrables par langue, et le diaporama (fanarts numérotés, rythme réglable).*
 
 ### Une vraie app, synchronisée
 - Tu l'installes sur ton **téléphone** et ton **PC** avec une icône, et elle s'ouvre en plein écran.
@@ -196,6 +211,9 @@ Le détail de chaque version est dans l'[Historique des versions](#historique-de
   - orange : un envoi est en attente ;
   - rouge : il y a un problème.
 - Les images déjà vues sont gardées en mémoire, et l'app s'ouvre même sans connexion.
+
+![Sur téléphone](captures/14-telephone.webp)
+*Sur téléphone : accueil, historique, planning en liste et en calendrier, fiche d'un film.*
 
 ---
 
@@ -241,7 +259,7 @@ Tes données sont gardées dans ton propre compte GitHub, gratuit, dans un espac
 > Le bouton « Créer ma propre copie sur mon GitHub » ne sert pas pour utiliser l'app. Il te donne ta propre adresse, indépendante de celle qu'on t'a envoyée (voir [Problèmes fréquents](#problèmes-fréquents)).
 
 ![Paramètres](captures/10-parametres.webp)
-*Les paramètres : clés API, synchronisation GitHub et application en ligne.*
+*Les paramètres : clés API (masquées), synchronisation GitHub, récupération des données et application en ligne.*
 
 ---
 
@@ -381,7 +399,8 @@ Les numéros suivent la convention **MAJEUR.MINEUR.CORRECTIF** : une nouveauté 
 
 | Version | Contenu |
 |---|---|
-| **2.8.2** | Textes du guide simplifiés ; détails techniques plus sobres pour un nouvel utilisateur |
+| **2.8.3** | Nouvelles captures d'écran (PC et téléphone) et bouton « Envoyer des captures » ; les réglages privés passent aussi au téléphone quand un ancien appareil les avait oubliés |
+| 2.8.2 | Textes du guide simplifiés ; détails techniques plus sobres pour un nouvel utilisateur |
 | 2.8.1 | Correction de l'import d'un fichier de réglages depuis « Sauvegarde → Importer » |
 | 2.8.0 | Réglages privés des détails techniques, avec leur éditeur dans les paramètres |
 | 2.7.1 | Boutons plus sobres dans les détails techniques |
