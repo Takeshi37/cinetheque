@@ -923,7 +923,7 @@ https://www.imdb.com/title/tt0110912/"></textarea>
 <div class="modal" id="mSettings">
   <div class="dialog">
     <button class="icon-btn close" data-close=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
-    <div class="dlg-head"><h2>Paramètres</h2><span class="app-ver" title="Version de Cinéthèque">Version 2.8.2</span></div>
+    <div class="dlg-head"><h2>Paramètres</h2><span class="app-ver" title="Version de Cinéthèque">Version 2.8.3</span></div>
     <div class="dlg-body">
       <label class="lbl">Clé API TMDB (v3) ou jeton d'accès en lecture (v4)</label>
       <div class="row-flex">
@@ -6535,13 +6535,14 @@ function applyRemote(d){
   try{
     films = d.films || []; folders = d.folders || []; logs = d.history || []; games = d.games || [];
     const keep = settings.sync;
-    if(d.settings) SYNC_SET_KEYS.forEach(k => { if(d.settings[k] !== undefined) settings[k] = d.settings[k]; });
+    if(d.settings) SYNC_SET_KEYS.forEach(k => { if(d.settings[k] !== undefined && !(isEmptyVal(d.settings[k]) && !isEmptyVal(settings[k]))) settings[k] = d.settings[k]; });
     settings.sync = keep;
     save(); saveFolders(); saveLogs(); saveGames();
     migrateData();
   } finally { applyingRemote = false; }
   S().base = d.rev || Date.now(); S().dirty = false; saveSyncMeta();
   if(!bootDone) bootApplied = true;
+  if(settingsMissingOnline(d)) setTimeout(() => { S().dirty = true; S().changedAt = Date.now(); saveSyncMeta(); syncNow(); }, 500);
   if(!$$('.modal.open').length) render(true); else updateCounts();
 }
 function scheduleSync(){
@@ -6554,6 +6555,8 @@ function scheduleSync(){
   clearTimeout(syncTimer);
   syncTimer = setTimeout(() => syncNow(), 2500);
 }
+const isEmptyVal = v => v === undefined || v === null || (Array.isArray(v) && !v.length);
+const settingsMissingOnline = remote => SYNC_SET_KEYS.some(k => !isEmptyVal(settings[k]) && isEmptyVal((remote.settings || {})[k]));
 async function syncNow(manual){
   if(!syncOn()) return;
   if(syncBusy){ syncAgain = true; return; }
@@ -6567,6 +6570,8 @@ async function syncNow(manual){
       if(s.dirty && (s.changedAt || 0) > rrev) await pushRemote();
       else { applyRemote(remote); if(!manual) toast('Mis à jour depuis ton autre appareil', 'ok'); }
     } else if(s.dirty || !remote){ await pushRemote(); }
+    // Un réglage présent ici mais absent en ligne (envoyé par une ancienne version de l'app) : on le renvoie
+    else if(remote && settingsMissingOnline(remote)){ await pushRemote(); }
     S().last = Date.now(); saveSyncMeta(); syncErr = '';
     setSyncUI('ok');
     if(manual) toast('Synchronisation terminée ✓', 'ok');
@@ -6684,7 +6689,7 @@ self.addEventListener('fetch', e => {
 });`;
 const README_MD = `# 🎬 Cinéthèque
 
-**Version 2.8.2**
+**Version 2.8.3**
 
 **Ton suivi personnel de films, séries et jeux vidéo, dans l'esprit de Kodi (skin Arctic Fuse 3).**
 Une seule app, sur ton PC et ton téléphone, synchronisée entre les deux. Gratuite, sans pub, sans abonnement, et sans compte à créer chez quelqu'un d'autre : **tes données restent chez toi**.
@@ -6695,7 +6700,7 @@ Une seule app, sur ton PC et ton téléphone, synchronisée entre les deux. Grat
 
 ---
 
-## Nouveautés de la 2.8.2
+## Nouveautés de la 2.8.3
 
 - **Réglages privés** : certains réglages personnels des détails techniques restent dans tes données privées (synchronisées avec ton téléphone), avec leur éditeur dans ⚙ Paramètres.
 - **La bonne piste audio** : quand la fiche MediaInfo contient plusieurs pistes, l'app prend le débit de celle qui correspond à tes boutons Son (codec, canaux, Atmos/DTS:X) et Langue (VF, VO…). La liste des pistes s'affiche pour corriger d'un clic.
@@ -6755,7 +6760,10 @@ Le détail de chaque version est dans l'[Historique des versions](#historique-de
 - Le bouton **« Au hasard »** (le dé) tire un film de ta liste « À voir » quand tu n'arrives pas à choisir.
 
 ![Rangées de l'accueil](captures/02-accueil-rangees.webp)
-*Les rangées de l'accueil : ajoutés récemment, tes genres, soirée courte…*
+*Les rangées de l'accueil : en cours, prochainement (le planning), ta file d'attente numérotée…*
+
+![Sagas et genres sur l'accueil](captures/02b-accueil-sagas.webp)
+*… puis tes sagas, les ajouts récents et une rangée par genre.*
 
 ### Ajouter des films et des séries
 - Il y a trois façons d'ajouter un titre :
@@ -6765,8 +6773,8 @@ Le détail de chaque version est dans l'[Historique des versions](#historique-de
 - Les jaquettes, fanarts, logos, le résumé (en français), le casting, la bande-annonce, la durée et la note sont récupérés automatiquement.
 - Tu peux ajouter un titre en « À voir » ou en « Déjà vu », et le ranger directement dans un dossier.
 
-![Liste À voir](captures/03-liste-a-voir.webp)
-*La liste « À voir », numérotée comme une file d'attente, avec filtres et tri.*
+![Liste des films vus](captures/03-liste.webp)
+*Une liste (ici « Vus ») : recherche, genres, tri, dossiers, films ou séries, jaquettes ou fanarts.*
 
 ### La fiche d'un titre
 - La fiche affiche une bannière avec le logo, le résumé, le réalisateur (ou le créateur pour une série), le **directeur de la photo**, le **compositeur**, la date de sortie, la durée, le pays et la note.
@@ -6781,7 +6789,10 @@ Le détail de chaque version est dans l'[Historique des versions](#historique-de
 - Les fiches ajoutées avant la 2.0.0 récupèrent toutes seules le directeur de la photo et le compositeur à leur première ouverture.
 
 ![Fiche d'un film](captures/04-fiche-film.webp)
-*La fiche d'un film : logo, résumé, infos, statut, note et notes perso.*
+*La fiche d'un film : logo, résumé, réalisation, directeur de la photo, musique, statut, note, steelbook.*
+
+![Fiche d'une série](captures/04b-fiche-serie.webp)
+*La fiche d'une série : création, musique, épisodes vus, et le bouton du planning (« Prévu aujourd'hui · S02E09 »).*
 
 ### Séries : saison par saison, épisode par épisode
 - Chaque saison peut se déplier. Tu y trouves la liste des épisodes avec leur image, leur titre, leur date et leur résumé, et une case à cocher pour chacun.
@@ -6793,6 +6804,9 @@ Le détail de chaque version est dans l'[Historique des versions](#historique-de
   - elle passe en « Vu » quand tu es à jour ;
   - elle repasse en « En cours » quand de nouveaux épisodes sortent.
 - Sur l'accueil, le bouton **« Marquer S02E05 vu »** te permet d'avancer sans ouvrir la fiche.
+
+![Saisons et épisodes](captures/13-episodes.webp)
+*Les saisons et épisodes d'une série : progression, prochain épisode, « Saison vue », image et résumé de chaque épisode.*
 
 ### Saga
 - L'onglet **Saga** regroupe tes sagas officielles et tes dossiers perso.
@@ -6820,6 +6834,12 @@ Le détail de chaque version est dans l'[Historique des versions](#historique-de
 - Un épisode coché vu depuis la fiche de la série quitte aussi le planning tout seul. De même, un film marqué vu depuis l'Accueil, sa fiche ou l'Historique quitte le planning (s'il était prévu au plus tard deux jours après la date du visionnage ; un revisionnage prévu plus loin reste en place).
 - Un titre dont la date est passée sans avoir été vu apparaît dans **« En retard »**, en orange.
 - Les films « À voir » qui ne sont **pas encore sortis** apparaissent automatiquement à leur date de sortie TMDB, avec un contour en pointillés.
+
+![Planning en liste](captures/11-planning-liste.webp)
+*Le planning en liste : par mois et par jour, avec l'heure, l'épisode et le support prévus.*
+
+![Planning en calendrier](captures/12-planning-calendrier.webp)
+*Le planning en calendrier : une mini-jaquette par visionnage prévu, les sorties en pointillés.*
 
 ### Historique de visionnage
 - Quand tu marques un film comme vu, une petite fenêtre te demande :
@@ -6871,7 +6891,7 @@ Le détail de chaque version est dans l'[Historique des versions](#historique-de
 - **Diaporama** : dans l'onglet Fanart, le petit **＋** en haut à gauche de chaque image l'ajoute au diaporama (sans limite de nombre). Les fanarts choisis sont numérotés, le fanart principal compris, et défilent en fondu sur l'Accueil et en haut de la fiche. Le rythme (30 secondes par défaut) se choisit directement dans la ligne « Diaporama » de l'éditeur, ou dans **⚙ Paramètres → Défilement des fanarts** : 10, 20, 30 ou 45 secondes, 1, 2, 5 ou 10 minutes, ou jamais. Le fondu entre deux fanarts dure un peu plus de 2 secondes. « Retirer le diaporama » enlève tous les fanarts du diaporama de ce titre (le fanart principal reste). Le défilement se met en pause quand l'app n'est pas affichée, et ne demande quasiment rien à l'appareil.
 
 ![Éditeur d'images](captures/05-editeur-images.webp)
-*L'éditeur d'images : toutes les jaquettes, fanarts et logos de TMDB, filtrables par langue.*
+*L'éditeur d'images : toutes les jaquettes, fanarts et logos, filtrables par langue, et le diaporama (fanarts numérotés, rythme réglable).*
 
 ### Une vraie app, synchronisée
 - Tu l'installes sur ton **téléphone** et ton **PC** avec une icône, et elle s'ouvre en plein écran.
@@ -6880,6 +6900,9 @@ Le détail de chaque version est dans l'[Historique des versions](#historique-de
   - orange : un envoi est en attente ;
   - rouge : il y a un problème.
 - Les images déjà vues sont gardées en mémoire, et l'app s'ouvre même sans connexion.
+
+![Sur téléphone](captures/14-telephone.webp)
+*Sur téléphone : accueil, historique, planning en liste et en calendrier, fiche d'un film.*
 
 ---
 
@@ -6925,7 +6948,7 @@ Tes données sont gardées dans ton propre compte GitHub, gratuit, dans un espac
 > Le bouton « Créer ma propre copie sur mon GitHub » ne sert pas pour utiliser l'app. Il te donne ta propre adresse, indépendante de celle qu'on t'a envoyée (voir [Problèmes fréquents](#problèmes-fréquents)).
 
 ![Paramètres](captures/10-parametres.webp)
-*Les paramètres : clés API, synchronisation GitHub et application en ligne.*
+*Les paramètres : clés API (masquées), synchronisation GitHub, récupération des données et application en ligne.*
 
 ---
 
@@ -7065,7 +7088,8 @@ Les numéros suivent la convention **MAJEUR.MINEUR.CORRECTIF** : une nouveauté 
 
 | Version | Contenu |
 |---|---|
-| **2.8.2** | Textes du guide simplifiés ; détails techniques plus sobres pour un nouvel utilisateur |
+| **2.8.3** | Nouvelles captures d'écran (PC et téléphone) et bouton « Envoyer des captures » ; les réglages privés passent aussi au téléphone quand un ancien appareil les avait oubliés |
+| 2.8.2 | Textes du guide simplifiés ; détails techniques plus sobres pour un nouvel utilisateur |
 | 2.8.1 | Correction de l'import d'un fichier de réglages depuis « Sauvegarde → Importer » |
 | 2.8.0 | Réglages privés des détails techniques, avec leur éditeur dans les paramètres |
 | 2.7.1 | Boutons plus sobres dans les détails techniques |
@@ -7150,6 +7174,20 @@ async function publishApp(onStep){
   return pagesNote;
 }
 
+// Captures du README : envoyées dans captures/ du dépôt
+async function uploadShots(fileList, onStep){
+  const login = S().login, slug = `/repos/${login}/${REPO}`, repo = await gh(slug), branch = repo.default_branch || 'main';
+  let n = 0;
+  for(const f of fileList){
+    const name = f.name.toLowerCase().replace(/[^a-z0-9._-]+/g, '-');
+    onStep(`Capture ${++n}/${fileList.length}…`);
+    const b64 = await new Promise((ok, ko) => { const rd = new FileReader(); rd.onload = () => ok(String(rd.result).split(',')[1]); rd.onerror = () => ko(new Error('lecture du fichier')); rd.readAsDataURL(f); });
+    let sha;
+    try{ sha = (await gh(`${slug}/contents/captures/${name}?ref=${branch}`)).sha; }catch(e){ if(e.status !== 404) throw e; }
+    await gh(`${slug}/contents/captures/${name}`, { method:'PUT', body:Object.assign({ message:`Capture : ${name}`, content:b64, branch }, sha ? { sha } : {}) });
+  }
+  return n;
+}
 /* --- Interface (Paramètres) --- */
 function loadScript(src){ return new Promise((ok, ko) => { const sc = document.createElement('script'); sc.src = src; sc.onload = ok; sc.onerror = () => ko(new Error('Chargement impossible')); document.head.appendChild(sc); }); }
 function renderSyncBox(){
@@ -7175,8 +7213,8 @@ function renderSyncBox(){
   const url = own || here;
   const appBlock = own
     ? `<p style="font-size:.9rem;margin-bottom:10px"><a class="sync-link" href="${esc(own)}" target="_blank" rel="noopener">${esc(own)}</a></p>
-       <div class="row-flex"><button class="btn sm" id="syncPublish">Mettre à jour l'app en ligne</button><span class="hint" id="pubStep" style="margin:0"></span></div>
-       <p class="hint">Après une mise à jour, GitHub met environ une minute à la mettre en ligne.</p>`
+       <div class="row-flex"><button class="btn sm" id="syncPublish">Mettre à jour l'app en ligne</button><button class="btn sm" id="syncShots">Envoyer des captures (README)</button><input type="file" id="syncShotsIn" accept="image/webp,image/png,image/jpeg" multiple hidden><span class="hint" id="pubStep" style="margin:0"></span></div>
+       <p class="hint">Après une mise à jour, GitHub met environ une minute à la mettre en ligne. Les captures choisies vont dans le dossier « captures » du dépôt, sous le même nom de fichier (une capture du même nom est remplacée).</p>`
     : here
     ? `<p style="font-size:.9rem;margin-bottom:10px">Tu utilises l'app en ligne : <a class="sync-link" href="${esc(here)}" target="_blank" rel="noopener">${esc(here)}</a></p>
        <div class="row-flex"><button class="btn sm" id="syncPublish">Créer ma propre copie sur mon GitHub (facultatif)</button><span class="hint" id="pubStep" style="margin:0"></span></div>
@@ -7203,6 +7241,17 @@ function renderSyncBox(){
     if(!confirm('Déconnecter la synchronisation sur cet appareil ? Tes données restent sur cet appareil et en ligne.')) return;
     settings.sync = null; saveSyncMeta(); setSyncUI('off'); renderSyncBox();
   };
+  const shotB = $('#syncShots');
+  if(shotB){
+    shotB.onclick = () => $('#syncShotsIn').click();
+    $('#syncShotsIn').onchange = async e => {
+      const fl = [...e.target.files]; e.target.value = ''; if(!fl.length) return;
+      const st = $('#pubStep'); shotB.disabled = true;
+      try{ const n = await uploadShots(fl, t => st.textContent = t); st.textContent = ''; toast(`${n} capture${n > 1 ? 's' : ''} envoyée${n > 1 ? 's' : ''} ✓`, 'ok', 4000); }
+      catch(err){ st.textContent = ''; toast('Envoi impossible : ' + esc(err.message), 'err', 6000); }
+      shotB.disabled = false;
+    };
+  }
   $('#syncPublish').onclick = async () => {
     const b = $('#syncPublish'), st = $('#pubStep'); b.disabled = true;
     try{
