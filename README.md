@@ -1,2 +1,415 @@
-# cinetheque
-Cinéthèque — suivi films, séries et jeux
+# 🎬 Cinéthèque
+
+**Version 2.8.1**
+
+**Ton suivi personnel de films, séries et jeux vidéo, dans l'esprit de Kodi (skin Arctic Fuse 3).**
+Une seule app, sur ton PC et ton téléphone, synchronisée entre les deux. Gratuite, sans pub, sans abonnement, et sans compte à créer chez quelqu'un d'autre : **tes données restent chez toi**.
+
+> Tu as reçu un lien vers l'app ? Va directement au [Démarrage](#démarrage-une-seule-fois-environ-10-minutes). Tu arrives sur une app **vide** : personne ne voit ta liste, et tu ne vois celle de personne.
+
+![Accueil de la Cinéthèque](captures/01-accueil.webp)
+
+---
+
+## Nouveautés de la 2.8.1
+
+- **Mes teams, en privé** : la liste de tes teams et de leurs couleurs est rangée dans tes données privées (synchronisées avec ton téléphone), avec un éditeur dans ⚙ Paramètres → Mes teams : nom, type par défaut, dégradé de couleurs, import et export.
+- **La bonne piste audio** : quand le NFO contient plusieurs pistes, l'app prend le débit de celle qui correspond à tes boutons Son (codec, canaux, Atmos/DTS:X) et Langue (VF, VO, VFQ…). La liste des pistes s'affiche pour corriger d'un clic si le NFO est mal étiqueté.
+- **Import du NFO / MediaInfo** : importe le fichier .nfo (ou glisse-le, ou colle le texte) et l'app remplit les détails techniques : nom de la release, type, team, codec, débits et taille. Les supports (qualité, son, langue) restent à choisir toi-même.
+- **Type de release et team** : Remux, 4KLight, HDLight, Encode, WEB-DL, WEBRip, et tes teams favorites en boutons, chacune avec sa couleur.
+- **Diaporama de fanarts** : coche autant de fanarts que tu veux pour un film, une série, un jeu ou une Saga. Ils défilent en fondu sur l'Accueil et dans la fiche, au rythme choisi (30 secondes par défaut, de 10 secondes à 10 minutes).
+- **Jaquettes et logos des jeux avec SteamGridDB** : avec une clé gratuite, chaque jeu reçoit automatiquement une jaquette verticale et un logo, et l'éditeur d'images propose toutes les jaquettes, fanarts et logos de SteamGridDB.
+- **Planning toujours à jour** : un film ou un épisode marqué vu depuis n'importe où (Accueil, fiche, Historique…) quitte aussi le planning. Plus de faux « En retard » ni de faux revisionnage.
+- **Bloc d'épisodes** : prévois plusieurs épisodes le même soir en une seule entrée (« S02E09 → E11 »). « C'est vu » les coche tous d'un coup.
+- **« Décaler la suite »** : un épisode en retard se reporte à aujourd'hui en un clic, et tous les épisodes prévus ensuite suivent. En changeant la date d'un épisode, une case permet aussi de décaler ceux d'après.
+- **Planning des séries épisode par épisode** : tu peux prévoir plusieurs épisodes d'une même série, chacun à sa date (S02E09 demain, S02E10 après-demain…). L'épisode suivant et le jour suivant sont proposés automatiquement, et un épisode coché vu quitte tout seul le planning.
+- **Synchro plus sûre** : un appareil resté longtemps sans être ouvert ne peut plus écraser les modifications faites sur l'autre. À l'ouverture, il récupère d'abord la version en ligne.
+- **« Récupérer des données perdues »** (⚙ Paramètres → Synchronisation) : retrouve dans les anciennes versions de ta synchro les steelbooks, plannings et détails techniques disparus, et te propose de les remettre.
+- **Séries : détails techniques par saison** : les débits et le codec notés sur un seul épisode s'appliquent tout seuls aux autres épisodes de la même saison, déjà vus ou cochés ensuite. Une correction suit sur toute la saison ; un épisode où tu as mis d'autres valeurs n'est pas modifié.
+- **Codecs x265 et x264** ajoutés à côté de HEVC et AVC, pour distinguer un réencodage d'un remux.
+- **Saisie plus simple** : « 58,2 » ou « 58200 » donnent tous les deux « 58,2 Mb/s », et la taille du fichier s'affiche avec son unité (Go pour un film ; pour un épisode, Mo à partir de 100, Go en dessous).
+- **Planning** : un nouvel onglet pour planifier tes prochains visionnages, en liste (par mois et par jour) ou en calendrier. Bouton « C'est vu » en un clic, titres en retard signalés, rangée « Prochainement » sur l'accueil, et les sorties de tes films « À voir » affichées à leur date.
+- **Onglet « Saga »** : l'ancien onglet « Dossiers » change de nom, s'affiche bien mieux sur téléphone, et propose beaucoup plus de fanarts (dont des fanarts sans texte, choisis par défaut).
+- **Steelbook** : indique sur la fiche les titres que tu as en steelbook (4K, Blu-ray ou DVD). Une pastille argentée « STEELBOOK » apparaît à côté du statut.
+- **Équipe technique** : le directeur de la photo, le compositeur et le créateur (pour les séries) s'affichent sur la fiche.
+- **Débits audio et vidéo** : une section « Détails techniques » (facultative) dans la fenêtre de visionnage, au format MediaInfo, consultable avec le bouton ⓘ.
+- **Plateformes** : ajout de **Jellyfin** et **Emby** ; Apple TV+ devient **Apple TV** et Max devient **HBO Max**, comme les services officiels.
+- **Numéro de visionnage automatique** : « 2ᵉ visionnage », « 3ᵉ visionnage »… au-dessus du titre dans l'historique.
+- Et depuis la dernière version du guide : catégorie **Lecteur**, formats cumulables (**IMAX, Open Matte, DCP, 3D**), bouton **HDR**, badges son fusionnés (**« TrueHD 7.1 Atmos »**, **« DTS:X 7.1 »**), **Bravia Core**, **Movies Anywhere**, **Kodi**, et un affichage téléphone entièrement revu (vertical et horizontal).
+
+Le détail de chaque version est dans l'[Historique des versions](#historique-des-versions).
+
+---
+
+## Sommaire
+
+- [Ce que fait l'application](#ce-que-fait-lapplication)
+- [Démarrage (une seule fois)](#démarrage-une-seule-fois-environ-10-minutes)
+- [Installer l'app sur ton téléphone et ton PC](#installer-lapp-sur-ton-téléphone-et-ton-pc)
+- [Au quotidien](#au-quotidien)
+- [Raccourcis clavier](#raccourcis-clavier)
+- [Tes données : confidentialité et sauvegarde](#tes-données--confidentialité-et-sauvegarde)
+- [Problèmes fréquents](#problèmes-fréquents)
+- [Crédits](#crédits)
+- [Historique des versions](#historique-des-versions)
+
+---
+
+## Ce que fait l'application
+
+### Accueil
+- Un grand **fanart** plein écran change au survol de chaque titre, avec son **logo**, l'année, la durée, les genres, la classification, la **note TMDB** et le résumé. Des boutons permettent d'ouvrir la fiche, de marquer comme vu ou de lancer la bande-annonce.
+- Des rangées de jaquettes :
+  - **En cours** ;
+  - **Prochainement** : tes 5 prochains visionnages planifiés ;
+  - **Ma file d'attente**, numérotée ;
+  - **Saga** ;
+  - **Ajoutés récemment** ;
+  - tes **genres** les plus présents ;
+  - **Pour une soirée courte** (1 h 40 maximum) ;
+  - **Vus récemment**.
+- Des statistiques en un coup d'œil : nombre de titres à voir, temps de film restant, nombre de vus, vus ce mois-ci.
+- Le bouton **« Au hasard »** (le dé) tire un film de ta liste « À voir » quand tu n'arrives pas à choisir.
+
+![Rangées de l'accueil](captures/02-accueil-rangees.webp)
+*Les rangées de l'accueil : ajoutés récemment, tes genres, soirée courte…*
+
+### Ajouter des films et des séries
+- Il y a trois façons d'ajouter un titre :
+  - **un code IMDb** (comme tt0137523), **un code TMDB** (comme 550), ou un lien IMDb ou TMDB copié depuis ton navigateur ;
+  - **l'import en masse** : tu colles une liste, un titre par ligne, et tout est ajouté d'un coup. L'ordre de la liste devient ta file d'attente.
+  - **la recherche par titre**.
+- Les jaquettes, fanarts, logos, le résumé (en français), le casting, la bande-annonce, la durée et la note sont récupérés automatiquement.
+- Tu peux ajouter un titre en « À voir » ou en « Déjà vu », et le ranger directement dans un dossier.
+
+![Liste À voir](captures/03-liste-a-voir.webp)
+*La liste « À voir », numérotée comme une file d'attente, avec filtres et tri.*
+
+### La fiche d'un titre
+- La fiche affiche une bannière avec le logo, le résumé, le réalisateur (ou le créateur pour une série), le **directeur de la photo**, le **compositeur**, la date de sortie, la durée, le pays et la note.
+- Le **casting** est présenté avec les photos des acteurs, et des liens mènent à la **bande-annonce**, à IMDb et à TMDB.
+- Pour chaque titre, tu peux :
+  - choisir un statut (**À voir**, **En cours** ou **Vu**) et la date du visionnage ;
+  - lui donner **ta note** (de 1 à 5 étoiles) ;
+  - le **mettre en tête de file** ;
+  - le **planifier** à une date précise (bouton « Planifier » sous la jaquette) ;
+  - indiquer que tu l'as en **Steelbook**, avec son format (4K, Blu-ray ou DVD) : une pastille argentée « STEELBOOK 4K » s'affiche alors à côté du statut ;
+  - écrire des **notes perso** (version à regarder, qui te l'a conseillé…).
+- Les fiches ajoutées avant la 2.0.0 récupèrent toutes seules le directeur de la photo et le compositeur à leur première ouverture.
+
+![Fiche d'un film](captures/04-fiche-film.webp)
+*La fiche d'un film : logo, résumé, infos, statut, note et notes perso.*
+
+### Séries : saison par saison, épisode par épisode
+- Chaque saison peut se déplier. Tu y trouves la liste des épisodes avec leur image, leur titre, leur date et leur résumé, et une case à cocher pour chacun.
+- Le bouton **« Saison vue »** coche une saison entière d'un coup.
+- Le bouton **« Vu jusqu'ici »** coche un épisode et tous ceux d'avant, saisons précédentes comprises. C'est pratique si tu reprends une série en cours de route.
+- Une barre de progression indique où tu en es, avec le **prochain épisode à voir** et la date du prochain épisode diffusé.
+- Le statut change tout seul :
+  - la série passe en « En cours » dès le premier épisode coché ;
+  - elle passe en « Vu » quand tu es à jour ;
+  - elle repasse en « En cours » quand de nouveaux épisodes sortent.
+- Sur l'accueil, le bouton **« Marquer S02E05 vu »** te permet d'avancer sans ouvrir la fiche.
+
+### Saga
+- L'onglet **Saga** regroupe tes sagas officielles et tes dossiers perso.
+- Le bouton **« Importer une saga »** fonctionne pour les sagas officielles : James Bond, Harry Potter, Le Seigneur des anneaux, etc. Tous les films déjà sortis sont ajoutés, dans l'ordre de sortie.
+- Tu peux aussi créer des **dossiers manuels** pour tout le reste : Marvel, DC, un réalisateur, un thème… Un même film peut se trouver dans plusieurs dossiers.
+- Les sagas affichent automatiquement leur **logo** et un **fanart sans texte** (pour éviter un logo en double sur la carte). Les deux se changent dans « Images… », qui propose les images de la saga dans toutes les langues **et** les meilleurs fanarts de chacun de ses films.
+- Sur téléphone, les cartes prennent toute la largeur (une par ligne à la verticale, deux ou trois à l'horizontale).
+- Les films d'un dossier sont **numérotés**. Tu peux les trier dans ton ordre perso (en faisant glisser les jaquettes), par date de sortie ou par titre.
+- Chaque dossier affiche sa progression (films vus sur le total), le temps restant et un bouton **« Prochain »**.
+
+![Sagas et dossiers](captures/06-sagas.webp)
+*Les sagas et dossiers, avec leur logo et leur progression.*
+
+### Planning
+- L'onglet **Planning** liste tes prochains visionnages, regroupés par mois puis par jour, avec de grandes jaquettes et un repère « Aujourd'hui », « Demain » ou « Dans 5 jours ».
+- Un bouton bascule en **calendrier** du mois : une mini-jaquette dans chaque jour planifié, et des flèches pour changer de mois. Clique sur un jour vide pour y planifier un titre.
+- Pour planifier : bouton **« Planifier »** dans l'onglet ou sur la fiche. Tu choisis la date, et si tu veux l'heure (une liste pour les heures, une pour les minutes), le support prévu et, pour une série, l'épisode.
+- Pour une **série**, chaque clic sur « Planifier » ajoute un nouvel épisode au planning sans toucher aux précédents : l'app propose le prochain épisode ni vu ni déjà prévu, et le lendemain du dernier jour planifié. Tu peux tout changer avant d'enregistrer.
+- **Bloc d'épisodes** : à côté de l'épisode, choisis « × 2 épisodes », « × 3 épisodes »… pour en prévoir plusieurs à la suite le même jour. Le bloc s'affiche « S02E09 → E11 », passe à la saison suivante si besoin, et se raccourcit tout seul si tu coches certains épisodes avant les autres.
+- **Décaler** : sous un épisode en retard, le bouton **« Décaler la suite »** le reporte à aujourd'hui et décale du même nombre de jours tous les épisodes prévus après lui. Quand tu modifies la date d'un épisode, la case **« Décaler aussi les épisodes prévus ensuite »** (cochée par défaut) fait la même chose.
+- Sur chaque jaquette :
+  - **✓ C'est vu** ouvre la fenêtre de visionnage déjà remplie (date et support), et le titre quitte le planning à l'enregistrement ; pour un épisode, il est directement coché vu ;
+  - **✎** modifie la date ;
+  - **✕** retire ce visionnage du planning.
+- Un épisode coché vu depuis la fiche de la série quitte aussi le planning tout seul. De même, un film marqué vu depuis l'Accueil, sa fiche ou l'Historique quitte le planning (s'il était prévu au plus tard deux jours après la date du visionnage ; un revisionnage prévu plus loin reste en place).
+- Un titre dont la date est passée sans avoir été vu apparaît dans **« En retard »**, en orange.
+- Les films « À voir » qui ne sont **pas encore sortis** apparaissent automatiquement à leur date de sortie TMDB, avec un contour en pointillés.
+
+### Historique de visionnage
+- Quand tu marques un film comme vu, une petite fenêtre te demande :
+  - **la date** ;
+  - **la plateforme** : Netflix, Prime Video, Disney+, Canal+, Apple TV, HBO Max, Paramount+, Bravia Core, Movies Anywhere, Blu-ray 4K, Kodi, Plex, Jellyfin, Emby, Cinéma… ;
+  - **le lecteur** : Shield, Ugoos, Zidoo, Dune HD, Apple TV, Fire TV Stick, Chromecast / Google TV, Xbox, PlayStation, lecteur Blu-ray 4K… ;
+  - **la qualité** : SD, 720p, 1080p, 1080p HDR10, 4K, 4K HDR10, 4K HDR10+, 4K Dolby Vision, HDR. **IMAX, Open Matte, DCP et 3D** se cumulent avec la qualité (un clic les active, un autre les retire) ;
+  - **l'écran** : TV, vidéoprojecteur, IMAX, Dolby Cinema, 4DX, 3D… (au cinéma, la source « Cinéma » suffit pour une salle classique) ;
+  - **le son**, composé comme dans un nom de release : codec (DDP, TrueHD, DTS-HD MA, LPCM…), canaux (2.0, 5.1, 7.1), son immersif (Dolby Atmos ou DTS:X) et source de la piste (LD, VHS, CD-ROM). Ça donne par exemple « DDP 5.1 Atmos » ou « DTS:X 7.1 » ;
+  - **la langue** : VF, VO, VOSTFR ;
+  - en option, les **détails techniques** (section repliée) : débit vidéo, débit audio (avec des raccourcis 448, 640, 768, 1 024 et 1 509 kb/s), codec vidéo (HEVC, AVC, x265, x264, AV1, VC-1, MPEG-2) et taille du fichier. Tu tapes juste le nombre, en kb/s ou en Mb/s : « 58,3 » et « 58300 » donnent tous les deux « 58,3 Mb/s ». L'unité s'affiche comme dans MediaInfo, en kb/s jusqu'à 10 000 puis en Mb/s. La taille se tape aussi sans unité : pour un film, c'est en Go (« 61,7 » → « 61,7 Go », « 120 » → « 120 Go ») ; pour un épisode, un nombre à partir de 100 est en Mo (« 850 » → « 850 Mo »), en dessous en Go (« 2,3 » → « 2,3 Go »), et 1 000 Mo ou plus s'affichent en Go (« 1500 » → « 1,5 Go »). Une lettre après le nombre force l'unité (« 850m », « 2g », « 1,2t »), et l'aperçu sous la case montre ce qui a été compris. Pour une série, les débits et le codec notés sur un épisode s'appliquent tout seuls aux autres épisodes de la même saison, déjà vus ou cochés ensuite (la taille reste propre à chaque épisode). Un épisode où tu as mis d'autres valeurs n'est pas modifié.
+  - dans ces mêmes détails : le **nom complet de la release**, le **type** (Remux, 4KLight, HDLight, Encode, WEB-DL, WEBRip) et la **team**. Tes teams favorites s'affichent en boutons, chacune avec sa couleur (dégradé de 1 à 4 couleurs). Elles se gèrent dans **⚙ Paramètres → Mes teams** : ajouter, renommer, choisir le type par défaut et les couleurs, importer ou exporter la liste. Cette liste est rangée dans tes données privées, synchronisées avec ton téléphone : elle n'apparaît pas dans l'app publiée. « Autre team… » en ajoute une à la volée. Coller un nom de release remplit tout seul le type, la team et le codec.
+  - **Importer un NFO** : bouton « Importer un NFO », glisser-déposer du fichier sur PC, ou « Coller un NFO » pour coller le texte de MediaInfo (anglais ou français). L'app lit le nom de la release, le type, la team, le codec vidéo (x265/x264 repérés dans la bibliothèque d'encodage), les débits vidéo et audio (piste audio principale) et la taille. Les boutons de supports (qualité d'image, son, langue…) ne sont pas touchés : tu les choisis toujours toi-même. Tu vérifies, puis tu enregistres.
+  - **plusieurs pistes audio** : l'app lit toutes les pistes du NFO et prend le débit de celle qui correspond à tes boutons **Son** (codec, canaux, Atmos ou DTS:X) et **Langue** (VF → piste française, de préférence VFF ; VO → piste originale ; une langue perso « VFQ » → piste canadienne). Choisis tes boutons avant ou après l'import : si tu en changes un ensuite, la piste suit. La liste « Piste audio regardée » (par exemple « VFF · TrueHD 7.1 Atmos · 3 090 kb/s ») permet de corriger d'un clic quand le NFO est mal étiqueté. Cette liste sert seulement à choisir le débit : elle n'est pas enregistrée. Le fichier est lu sur ton appareil, rien n'est envoyé.
+  - pour une série, le type et la team suivent eux aussi toute la saison.
+
+  Chaque liste a un bouton « + Autre » pour ajouter tes propres choix. La fenêtre est **pré-remplie avec ton dernier support**.
+- Les épisodes de séries sont enregistrés automatiquement, sans fenêtre.
+- La page Historique affiche :
+  - une **frise** par mois et par jour, avec des badges colorés, toujours dans le même ordre (DCP, qualité, IMAX, Open Matte, 3D). Les noms longs sont abrégés sur les cartes : « MA » pour Movies Anywhere, « Max » pour HBO Max, « OM » pour Open Matte ;
+  - au-dessus du titre, la pastille violette **« 2ᵉ visionnage »**, « 3ᵉ visionnage »… calculée automatiquement d'après tes dates ;
+  - le bouton **ⓘ** (à côté du crayon et de la corbeille) quand tu as noté des détails techniques : un clic les affiche, un autre les masque ;
+  - des **statistiques** : visionnages, temps total, support favori ;
+  - un **calendrier de l'année** qui montre tes jours de visionnage ;
+  - la répartition par support, écran et lecteur ;
+  - des filtres et une recherche.
+- Tu peux aussi **ajouter un visionnage passé** à la main. La case « Re-visionnage » sert à signaler un film déjà vu avant de l'ajouter à l'app.
+
+![Historique](captures/07-historique.webp)
+*L'historique : statistiques, calendrier de l'année, supports et frise des visionnages.*
+
+![Fenêtre de visionnage](captures/08-visionnage.webp)
+*La fenêtre de visionnage : date, source, qualité, écran, son façon release et langue.*
+
+### Jeux vidéo
+- Les jeux s'ajoutent par une recherche dans une base de plus de 500 000 jeux (RAWG), ou manuellement.
+- Chaque jeu a un statut : **À jouer**, **En cours**, **Terminé**, **100 %** ou **Abandonné**. Les dates de début et de fin se remplissent toutes seules.
+- Tu peux noter ta plateforme, ton **temps de jeu**, ta note et des notes perso.
+- La fiche du jeu affiche la note Metacritic, le studio, les plateformes, la durée moyenne et les **captures d'écran**. Chaque capture peut servir de fanart en un clic.
+- Avec une clé **SteamGridDB** (facultative), chaque jeu reçoit tout seul une **jaquette verticale** et un **logo**, y compris les jeux déjà dans ta liste. Dans « Modifier les images », tu choisis parmi toutes les jaquettes, fanarts (« heroes ») et logos de SteamGridDB, sans les images animées ni les visuels humoristiques. Un choix personnel n'est jamais remplacé.
+
+![Jeux vidéo](captures/09-jeux-video.webp)
+*L'onglet jeux vidéo : à jouer, en cours, terminés, temps de jeu.*
+
+### Personnaliser toutes les images (comme sur Jellyfin)
+- Pour **chaque film, série, jeu ou dossier**, tu peux changer la **jaquette**, le **fanart (bannière)** et le **logo**.
+- Tu peux choisir parmi toutes les images TMDB (toutes langues, avec un filtre « Sans texte ») ou SteamGridDB pour les jeux, **coller l'adresse d'une image** (fanart.tv, SteamGridDB, Google Images…) ou **importer une image depuis ton PC**.
+- Tes choix sont conservés même après une mise à jour des fiches. Le bouton « Rétablir par défaut » revient à l'image d'origine.
+- **Diaporama** : dans l'onglet Fanart, le petit **＋** en haut à gauche de chaque image l'ajoute au diaporama (sans limite de nombre). Les fanarts choisis sont numérotés, le fanart principal compris, et défilent en fondu sur l'Accueil et en haut de la fiche. Le rythme (30 secondes par défaut) se choisit directement dans la ligne « Diaporama » de l'éditeur, ou dans **⚙ Paramètres → Défilement des fanarts** : 10, 20, 30 ou 45 secondes, 1, 2, 5 ou 10 minutes, ou jamais. Le fondu entre deux fanarts dure un peu plus de 2 secondes. « Retirer le diaporama » enlève tous les fanarts du diaporama de ce titre (le fanart principal reste). Le défilement se met en pause quand l'app n'est pas affichée, et ne demande quasiment rien à l'appareil.
+
+![Éditeur d'images](captures/05-editeur-images.webp)
+*L'éditeur d'images : toutes les jaquettes, fanarts et logos de TMDB, filtrables par langue.*
+
+### Une vraie app, synchronisée
+- Tu l'installes sur ton **téléphone** et ton **PC** avec une icône, et elle s'ouvre en plein écran.
+- La **synchronisation est automatique**. Le petit nuage en haut indique son état :
+  - vert : tout est synchronisé ;
+  - orange : un envoi est en attente ;
+  - rouge : il y a un problème.
+- Les images déjà vues sont gardées en mémoire, et l'app s'ouvre même sans connexion.
+
+---
+
+## Démarrage (une seule fois, environ 10 minutes)
+
+### Étape 1 : ouvrir l'app
+Ouvre le lien qu'on t'a envoyé :
+- dans **Chrome** sur PC et sur Android ;
+- dans **Safari** sur iPhone.
+
+Au premier lancement, les **Paramètres** (la roue crantée ⚙) s'ouvrent tout seuls.
+
+### Étape 2 : la clé TMDB (obligatoire, gratuite)
+C'est elle qui donne accès aux jaquettes, aux résumés et aux fiches des films et des séries.
+1. Crée un compte sur **[themoviedb.org](https://www.themoviedb.org/signup)** et valide ton adresse e-mail.
+2. Va dans **[Paramètres → API](https://www.themoviedb.org/settings/api)**, puis clique sur « Créer » ou « Demander une clé d'API ». Choisis **« Developer »** et accepte les conditions.
+3. Remplis le petit formulaire. Indique un usage personnel ; pour le site, tu peux mettre l'adresse de l'app.
+4. Copie la **« Clé d'API (v3) »** ou le **« Jeton d'accès en lecture (v4) »**. Les deux fonctionnent.
+5. Dans l'app, va dans **⚙ Paramètres**, colle la clé, clique sur **Tester**, puis sur **Enregistrer**.
+
+### Étape 3 : la clé RAWG (facultatif, pour les jeux vidéo)
+1. Va sur **[rawg.io/apidocs](https://rawg.io/apidocs)** et clique sur **« Get API key »**. Crée un compte et remplis le formulaire (usage personnel).
+2. Copie la clé, puis colle-la dans **⚙ Paramètres → Clé API RAWG** et clique sur **Enregistrer**.
+
+Sans cette clé, tu peux quand même ajouter des jeux à la main.
+
+### Étape 3 bis : la clé SteamGridDB (facultatif, pour les jaquettes et logos des jeux)
+1. Connecte-toi sur **[steamgriddb.com](https://www.steamgriddb.com)** avec ton compte Steam.
+2. Ouvre **[steamgriddb.com/profile/preferences/api](https://www.steamgriddb.com/profile/preferences/api)** et clique sur **« Generate API key »**.
+3. Colle la clé dans **⚙ Paramètres → Clé API SteamGridDB**, clique sur **Tester**, puis **Enregistrer**. Les jaquettes et logos de tes jeux arrivent dans la foulée.
+
+Si le test répond que SteamGridDB bloque les appels depuis le navigateur, il faut un petit relais gratuit (voir « Problèmes fréquents »).
+
+### Étape 4 : la synchronisation PC ↔ téléphone (facultatif, mais conseillé)
+Tes données sont gardées dans ton propre compte GitHub, gratuit, dans un espace secret.
+1. Crée un compte sur **[github.com](https://github.com/signup)** si tu n'en as pas.
+2. Dans l'app, va dans **⚙ Paramètres → Synchronisation PC ↔ téléphone** et clique sur le lien **« Crée ta clé d'accès »**. GitHub s'ouvre avec les bonnes cases déjà cochées.
+   - Pour **Expiration**, choisis **« No expiration »**.
+   - Clique sur **« Generate token »** en bas de la page.
+   - **Copie tout de suite la clé** (elle commence par ghp_). GitHub ne l'affiche qu'une seule fois.
+3. Reviens dans l'app, colle la clé, puis clique sur **« Connecter »**. Le nuage en haut passe au vert.
+
+> Le bouton « Créer ma propre copie sur mon GitHub » ne sert pas pour utiliser l'app. Il te donne ta propre adresse, indépendante de celle qu'on t'a envoyée (voir [Problèmes fréquents](#problèmes-fréquents)).
+
+![Paramètres](captures/10-parametres.webp)
+*Les paramètres : clés API, synchronisation GitHub et application en ligne.*
+
+---
+
+## Installer l'app sur ton téléphone et ton PC
+
+Commence par faire les étapes 1 à 4 sur ton **PC**.
+
+### Android
+1. Sur le PC, va dans **⚙ Paramètres → Synchronisation**, clique sur **« QR code pour mon téléphone »** et laisse l'onglet **« Android / PC »**.
+2. **Scanne le code** avec l'appareil photo du téléphone. L'app s'ouvre **déjà connectée**, avec toute ta liste et tes clés.
+3. Dans le menu **⋮** de Chrome, choisis **« Ajouter à l'écran d'accueil »** ou **« Installer l'application »**.
+
+### iPhone
+Sur iPhone, l'app installée sur l'écran d'accueil ne partage pas les données de Safari. Il faut donc la connecter **depuis l'icône** :
+1. Ouvre le lien de l'app dans **Safari**, touche **Partager** (le carré avec une flèche), puis **« Sur l'écran d'accueil »**.
+2. **Ouvre l'app depuis sa nouvelle icône.**
+3. Sur le PC, va dans **⚙ Paramètres → Synchronisation → « QR code pour mon téléphone »** et choisis l'onglet **« iPhone (clé seule) »**.
+4. Scanne le code avec l'appareil photo, puis touche le texte qui apparaît pour le **copier**.
+5. Dans l'app, va dans **⚙ Paramètres → Synchronisation**, colle la clé, puis clique sur **« Connecter »**. Toute ta liste arrive.
+
+### PC (Windows ou Mac)
+Ouvre le lien de l'app dans **Chrome** ou **Edge**, puis clique sur l'icône **« Installer »** dans la barre d'adresse (un petit écran avec une flèche). L'app a alors sa propre fenêtre et son icône dans le menu Démarrer.
+
+> ⚠️ **Ne partage jamais ton QR code ni ta clé GitHub** : ils donnent accès à tes données.
+
+---
+
+## Au quotidien
+
+| Tu veux… | Comment faire |
+|---|---|
+| Ajouter un film ou une série | Bouton **+ Ajouter** (ou touche A), puis colle un code IMDb ou TMDB, un lien, une liste, ou cherche par titre |
+| Marquer un film comme vu | Bouton **« Marquer comme vu »** (sur l'accueil ou dans la fiche), puis indique le support et la date |
+| Avancer dans une série | Bouton **« Marquer S01E04 vu »** sur l'accueil, ou coche les épisodes dans la fiche |
+| Ranger un film dans un dossier | Dans sa fiche, section **Dossiers** : clique sur le dossier voulu, ou sur « + Nouveau dossier » |
+| Importer une saga complète | Dans la fiche d'un film de la saga, clique sur **« Importer la saga »**, ou va dans l'onglet Saga puis « Importer » |
+| Planifier un visionnage | Bouton **« Planifier »** dans la fiche, ou onglet **Planning** → « Planifier » (ou clic sur un jour du calendrier) |
+| Indiquer un steelbook | Dans la fiche, bloc Statut → **Collection** → « Steelbook », puis le format |
+| Changer une jaquette, un fanart ou un logo | Dans la fiche, clique sur la jaquette ou sur **« Modifier les images »** |
+| Corriger le support d'un visionnage | Dans l'onglet **Historique**, survole la ligne puis clique sur le crayon ✎ |
+| Ne pas savoir quoi regarder | Bouton **dé** (ou touche R) |
+| Forcer la synchronisation | **⚙ Paramètres → Synchronisation → « Synchroniser maintenant »** |
+| Retrouver des données disparues | **⚙ Paramètres → Synchronisation → « Récupérer des données perdues »** |
+
+Tu peux modifier ta liste sur le PC puis ouvrir l'app sur le téléphone : elle se met à jour toute seule en quelques secondes. Si tu as modifié les deux appareils sans connexion, c'est la version la plus récente qui est gardée, sans question. Les changements faits automatiquement à l'ouverture de l'app (mise à jour des fiches, conversions après une nouvelle version) ne comptent pas comme des modifications : un appareil resté fermé longtemps reprend toujours d'abord la version en ligne.
+
+---
+
+## Raccourcis clavier
+
+| Touche | Action |
+|---|---|
+| ← → ↑ ↓ | Se déplacer entre les jaquettes, comme dans Kodi |
+| Entrée | Ouvrir la fiche |
+| Échap | Fermer la fenêtre ouverte |
+| A | Ajouter un film, une série ou un jeu |
+| R | Tirer au hasard dans la liste « À voir » |
+| / | Aller à la recherche |
+| Suppr | Retirer un film du dossier (dans un dossier) |
+
+---
+
+## Tes données : confidentialité et sauvegarde
+
+- **Tout reste chez toi.** Ta liste, ton historique, tes jeux et tes clés sont enregistrés dans ton navigateur et dans ton propre GitHub (si tu actives la synchro). **Personne d'autre n'y a accès, pas même la personne qui t'a envoyé le lien.** L'app en ligne ne contient que du code.
+- La synchro utilise un **gist secret** dans ton compte GitHub. Il n'est pas listé publiquement et n'est accessible qu'avec son adresse exacte, qui n'apparaît nulle part.
+- **Fais une sauvegarde de temps en temps.** Va dans **⚙ Paramètres → Exporter (.json)** : le fichier contient toute ta liste, tes dossiers, ton historique et tes jeux. Tu peux le réimporter avec « Importer (.json) ».
+- Les images que tu **importes depuis ton PC** prennent de la place dans le navigateur, qui est limitée à quelques Mo. Quand c'est possible, préfère coller l'adresse d'une image.
+
+---
+
+## Problèmes fréquents
+
+**Les jaquettes ne s'affichent pas, ou le message « Clé API TMDB manquante » apparaît**
+Ta clé TMDB n'est pas renseignée ou elle est mal copiée. Va dans ⚙ Paramètres, recolle la clé, puis clique sur **Tester**.
+
+**Le message « Clé GitHub invalide ou expirée » apparaît**
+Ta clé a été supprimée ou a expiré. Recrée-la (étape 4), puis va dans ⚙ Paramètres → Synchronisation, clique sur « Déconnecter cet appareil » et reconnecte-toi avec la nouvelle clé.
+
+**Le nuage est rouge**
+Tu es probablement hors connexion. La synchro reprend toute seule dès que le réseau revient. Tu peux aussi cliquer sur « Synchroniser maintenant ».
+
+**Des steelbooks, plannings ou détails techniques ont disparu**
+Va dans ⚙ Paramètres → Synchronisation → **« Récupérer des données perdues »**. L'app relit les versions des 14 derniers jours, t'indique ce qu'elle a retrouvé et le remet si tu confirmes.
+
+**Je ne vois pas mes données sur le téléphone**
+Vérifie que le téléphone est bien connecté : ⚙ Paramètres → Synchronisation doit afficher « Synchro active ». Sur iPhone, la connexion doit se faire **dans l'app ouverte depuis son icône**, pas dans Safari.
+
+**Les descriptions des jeux sont en anglais**
+C'est normal : la base RAWG est surtout en anglais. Les films et les séries, eux, sont en français.
+
+**Il n'y a pas de jaquette verticale ni de logo pour un jeu**
+RAWG n'en fournit pas : renseigne une clé SteamGridDB (Étape 3 bis), ils arriveront tout seuls. Sans clé, va sur **[steamgriddb.com](https://www.steamgriddb.com)**, cherche le jeu, fais un clic droit sur l'image (onglets Grids ou Logos), « Copier l'adresse de l'image », puis colle-la dans « Modifier les images ».
+
+**SteamGridDB « bloque les appels depuis le navigateur »**
+Certains sites refusent d'être appelés directement depuis une page web. Un relais gratuit sur Cloudflare règle ça en 5 minutes :
+1. Crée un compte sur **[dash.cloudflare.com](https://dash.cloudflare.com)**, puis **Workers & Pages → Create → Create Worker**. Donne-lui un nom et clique sur **Deploy**.
+2. Clique sur **Edit code**, remplace tout par le code ci-dessous, puis **Deploy**.
+3. Copie l'adresse du worker (`https://….workers.dev`) dans **⚙ Paramètres → Clé API SteamGridDB → Relais**, puis **Tester**.
+
+```js
+export default {
+  async fetch(req) {
+    const cors = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': 'Authorization', 'Access-Control-Allow-Methods': 'GET, OPTIONS' };
+    if (req.method === 'OPTIONS') return new Response(null, { headers: cors });
+    if (req.method !== 'GET') return new Response('GET uniquement', { status: 405, headers: cors });
+    const u = new URL(req.url);
+    const r = await fetch('https://www.steamgriddb.com/api/v2' + u.pathname + u.search, { headers: { Authorization: req.headers.get('Authorization') || '' } });
+    const h = new Headers(r.headers); Object.entries(cors).forEach(([k, v]) => h.set(k, v));
+    return new Response(r.body, { status: r.status, headers: h });
+  }
+};
+```
+Le relais ne stocke rien : il transmet seulement ta demande à SteamGridDB, avec ta clé, et renvoie la réponse.
+
+**Une nouvelle version de l'app est sortie, mais je vois l'ancienne**
+Ferme l'app et rouvre-la, ou recharge la page. Elle se met à jour toute seule dès que la version en ligne change. Le numéro de version est affiché en haut des ⚙ Paramètres.
+
+**Je veux ma propre copie, indépendante du lien qu'on m'a donné**
+Ta clé GitHub doit avoir la case « public_repo » cochée. Va dans ⚙ Paramètres → Synchronisation et clique sur **« Créer ma propre copie sur mon GitHub »**. Ton app sera disponible à l'adresse **https://tonpseudo.github.io/cinetheque/** au bout d'une à deux minutes. Tes données restent les mêmes : elles sont dans ton GitHub.
+
+---
+
+## Crédits
+
+- Les données des films et des séries viennent de **[TMDB](https://www.themoviedb.org)**. *Ce produit utilise l'API TMDB mais n'est ni approuvé ni certifié par TMDB.*
+- Les données des jeux vidéo viennent de **[RAWG](https://rawg.io)**, leurs jaquettes et logos de **[SteamGridDB](https://www.steamgriddb.com)**.
+- La génération des QR codes utilise **qrcode-generator** de Kazuhiko Arase (licence MIT).
+- La police est **Inter**.
+- Le design est inspiré du skin **Arctic Fuse 3** pour Kodi.
+
+---
+
+## Historique des versions
+
+Les numéros suivent la convention **MAJEUR.MINEUR.CORRECTIF** : une nouveauté fait monter le deuxième chiffre, une correction le troisième, et un gros changement le premier.
+
+| Version | Contenu |
+|---|---|
+| **2.8.1** | Le fichier de teams s'importe aussi depuis « Sauvegarde → Importer » |
+| 2.8.0 | Teams privées : liste et couleurs dans tes données, éditeur dans les paramètres |
+| 2.7.1 | Boutons des teams sans pastille de couleur (la couleur apparaît à la sélection) |
+| 2.7.0 | NFO à plusieurs pistes audio : débit de la piste qui correspond aux boutons Son et Langue, liste des pistes pour corriger |
+| 2.6.2 | Nouvelle team avec sa couleur |
+| 2.6.1 | Le NFO ne remplit plus que les détails techniques ; diaporama à 30 s par défaut, réglable dans l'éditeur d'images, fondu plus lent |
+| 2.6.0 | Import NFO / MediaInfo, type de release, teams colorées, nom de la release |
+| 2.5.0 | Diaporama de fanarts en fondu (films, séries, jeux, Sagas), rythme réglable |
+| 2.4.0 | Jaquettes, fanarts et logos des jeux avec SteamGridDB (automatiques et au choix) ; un visionnage noté depuis n'importe où retire le planning correspondant ; bouton « Prévu… » de la fiche sur deux lignes ; mentions TMDB et raccourcis affichés seulement sur l'Accueil, textes d'aide retirés des pages |
+| 2.3.0 | Planning : bloc de plusieurs épisodes le même jour, bouton « Décaler la suite » et décalage des épisodes suivants |
+| 2.2.0 | Planning : plusieurs épisodes prévus par série, épisode et jour suivants proposés, heure en listes déroulantes, pointillés des sorties corrigés sur téléphone |
+| 2.1.3 | Boutons de synchronisation rangés sur deux colonnes |
+| 2.1.2 | Synchro corrigée (un appareil ancien n'écrase plus l'autre à l'ouverture) et bouton « Récupérer des données perdues » |
+| 2.1.1 | Taille du fichier : Mo ou Go deviné selon film ou épisode, conversion automatique en Go |
+| 2.1.0 | Séries : débits et codec appliqués automatiquement à toute la saison ; codecs x265 et x264 |
+| 2.0.3 | Retrait du cadre « Équipe technique » dans l'Historique (le directeur de la photo et le compositeur restent sur la fiche) |
+| 2.0.2 | Débit tapé en Mb/s reconnu (« 58,2 » → 58,2 Mb/s), taille du fichier affichée en Go |
+| 2.0.1 | Bouton ⓘ redessiné : même taille que le crayon et la corbeille |
+| **2.0.0** | Onglet Planning (liste, calendrier, « C'est vu », retards, sorties), onglet Saga (renommé, affichage téléphone, fanarts élargis et sans texte), Steelbook, directeur de la photo et compositeur, débits audio/vidéo avec bouton ⓘ, Jellyfin et Emby, Apple TV et HBO Max, numéro de version dans les Paramètres |
+| 1.8.1 | Logo de la bannière à la même taille dans tous les onglets sur téléphone |
+| 1.8.0 | Numéro de visionnage automatique (« 2ᵉ visionnage »…) |
+| 1.7.0 | Kodi (au lieu de « Fichier / Kodi »), Open Matte |
+| 1.6.1 à 1.6.4 | Téléphone : liste des épisodes, textes et boutons plus compacts, onglets en mode paysage, section Son |
+| 1.6.0 | Badge « DTS:X 7.1 » fusionné, Movies Anywhere |
+| 1.5.0 | Badge « TrueHD 7.1 Atmos » fusionné |
+| 1.4.0 / 1.4.1 | Bravia Core ; liseré du badge Dolby Vision retiré |
+| 1.3.0 à 1.3.2 | DCP et 3D cumulables, bouton HDR, ordre fixe des badges, DTS:X avant les canaux |
+| 1.2.0 | IMAX cumulable avec la qualité |
+| 1.1.0 à 1.1.2 | Catégorie Lecteur, Shield, couleur HDR10+, correction des bords des badges |
+| 1.0.0 | Première version complète : bibliothèque, séries, sagas, historique, images, jeux, synchronisation, application en ligne |
+
