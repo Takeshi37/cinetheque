@@ -923,7 +923,7 @@ https://www.imdb.com/title/tt0110912/"></textarea>
 <div class="modal" id="mSettings">
   <div class="dialog">
     <button class="icon-btn close" data-close=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
-    <div class="dlg-head"><h2>Paramètres</h2><span class="app-ver" title="Version de Cinéthèque">Version 2.8.3</span></div>
+    <div class="dlg-head"><h2>Paramètres</h2><span class="app-ver" title="Version de Cinéthèque">Version 2.8.4</span></div>
     <div class="dlg-body">
       <label class="lbl">Clé API TMDB (v3) ou jeton d'accès en lecture (v4)</label>
       <div class="row-flex">
@@ -4476,9 +4476,24 @@ function teamInfo(name){
 const canonTeam = name => { if(!name) return ''; const t = teamInfo(name); return t ? t.n : String(name).trim(); };
 const teamStyle = name => { const t = teamInfo(name) || TEAM_DEF; return `--c:${teamBg(t)};--tc:${t.fg || '#fff'}`; };
 const teamBadge = name => `<span class="team-b" style="${teamStyle(name)}">${esc(name)}</span>`;
+// Teams supprimées (pour que la synchro ne les fasse pas revenir depuis un autre appareil)
+const teamDelList = () => Array.isArray(settings.teamsDel) ? settings.teamsDel : (settings.teamsDel = []);
+const markTeamDel = n => { const l = teamDelList(), k = String(n).toLowerCase(); if(!l.includes(k)) l.push(k); };
+const unmarkTeamDel = n => { settings.teamsDel = teamDelList().filter(x => x !== String(n).toLowerCase()); };
+// Fusion des teams de deux appareils : on garde les deux listes (en cas de doublon, la version en ligne l'emporte), sauf les teams supprimées
+function mergeTeams(local, remote, del){
+  const d = new Set((del || []).map(x => String(x).toLowerCase())), out = [], idx = {};
+  (local || []).concat(remote || []).forEach(t => {
+    if(!t || !t.n || d.has(t.n.toLowerCase())) return;
+    const k = t.n.toLowerCase();
+    if(k in idx) out[idx[k]] = Object.assign({}, out[idx[k]], t); else { idx[k] = out.length; out.push(Object.assign({}, t)); }
+  });
+  return out;
+}
+const teamNames = l => (l || []).map(t => t && t.n && t.n.toLowerCase()).filter(Boolean);
 function learnTeam(name){
   if(!name || teamInfo(name)) return;
-  myTeams().push({ n:name, cat:'', c:TEAM_DEF.c.slice(), fg:TEAM_DEF.fg }); saveSettings();
+  unmarkTeamDel(name); myTeams().push({ n:name, cat:'', c:TEAM_DEF.c.slice(), fg:TEAM_DEF.fg }); saveSettings();
 }
 // Lit le nom d'une release : type, team, codec
 function parseRelease(name){
@@ -5552,12 +5567,12 @@ $('#teamEd').addEventListener('change', e => {
   if(!e.target.classList.contains('te-n')) return;
   const row = e.target.closest('[data-ti]'), t = myTeams()[+row.dataset.ti], v = e.target.value.trim();
   if(!v || myTeams().some(x => x !== t && x.n.toLowerCase() === v.toLowerCase())){ e.target.value = t.n; toast('Nom vide ou déjà utilisé', 'err'); return; }
-  t.n = v; teamEdSave();
+  markTeamDel(t.n); unmarkTeamDel(v); t.n = v; teamEdSave();
 });
 $('#teamEd').addEventListener('click', e => {
   const b = e.target.closest('[data-te]'); if(!b) return;
   const i = +b.closest('[data-ti]').dataset.ti, l = myTeams(), t = l[i];
-  if(b.dataset.te === 'del'){ if(confirm(`Supprimer la team « ${t.n} » ?`)){ l.splice(i, 1); teamEdSave(); } return; }
+  if(b.dataset.te === 'del'){ if(confirm(`Supprimer la team « ${t.n} » ?`)){ markTeamDel(t.n); l.splice(i, 1); teamEdSave(); } return; }
   t.c = t.c && t.c.length ? t.c : TEAM_DEF.c.slice();
   if(b.dataset.te === 'addc' && t.c.length < 4) t.c.push(t.c[t.c.length - 1]);
   if(b.dataset.te === 'delc' && t.c.length > 1) t.c.pop();
@@ -5565,7 +5580,7 @@ $('#teamEd').addEventListener('click', e => {
 });
 $('#teamAdd').addEventListener('click', () => {
   const l = myTeams(); let n = 'Nouvelle team', k = 2; while(l.some(t => t.n === n)) n = 'Nouvelle team ' + k++;
-  l.push({ n, cat:'', c:['#3d9bff','#7c3aed'], fg:'#ffffff' }); teamEdSave();
+  unmarkTeamDel(n); l.push({ n, cat:'', c:['#3d9bff','#7c3aed'], fg:'#ffffff' }); teamEdSave();
   const rows = $$('#teamEd .te-row'); const last = rows[rows.length - 1]; if(last){ const inp = last.querySelector('.te-n'); inp.focus(); inp.select(); }
 });
 $('#teamExp').addEventListener('click', () => {
@@ -5591,6 +5606,7 @@ function importTeams(d){
       const t = { n:String(x.n), cat:x.cat || '', c:Array.isArray(x.c) && x.c.length ? x.c.slice(0, 4) : TEAM_DEF.c.slice(), fg:x.fg || '#ffffff' };
       if(Array.isArray(x.alias)) t.alias = x.alias;
       const i = l.findIndex(y => y.n.toLowerCase() === t.n.toLowerCase());
+      unmarkTeamDel(t.n);
       if(i >= 0){ l[i] = Object.assign(l[i], t); upd++; } else { l.push(t); add++; }
     });
     teamEdSave(); const tb = $('.team-box'); if(tb) tb.open = true;
@@ -6476,7 +6492,7 @@ function openFolderView(id){ view = 'folder:' + id; render(); window.scrollTo({ 
 /* ================= Synchronisation GitHub + app en ligne ================= */
 const SYNC_DESC = 'Cinéthèque — synchronisation (ne pas supprimer)';
 const SYNC_FILE = 'cinetheque-data.json';
-const SYNC_SET_KEYS = ['key','lang','rawgKey','sgdbKey','sgdbProxy','slideSec','teams','customTeams','customSup','lastSupport','customGamePlats','lastGamePlatform','histMigrated','appUrl'];
+const SYNC_SET_KEYS = ['key','lang','rawgKey','sgdbKey','sgdbProxy','slideSec','teams','teamsDel','customTeams','customSup','lastSupport','customGamePlats','lastGamePlatform','histMigrated','appUrl'];
 const S = () => settings.sync || null;
 const syncOn = () => !!(settings.sync && settings.sync.token && settings.sync.gistId);
 const saveSyncMeta = () => { try{ localStorage.setItem(LS_SET, JSON.stringify(settings)); }catch(e){} };
@@ -6535,7 +6551,11 @@ function applyRemote(d){
   try{
     films = d.films || []; folders = d.folders || []; logs = d.history || []; games = d.games || [];
     const keep = settings.sync;
+    const lt = settings.teams, ld = settings.teamsDel;
     if(d.settings) SYNC_SET_KEYS.forEach(k => { if(d.settings[k] !== undefined && !(isEmptyVal(d.settings[k]) && !isEmptyVal(settings[k]))) settings[k] = d.settings[k]; });
+    const rs = d.settings || {}, del = [...new Set([].concat(ld || [], rs.teamsDel || []))];
+    settings.teamsDel = del;
+    settings.teams = mergeTeams(lt, rs.teams, del);
     settings.sync = keep;
     save(); saveFolders(); saveLogs(); saveGames();
     migrateData();
@@ -6556,7 +6576,20 @@ function scheduleSync(){
   syncTimer = setTimeout(() => syncNow(), 2500);
 }
 const isEmptyVal = v => v === undefined || v === null || (Array.isArray(v) && !v.length);
-const settingsMissingOnline = remote => SYNC_SET_KEYS.some(k => !isEmptyVal(settings[k]) && isEmptyVal((remote.settings || {})[k]));
+const settingsMissingOnline = remote => {
+  const rs = remote.settings || {};
+  if(SYNC_SET_KEYS.some(k => !isEmptyVal(settings[k]) && isEmptyVal(rs[k]))) return true;
+  // une team présente ici mais pas en ligne
+  const rn = new Set(teamNames(rs.teams));
+  return teamNames(settings.teams).some(n => !rn.has(n));
+};
+// Avant d'envoyer : on récupère les teams de l'autre appareil pour ne jamais les effacer
+function mergeRemoteTeams(remote){
+  const rs = (remote && remote.settings) || {};
+  const del = [...new Set([].concat(settings.teamsDel || [], rs.teamsDel || []))];
+  const m = mergeTeams(settings.teams, rs.teams, del);
+  if(m.length !== (settings.teams || []).length || del.length !== (settings.teamsDel || []).length){ settings.teams = m; settings.teamsDel = del; try{ localStorage.setItem(LS_SET, JSON.stringify(settings)); }catch(e){} }
+}
 async function syncNow(manual){
   if(!syncOn()) return;
   if(syncBusy){ syncAgain = true; return; }
@@ -6567,9 +6600,9 @@ async function syncNow(manual){
     const rrev = (remote && remote.rev) || 0, s = S();
     if(rrev > (s.base || 0)){
       // Modifié des deux côtés : la version la plus récente gagne, sans rien demander
-      if(s.dirty && (s.changedAt || 0) > rrev) await pushRemote();
+      if(s.dirty && (s.changedAt || 0) > rrev){ mergeRemoteTeams(remote); await pushRemote(); }
       else { applyRemote(remote); if(!manual) toast('Mis à jour depuis ton autre appareil', 'ok'); }
-    } else if(s.dirty || !remote){ await pushRemote(); }
+    } else if(s.dirty || !remote){ if(remote) mergeRemoteTeams(remote); await pushRemote(); }
     // Un réglage présent ici mais absent en ligne (envoyé par une ancienne version de l'app) : on le renvoie
     else if(remote && settingsMissingOnline(remote)){ await pushRemote(); }
     S().last = Date.now(); saveSyncMeta(); syncErr = '';
@@ -6689,7 +6722,7 @@ self.addEventListener('fetch', e => {
 });`;
 const README_MD = `# 🎬 Cinéthèque
 
-**Version 2.8.3**
+**Version 2.8.4**
 
 **Ton suivi personnel de films, séries et jeux vidéo, dans l'esprit de Kodi (skin Arctic Fuse 3).**
 Une seule app, sur ton PC et ton téléphone, synchronisée entre les deux. Gratuite, sans pub, sans abonnement, et sans compte à créer chez quelqu'un d'autre : **tes données restent chez toi**.
@@ -6700,7 +6733,7 @@ Une seule app, sur ton PC et ton téléphone, synchronisée entre les deux. Grat
 
 ---
 
-## Nouveautés de la 2.8.3
+## Nouveautés de la 2.8.4
 
 - **Réglages privés** : certains réglages personnels des détails techniques restent dans tes données privées (synchronisées avec ton téléphone), avec leur éditeur dans ⚙ Paramètres.
 - **La bonne piste audio** : quand la fiche MediaInfo contient plusieurs pistes, l'app prend le débit de celle qui correspond à tes boutons Son (codec, canaux, Atmos/DTS:X) et Langue (VF, VO…). La liste des pistes s'affiche pour corriger d'un clic.
@@ -7088,7 +7121,8 @@ Les numéros suivent la convention **MAJEUR.MINEUR.CORRECTIF** : une nouveauté 
 
 | Version | Contenu |
 |---|---|
-| **2.8.3** | Nouvelles captures d'écran (PC et téléphone) et bouton « Envoyer des captures » ; les réglages privés passent aussi au téléphone quand un ancien appareil les avait oubliés |
+| **2.8.4** | Synchro des réglages privés fiabilisée : les listes de tes deux appareils sont fusionnées, un appareil vide n'efface plus l'autre |
+| 2.8.3 | Nouvelles captures d'écran (PC et téléphone) et bouton « Envoyer des captures » ; les réglages privés passent aussi au téléphone quand un ancien appareil les avait oubliés |
 | 2.8.2 | Textes du guide simplifiés ; détails techniques plus sobres pour un nouvel utilisateur |
 | 2.8.1 | Correction de l'import d'un fichier de réglages depuis « Sauvegarde → Importer » |
 | 2.8.0 | Réglages privés des détails techniques, avec leur éditeur dans les paramètres |
