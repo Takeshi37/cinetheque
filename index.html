@@ -293,6 +293,7 @@ footer .tmdb{font-weight:800;letter-spacing:.08em;background:linear-gradient(90d
 .s-art-nm small{display:block;font-weight:500;font-size:.72rem;color:#c9d4e3;text-shadow:0 1px 4px rgba(0,0,0,.8)}
 .s-art .btn{position:relative;z-index:1;backdrop-filter:blur(3px);background:rgba(13,17,23,.55)}
 .s-artpick{display:flex;flex-wrap:wrap;gap:8px;padding:12px 14px;background:rgba(0,0,0,.28);border-bottom:1px solid var(--line)}
+.w-art-pick.poster{width:84px;aspect-ratio:2/3}
 .s-artpick .w-art-hint{flex-basis:100%;margin:0 0 4px}
 @media(max-width:600px){.s-art{height:118px}.s-art-nm{font-size:.9rem}}
 .ep{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;grid-template-areas:"chk img info btn";align-items:center;gap:14px;padding:10px 14px;border-bottom:1px solid rgba(255,255,255,.04)}
@@ -945,7 +946,7 @@ https://www.imdb.com/title/tt0110912/"></textarea>
 <div class="modal" id="mSettings">
   <div class="dialog">
     <button class="icon-btn close" data-close=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
-    <div class="dlg-head"><h2>Paramètres</h2><span class="app-ver" title="Version de Cinéthèque">Version 2.9.0</span></div>
+    <div class="dlg-head"><h2>Paramètres</h2><span class="app-ver" title="Version de Cinéthèque">Version 2.11.0</span></div>
     <div class="dlg-body">
       <label class="lbl">Clé API TMDB (v3) ou jeton d'accès en lecture (v4)</label>
       <div class="row-flex">
@@ -5089,7 +5090,7 @@ function openDetail(k){
     </div>
     <div class="d-body">
       <div>
-        ${f.poster ? `<img class="d-poster editable" data-art="poster" title="Changer la jaquette" src="${img(f.poster,'w500')}" alt="">` : `<div class="d-poster editable" data-art="poster" title="Choisir une jaquette"></div>`}
+        ${f.poster ? `<img class="d-poster editable" data-art="posterDetail" title="Changer la jaquette de la fiche" src="${img(detailCover(f),'w500')}" alt="">` : `<div class="d-poster editable" data-art="posterDetail" title="Choisir une jaquette"></div>`}
         <div class="d-links">
           <button class="btn" data-art="poster">🖼 Modifier les images</button>
           <button class="btn" data-plan-open="${esc(k)}">${planBtnLabel(f)}</button>
@@ -5149,7 +5150,7 @@ function openDetail(k){
     dirty = true;
   });
   if(isTv(f)){
-    openSeasons = new Set(); seasonArtOpen = null;
+    openSeasons = new Set(); seasonArtOpen = null; seasonPosterOpen = null;
     const nx = nextEp(f), rs = regSeasons(f);
     if(nx) openSeasons.add(nx.s); else if(rs.length === 1) openSeasons.add(rs[0].n);
     if(f.seasonsList) renderSeasons(k);
@@ -5311,6 +5312,33 @@ function seasonArtPickHTML(f, n){
   seasonArtCandidates(f, n).forEach(c => { if(c.src !== auto) html += cell(c.src, c.label, false); });
   return html;
 }
+// Jaquette (cover) par saison — auto = jaquette TMDB de la saison, modifiable. Affichée dans le Planning.
+function seasonPosterAuto(f, n){
+  const s = (f.seasonsList || []).find(x => x.n === n);
+  return (s && s.poster) || f.poster || '';
+}
+function seasonPosterOf(f, n){ return (f.seasonPoster && f.seasonPoster[n]) || seasonPosterAuto(f, n); }
+function setSeasonPoster(f, n, src){
+  f.seasonPoster = f.seasonPoster || {};
+  if(!src || src === seasonPosterAuto(f, n)) delete f.seasonPoster[n]; else f.seasonPoster[n] = src;
+  if(!Object.keys(f.seasonPoster).length) delete f.seasonPoster;
+  if(save() === false){ toast('Image trop lourde pour le stockage du navigateur.', 'err', 4000); return; }
+  seasonPosterOpen = null; renderSeasons(f.key); render(true);
+}
+function seasonPosterPickHTML(f, n){
+  const cur = seasonPosterOf(f, n), auto = seasonPosterAuto(f, n);
+  const seen = new Set(), cands = [];
+  const add = (src, label) => { if(src && !seen.has(src)){ seen.add(src); cands.push({ src, label }); } };
+  (f.seasonsList || []).forEach(s => add(s.poster, s.n === 0 ? 'Spéciaux' : 'Saison ' + s.n));
+  add(f.poster, 'Jaquette principale');
+  const cell = (src, label, isAuto) => `<button type="button" class="w-art-pick poster${cur === src ? ' on' : ''}" data-sp="${n}" data-src="${esc(src)}" title="${esc(label)}">
+      <img loading="lazy" src="${img(src, 'w185')}" alt=""><span class="w-art-lb">${isAuto ? 'Auto · ' : ''}${esc(label)}</span></button>`;
+  let html = `<p class="w-art-hint">Jaquette de cette saison (visible dans le Planning) — par défaut la jaquette TMDB de la saison, choisis-en une autre si tu veux.</p>`;
+  html += cell(auto, 'par défaut', true);
+  cands.forEach(c => { if(c.src !== auto) html += cell(c.src, c.label, false); });
+  return html;
+}
+let seasonPosterOpen = null;
 function applySeasonHero(f){
   const h = $('#detailDlg .d-hero'); if(!h || curDetail !== f.key) return;
   const open = [...openSeasons][openSeasons.size ? openSeasons.size - 1 : 0];
@@ -5352,8 +5380,9 @@ function renderSeasons(k){
       </div>
       ${open ? `<div class="s-art" style="background-image:url('${img(seasonArtOf(f, s.n), 'w780')}')">
         <div class="s-art-in"><div class="s-art-nm">${esc(label)}<small>Fan art de la saison</small></div>
-          <button class="btn sm" data-sartedit="${s.n}">${seasonArtOpen === s.n ? 'Fermer' : '✎ Changer le fan art'}</button></div>
-      </div>${seasonArtOpen === s.n ? `<div class="s-artpick" data-sartgrid="${s.n}">${seasonArtPickHTML(f, s.n)}</div>` : ''}
+          <button class="btn sm" data-spedit="${s.n}">${seasonPosterOpen === s.n ? 'Fermer' : '✎ Jaquette'}</button>
+          <button class="btn sm" data-sartedit="${s.n}">${seasonArtOpen === s.n ? 'Fermer' : '✎ Fan art'}</button></div>
+      </div>${seasonArtOpen === s.n ? `<div class="s-artpick" data-sartgrid="${s.n}">${seasonArtPickHTML(f, s.n)}</div>` : ''}${seasonPosterOpen === s.n ? `<div class="s-artpick" data-sppick="${s.n}">${seasonPosterPickHTML(f, s.n)}</div>` : ''}
       <div class="s-eps" data-eps="${s.n}">${episodesHTML(f, s)}</div>` : ''}
     </div>`;
   }
@@ -5396,14 +5425,20 @@ function onSeasonsClick(e){
   else if((b = t.closest('[data-ep]'))){ const [n, ep] = b.dataset.ep.split(':').map(Number); toggleEp(f, n, ep); changed = true; }
   else if((b = t.closest('[data-upto]'))){ const [n, ep] = b.dataset.upto.split(':').map(Number); markUpTo(f, n, ep); changed = true; }
   else if((b = t.closest('[data-sart]'))){ setSeasonArt(f, +b.dataset.sart, b.dataset.src); return; }
+  else if((b = t.closest('[data-sp]'))){ setSeasonPoster(f, +b.dataset.sp, b.dataset.src); return; }
   else if((b = t.closest('[data-sartedit]'))){
-    const n = +b.dataset.sartedit; seasonArtOpen = seasonArtOpen === n ? null : n;
+    const n = +b.dataset.sartedit; seasonArtOpen = seasonArtOpen === n ? null : n; seasonPosterOpen = null;
+    renderSeasons(detailKey); return;
+  }
+  else if((b = t.closest('[data-spedit]'))){
+    const n = +b.dataset.spedit; seasonPosterOpen = seasonPosterOpen === n ? null : n; seasonArtOpen = null;
     renderSeasons(detailKey); return;
   }
   else if((b = t.closest('[data-sh]'))){
     const n = +b.dataset.sh;
     openSeasons.has(n) ? openSeasons.delete(n) : openSeasons.add(n);
     if(seasonArtOpen !== null && !openSeasons.has(seasonArtOpen)) seasonArtOpen = null;
+    if(seasonPosterOpen !== null && !openSeasons.has(seasonPosterOpen)) seasonPosterOpen = null;
     renderSeasons(detailKey); applySeasonHero(f);
     const h = $(`#detailDlg [data-sh="${n}"]`); if(h) h.focus({ preventScroll:true });
     return;
@@ -5767,8 +5802,9 @@ $('#setWipe').addEventListener('click', () => {
 
 /* ---------- Éditeur d'images (façon Jellyfin / Kodi) ---------- */
 let curDetail = null;
-const ART_LABEL = { poster:'Jaquette', backdrop:'Fanart / bannière', logo:'Logo' };
-const ART_DONE = { poster:'Jaquette mise à jour ✓', backdrop:'Fanart mis à jour ✓', logo:'Logo mis à jour ✓' };
+const ART_LABEL = { poster:'Jaquette', posterDetail:'Jaquette de la fiche', backdrop:'Fanart / bannière', logo:'Logo' };
+const ART_DONE = { poster:'Jaquette mise à jour ✓', posterDetail:'Jaquette de la fiche mise à jour ✓', backdrop:'Fanart mis à jour ✓', logo:'Logo mis à jour ✓' };
+const detailCover = f => (f && (f.posterDetail || f.poster)) || '';
 let artCtx = null;
 function artTarget(){
   if(!artCtx) return null;
@@ -5783,6 +5819,7 @@ function artCurrent(field){
     if(field === 'backdrop') return folderCover(t);
     return field === 'logo' ? folderLogo(t) : ((t.custom && t.custom[field]) || '');
   }
+  if(field === 'posterDetail') return t.posterDetail || t.poster || '';
   return t[field] || '';
 }
 const isCustomArt = field => { const t = artTarget(); return !!(t && t.custom && Object.prototype.hasOwnProperty.call(t.custom, field)); };
@@ -5817,14 +5854,15 @@ function afterArtChange(){
     const h = dlg.querySelector('.d-hero'); if(h) h.style.backgroundImage = `url('${img(t.backdrop,'w1280')}')`;
     const lg = dlg.querySelector('.d-logo'); if(lg) lg.innerHTML = t.logo ? `<img src="${img(t.logo,'w500')}" alt="">` : `<h1>${esc(t.title)}</h1>`;
     const pv = dlg.querySelector('.d-poster');
-    const pimg = t.poster || (artCtx.kind === 'game' ? t.backdrop : '');
-    if(pv && pimg){ if(pv.tagName === 'IMG') pv.src = img(pimg,'w500'); else pv.outerHTML = `<img class="d-poster editable" data-art="poster" src="${img(pimg,'w500')}" alt="">`; }
-    dlg.querySelectorAll('.d-poster[data-art]').forEach(b => b.onclick = () => openArt(artCtx.kind, artCtx.id, 'poster'));
+    const pf = artCtx.kind === 'game' ? 'poster' : 'posterDetail';
+    const pimg = artCtx.kind === 'game' ? (t.poster || t.backdrop) : detailCover(t);
+    if(pv && pimg){ if(pv.tagName === 'IMG') pv.src = img(pimg,'w500'); else pv.outerHTML = `<img class="d-poster editable" data-art="${pf}" src="${img(pimg,'w500')}" alt="">`; }
+    dlg.querySelectorAll('.d-poster[data-art]').forEach(b => b.onclick = () => openArt(artCtx.kind, artCtx.id, pf));
     startDetailSlides(t);
   }
 }
 function openArt(kind, id, field){
-  const fields = kind === 'folder' ? ['backdrop','logo'] : ['poster','backdrop','logo'];
+  const fields = kind === 'folder' ? ['backdrop','logo'] : kind === 'game' ? ['poster','backdrop','logo'] : ['poster','posterDetail','backdrop','logo'];
   artCtx = { kind, id, fields, field: fields.includes(field) ? field : fields[0], sources:null, lang:'all' };
   const t = artTarget(); if(!t) return;
   $('#artTitle').textContent = `Images · ${t.title || t.name}`;
@@ -5905,13 +5943,15 @@ function renderArtPanel(){
   const curEl = $('#artCur');
   curEl.className = 'art-cur' + (field === 'logo' ? ' logo' : '');
   curEl.innerHTML = `<div class="pv">${cur ? `<img src="${img(cur, field === 'backdrop' ? 'w780' : 'w342')}" alt="">` : '<span class="hint" style="margin:0;padding:0 10px">Aucune</span>'}</div>
-    <div class="t">${{ poster:'Jaquette actuelle', backdrop:'Fanart actuel', logo:'Logo actuel' }[field]}${custom ? ' · <b style="color:var(--accent2)">personnalisé</b>' : ' · par défaut'}
-      <small>${custom ? (String(cur).startsWith('data:') ? 'Image importée depuis ton PC' : esc(String(cur).slice(0,120))) : 'Image choisie automatiquement'}</small></div>
+    <div class="t">${{ poster:'Jaquette actuelle', posterDetail:'Jaquette de la fiche', backdrop:'Fanart actuel', logo:'Logo actuel' }[field]}${custom ? ' · <b style="color:var(--accent2)">personnalisé</b>' : ' · par défaut'}
+      <small>${custom ? (String(cur).startsWith('data:') ? 'Image importée depuis ton PC' : esc(String(cur).slice(0,120))) : (field === 'posterDetail' ? 'Reprend ta jaquette principale' : 'Image choisie automatiquement')}</small></div>
     ${custom ? `<button class="btn sm" id="artReset">${ICON.undo} Rétablir par défaut</button>` : ''}
     ${field === 'logo' && cur ? `<button class="btn sm danger" id="artNone">Sans logo (titre texte)</button>` : ''}`;
   const rs = $('#artReset'); if(rs) rs.onclick = () => resetArt(field);
   const nn = $('#artNone'); if(nn) nn.onclick = () => setArt('logo', '');
-  $('#artHint').textContent = ART_HINT[artCtx.kind];
+  $('#artHint').textContent = field === 'posterDetail'
+    ? 'Jaquette affichée seulement sur la fiche ouverte (idéale sans texte, puisque le logo est déjà en haut). Les grilles Accueil, À voir, Tous… gardent ta jaquette principale. Vide = reprend la jaquette principale.'
+    : ART_HINT[artCtx.kind];
   const sb = $('#artSlides');
   if(field === 'backdrop'){
     const n = artSlides().length;
@@ -5922,10 +5962,11 @@ function renderArtPanel(){
     const ss = $('#artSlSec'); if(ss) ss.onchange = () => { settings.slideSec = +ss.value; saveSettings(); if(currentHero) setHero(currentHero, true); startDetailSlides(artTarget()); toast(+ss.value ? 'Défilement réglé ✓' : 'Défilement désactivé', 'ok'); };
     const c = $('#artSlClear'); if(c) c.onclick = () => { const t = artTarget(); delete t.slides; saveArtTarget(); afterArtChange(); };
   } else sb.hidden = true;
+  const skey = field === 'posterDetail' ? 'poster' : field;
   const grid = $('#artGrid');
-  grid.className = 'art-grid ' + field;
+  grid.className = 'art-grid ' + skey;
   if(!artCtx.sources){ $('#artLang').innerHTML = ''; grid.innerHTML = '<div class="hint"><span class="spinner"></span> Chargement des images…</div>'; return; }
-  let list = artCtx.sources[field] || [];
+  let list = artCtx.sources[skey] || [];
   const langs = [...new Set(list.map(x => x.lang))];
   const LL = { all:'Toutes', none:'Sans texte', film:'Films du dossier' };
   if(artCtx.kind === 'film' && langs.length > 1){
@@ -5933,7 +5974,7 @@ function renderArtPanel(){
     $('#artLang').innerHTML = ['all'].concat(langs.sort((a,b) => (a==='none'?-1:0) - (b==='none'?-1:0))).slice(0, 14).map(l => `<button class="fchip${artCtx.lang === l ? ' on' : ''}" data-al="${l}">${LL[l] || l.toUpperCase()}${l !== 'all' ? ' · ' + list.filter(x => x.lang === l).length : ''}</button>`).join('');
     if(artCtx.lang !== 'all') list = list.filter(x => x.lang === artCtx.lang);
   } else $('#artLang').innerHTML = '';
-  const size = field === 'poster' ? 'w342' : field === 'backdrop' ? 'w780' : 'w500';
+  const size = (field === 'poster' || field === 'posterDetail') ? 'w342' : field === 'backdrop' ? 'w780' : 'w500';
   const sl = field === 'backdrop' ? artSlides() : null;
   grid.innerHTML = list.length ? list.slice(0, 120).map(x => { const si = sl ? sl.indexOf(x.src) : -1; return `<div class="art-wrap"><button class="art-it${x.src === cur ? ' sel' : ''}" data-src="${esc(x.src)}" title="${esc(x.label)}"><img loading="lazy" src="${x.thumb || img(x.src, size)}" alt=""><span class="tg">${esc(x.label)}</span></button>${sl ? `<button class="sl-tg${si >= 0 ? ' on' : ''}" data-slide="${esc(x.src)}" title="${si >= 0 ? 'Retirer du diaporama' : 'Ajouter au diaporama'}">${si >= 0 ? si + 1 : '＋'}</button>` : ''}</div>`; }).join('')
     : `<p class="hint">${artCtx.sources.error ? esc(artCtx.sources.error) : 'Aucune image proposée ici : utilise une URL ou importe un fichier.'}</p>`;
@@ -6852,7 +6893,7 @@ self.addEventListener('fetch', e => {
 });`;
 const README_MD = `# 🎬 Cinéthèque
 
-**Version 2.9.0**
+**Version 2.11.0**
 
 **Ton suivi personnel de films, séries et jeux vidéo, dans l'esprit de Kodi (skin Arctic Fuse 3).**
 Une seule app, sur ton PC et ton téléphone, synchronisée entre les deux. Gratuite, sans pub, sans abonnement, et sans compte à créer chez quelqu'un d'autre : **tes données restent chez toi**.
@@ -6863,8 +6904,10 @@ Une seule app, sur ton PC et ton téléphone, synchronisée entre les deux. Grat
 
 ---
 
-## Nouveautés de la 2.9.0
+## Nouveautés de la 2.11.0
 
+- **Jaquette par saison (Planning)** : dans le Planning, chaque visionnage prévu d'une série affiche la jaquette de **sa** saison (saison 2 → jaquette de la saison 2), au lieu d'une seule jaquette pour toute la série. C'est automatique (jaquette TMDB de la saison) et modifiable : dans la fiche, ouvre une saison puis **✎ Jaquette**. Les autres onglets (Accueil, À voir, Tous, Saga) gardent la jaquette générale.
+- **Jaquette de la fiche** : tu peux choisir, juste pour la fiche ouverte, une affiche **sans texte** (le logo est déjà affiché en haut), via « 🖼 Modifier les images » → onglet **Jaquette de la fiche**. Les grilles (Accueil, À voir, En cours, Tous, Saga…) gardent ta jaquette principale avec son logo. Par défaut, la fiche reprend la jaquette principale : rien ne change tant que tu ne choisis pas une affiche sobre.
 - **Fan art par visionnage** : dans la fenêtre de visionnage, tu choisis le fan art de ce visionnage précis. Si tu as préparé un diaporama, ses images sont proposées d'abord ; sinon tu peux charger tout le lot d'images TMDB et prendre celle que tu veux. L'historique affiche la vignette choisie.
 - **Fan art par saison** : chaque saison d'une série reçoit automatiquement son propre fan art (une image de la saison), modifiable d'un clic. De quoi distinguer les saisons d'un coup d'œil.
 - **Bannière mieux cadrée sur téléphone** : la bannière de la fiche est désormais rognée un peu en haut *et* un peu en bas (sa partie centrale) au lieu du haut seulement, pour un rendu plus équilibré.
@@ -7254,6 +7297,8 @@ Les numéros suivent la convention **MAJEUR.MINEUR.CORRECTIF** : une nouveauté 
 
 | Version | Contenu |
 |---|---|
+| **2.11.0** | Jaquette par saison dans le Planning : chaque épisode prévu affiche la jaquette de sa saison (auto TMDB, modifiable via ✎ Jaquette dans la fiche) |
+| **2.10.0** | Jaquette propre à la fiche du film : une affiche sans texte sur la fiche, sans toucher aux jaquettes des grilles (onglet « Jaquette de la fiche » dans Modifier les images) |
 | **2.9.0** | Fan art par visionnage (choisi dans l'historique), fan art par saison (automatique, modifiable), et bannière de la fiche mieux cadrée sur téléphone (rognée haut *et* bas) |
 | **2.8.5** | Vues Saga : fondu du bas allégé pour ne plus laisser de zone noire quand il y a peu de films |
 | 2.8.4 | Synchro des réglages privés fiabilisée : les listes de tes deux appareils sont fusionnées, un appareil vide n'efface plus l'autre |
@@ -7288,7 +7333,8 @@ Les numéros suivent la convention **MAJEUR.MINEUR.CORRECTIF** : une nouveauté 
 | 1.3.0 à 1.3.2 | DCP et 3D cumulables, bouton HDR, ordre fixe des badges, DTS:X avant les canaux |
 | 1.2.0 | IMAX cumulable avec la qualité |
 | 1.1.0 à 1.1.2 | Catégorie Lecteur, Shield, couleur HDR10+, correction des bords des badges |
-| 1.0.0 | Première version complète : bibliothèque, séries, sagas, historique, images, jeux, synchronisation, application en ligne |`;
+| 1.0.0 | Première version complète : bibliothèque, séries, sagas, historique, images, jeux, synchronisation, application en ligne |
+`;
 function iconDataURL(size, maskable){
   const c = document.createElement('canvas'); c.width = c.height = size;
   const x = c.getContext('2d'), r = maskable ? 0 : size * 0.22;
@@ -7580,7 +7626,7 @@ function planItems(){
   const t = today(), out = [];
   films.forEach(f => {
     const ps = plansOf(f);
-    ps.forEach(p => out.push({ f, pid:p.id, date:p.date, time:p.time || '', ep:f.type === 'tv' ? planEpLabel(f, p) : '', platform:p.platform || '', kind:'plan' }));
+    ps.forEach(p => { const pe = f.type === 'tv' ? planEps(f, p) : []; out.push({ f, pid:p.id, date:p.date, time:p.time || '', ep:f.type === 'tv' ? planEpLabel(f, p) : '', season:pe.length ? pe[0][0] : null, platform:p.platform || '', kind:'plan' }); });
     if(ps.length) return;
     if(f.type === 'movie' && f.status === 'towatch' && f.date && f.date > t) out.push({ f, date:f.date, kind:'release' });
   });
@@ -7592,7 +7638,8 @@ function planCardHTML(x){
   const acts = x.kind === 'plan'
     ? `<div class="p-acts"><button class="p-btn" data-plan-act="seen" data-k="${esc(f.key)}" data-pid="${esc(x.pid)}" title="C'est vu">${ICON.check}</button><button class="p-btn" data-plan-act="edit" data-k="${esc(f.key)}" data-pid="${esc(x.pid)}" title="Modifier">${ICON_EDIT}</button><button class="p-btn" data-plan-act="del" data-k="${esc(f.key)}" data-pid="${esc(x.pid)}" title="Retirer du planning">${ICON.close}</button></div>`
     : `<div class="p-acts"><button class="p-btn" data-plan-act="edit" data-k="${esc(f.key)}" title="Planifier">${ICON_CAL}</button></div>`;
-  const art = f.poster ? `<img class="art" loading="lazy" src="${img(f.poster,'w342')}" alt="" onload="this.classList.add('ld')">` : `<div class="noart">${esc(f.title)}</div>`;
+  const cov = (f.type === 'tv' && x.season != null) ? seasonPosterOf(f, x.season) : f.poster;
+  const art = cov ? `<img class="art" loading="lazy" src="${img(cov,'w342')}" alt="" onload="this.classList.add('ld')">` : `<div class="noart">${esc(f.title)}</div>`;
   return `<div class="pitem${late ? ' late' : ''}${x.kind === 'release' ? ' rel' : ''}">
     <div class="card pcard" tabindex="0" data-key="${esc(f.key)}" title="${esc(f.title)}">${art}${acts}</div>
     <div class="pcap"><b>${esc(f.title)}</b>${info ? `<span>${esc(info)}</span>` : ''}${late && f.type === 'tv' ? `<button class="p-shift" data-plan-act="shift" data-k="${esc(f.key)}" data-pid="${esc(x.pid)}">${ICON_SHIFT} Décaler la suite</button>` : ''}</div></div>`;
