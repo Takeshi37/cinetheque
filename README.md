@@ -1,6 +1,6 @@
 # 🎬 Cinéthèque
 
-**Version 2.9.0**
+**Version 2.11.0**
 
 **Ton suivi personnel de films, séries et jeux vidéo, dans l'esprit de Kodi (skin Arctic Fuse 3).**
 Une seule app, sur ton PC et ton téléphone, synchronisée entre les deux. Gratuite, sans pub, sans abonnement, et sans compte à créer chez quelqu'un d'autre : **tes données restent chez toi**.
@@ -11,8 +11,10 @@ Une seule app, sur ton PC et ton téléphone, synchronisée entre les deux. Grat
 
 ---
 
-## Nouveautés de la 2.9.0
+## Nouveautés de la 2.11.0
 
+- **Jaquette par saison (Planning)** : dans le Planning, chaque visionnage prévu d'une série affiche la jaquette de **sa** saison (saison 2 → jaquette de la saison 2), au lieu d'une seule jaquette pour toute la série. C'est automatique (jaquette TMDB de la saison) et modifiable : dans la fiche, ouvre une saison puis **✎ Jaquette**. Les autres onglets (Accueil, À voir, Tous, Saga) gardent la jaquette générale.
+- **Jaquette de la fiche** : tu peux choisir, juste pour la fiche ouverte, une affiche **sans texte** (le logo est déjà affiché en haut), via « 🖼 Modifier les images » → onglet **Jaquette de la fiche**. Les grilles (Accueil, À voir, En cours, Tous, Saga…) gardent ta jaquette principale avec son logo. Par défaut, la fiche reprend la jaquette principale : rien ne change tant que tu ne choisis pas une affiche sobre.
 - **Fan art par visionnage** : dans la fenêtre de visionnage, tu choisis le fan art de ce visionnage précis. Si tu as préparé un diaporama, ses images sont proposées d'abord ; sinon tu peux charger tout le lot d'images TMDB et prendre celle que tu veux. L'historique affiche la vignette choisie.
 - **Fan art par saison** : chaque saison d'une série reçoit automatiquement son propre fan art (une image de la saison), modifiable d'un clic. De quoi distinguer les saisons d'un coup d'œil.
 - **Bannière mieux cadrée sur téléphone** : la bannière de la fiche est désormais rognée un peu en haut *et* un peu en bas (sa partie centrale) au lieu du haut seulement, pour un rendu plus équilibré.
@@ -402,6 +404,8 @@ Les numéros suivent la convention **MAJEUR.MINEUR.CORRECTIF** : une nouveauté 
 
 | Version | Contenu |
 |---|---|
+| **2.11.0** | Jaquette par saison dans le Planning : chaque épisode prévu affiche la jaquette de sa saison (auto TMDB, modifiable via ✎ Jaquette dans la fiche) |
+| **2.10.0** | Jaquette propre à la fiche du film : une affiche sans texte sur la fiche, sans toucher aux jaquettes des grilles (onglet « Jaquette de la fiche » dans Modifier les images) |
 | **2.9.0** | Fan art par visionnage (choisi dans l'historique), fan art par saison (automatique, modifiable), et bannière de la fiche mieux cadrée sur téléphone (rognée haut *et* bas) |
 | **2.8.5** | Vues Saga : fondu du bas allégé pour ne plus laisser de zone noire quand il y a peu de films |
 | 2.8.4 | Synchro des réglages privés fiabilisée : les listes de tes deux appareils sont fusionnées, un appareil vide n'efface plus l'autre |
