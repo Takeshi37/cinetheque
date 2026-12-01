@@ -39,6 +39,10 @@ a{color:inherit;text-decoration:none}
   linear-gradient(90deg,rgba(7,9,12,.97) 0%,rgba(7,9,12,.82) 30%,rgba(7,9,12,.25) 62%,rgba(7,9,12,.35) 100%),
   linear-gradient(0deg,var(--bg) 0%,rgba(7,9,12,.9) 38%,rgba(7,9,12,0) 68%),
   linear-gradient(180deg,rgba(7,9,12,.75) 0%,rgba(7,9,12,0) 18%)}
+.v-saga .bg-shade{background:
+  linear-gradient(90deg,rgba(7,9,12,.9) 0%,rgba(7,9,12,.58) 30%,rgba(7,9,12,.12) 60%,rgba(7,9,12,.2) 100%),
+  linear-gradient(0deg,rgba(7,9,12,.52) 0%,rgba(7,9,12,.16) 34%,rgba(7,9,12,0) 60%),
+  linear-gradient(180deg,rgba(7,9,12,.72) 0%,rgba(7,9,12,0) 16%)}
 .bg-grain{position:absolute;inset:0;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 
 /* ---------- Top bar ---------- */
@@ -282,6 +286,15 @@ footer .tmdb{font-weight:800;letter-spacing:.08em;background:linear-gradient(90d
 .chev{color:var(--dim);font-size:1.4rem;line-height:1;transition:transform .2s;width:14px;text-align:center}
 .season.open .chev{transform:rotate(90deg)}
 .s-eps{border-top:1px solid var(--line);background:rgba(0,0,0,.18)}
+.s-art{position:relative;height:150px;background:#0d1117 center/cover no-repeat;border-bottom:1px solid var(--line)}
+.s-art::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,17,23,.78),rgba(13,17,23,.15) 55%,transparent)}
+.s-art-in{position:absolute;inset:0;display:flex;align-items:flex-end;gap:10px;padding:12px 14px;z-index:1}
+.s-art-nm{font-weight:800;font-size:1.02rem;text-shadow:0 2px 8px rgba(0,0,0,.7);flex:1 1 auto;min-width:0}
+.s-art-nm small{display:block;font-weight:500;font-size:.72rem;color:#c9d4e3;text-shadow:0 1px 4px rgba(0,0,0,.8)}
+.s-art .btn{position:relative;z-index:1;backdrop-filter:blur(3px);background:rgba(13,17,23,.55)}
+.s-artpick{display:flex;flex-wrap:wrap;gap:8px;padding:12px 14px;background:rgba(0,0,0,.28);border-bottom:1px solid var(--line)}
+.s-artpick .w-art-hint{flex-basis:100%;margin:0 0 4px}
+@media(max-width:600px){.s-art{height:118px}.s-art-nm{font-size:.9rem}}
 .ep{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;grid-template-areas:"chk img info btn";align-items:center;gap:14px;padding:10px 14px;border-bottom:1px solid rgba(255,255,255,.04)}
 .ep>.ep-check{grid-area:chk}.ep>img,.ep>.ph{grid-area:img}.ep>.ep-info{grid-area:info}.ep>.ep-upto{grid-area:btn}
 .ep:last-child{border-bottom:0}
@@ -453,6 +466,15 @@ footer .tmdb{font-weight:800;letter-spacing:.08em;background:linear-gradient(90d
 .w-tech-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:12px}
 .w-tech-grid label{display:flex;flex-direction:column;gap:6px;font-size:.8rem;color:var(--dim)}
 .w-tech-grid small{min-height:1em;color:var(--accent2);font-size:.76rem}
+.w-art-hint{font-size:.8rem;color:var(--dim2);margin:2px 0 12px}
+.w-art-grid{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.w-art-pick{position:relative;width:118px;aspect-ratio:16/9;border-radius:8px;overflow:hidden;border:2px solid transparent;background:#0d1117 center/cover no-repeat;cursor:pointer;padding:0;flex:none;display:flex;align-items:center;justify-content:center}
+.w-art-pick img{width:100%;height:100%;object-fit:cover;display:block}
+.w-art-pick.on{border-color:var(--accent)}
+.w-art-pick.on::after{content:'✓';position:absolute;top:3px;right:5px;font-size:.78rem;font-weight:800;color:#fff;text-shadow:0 1px 3px #000}
+.w-art-pick.def{background:linear-gradient(135deg,#1b2330,#0d1117)}
+.w-art-def{font-size:.74rem;font-weight:700;color:var(--dim);letter-spacing:.02em}
+.w-art-lb{position:absolute;left:0;right:0;bottom:0;font-size:.6rem;line-height:1.3;padding:8px 5px 2px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.72));text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .w-nfo{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:2px 0 12px;padding:10px;border:1.5px dashed rgba(255,255,255,.14);border-radius:10px;transition:.15s}
 .w-nfo.drop{border-color:var(--accent);background:rgba(61,155,255,.08)}
 .w-nfo-h{font-size:.78rem;color:var(--dim2)}
@@ -661,7 +683,7 @@ footer .tmdb{font-weight:800;letter-spacing:.08em;background:linear-gradient(90d
   .d-poster{width:160px}
   .box-grid{grid-template-columns:minmax(0,1fr)}
   .field input{width:140px}
-  .d-hero{min-height:300px}
+  .d-hero{min-height:300px;background-size:auto 126%;background-position:center 50%}
   .d-hero-in{padding:22px}
   .d-body{padding:8px 22px 26px}
 }
@@ -806,7 +828,7 @@ footer .tmdb{font-weight:800;letter-spacing:.08em;background:linear-gradient(90d
   .hero-logo h1{font-size:2rem}
   .hero-ov{-webkit-line-clamp:2;font-size:.88rem}
   .hero-actions{margin-top:12px}
-  .d-hero{min-height:240px}
+  .d-hero{min-height:240px;background-size:auto 124%;background-position:center 50%}
   .d-logo img{max-height:70px;max-width:38vw}
 }
 .sync-grid{display:grid;grid-template-columns:repeat(2,max-content);gap:10px;margin-top:12px}
@@ -923,7 +945,7 @@ https://www.imdb.com/title/tt0110912/"></textarea>
 <div class="modal" id="mSettings">
   <div class="dialog">
     <button class="icon-btn close" data-close=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
-    <div class="dlg-head"><h2>Paramètres</h2><span class="app-ver" title="Version de Cinéthèque">Version 2.8.4</span></div>
+    <div class="dlg-head"><h2>Paramètres</h2><span class="app-ver" title="Version de Cinéthèque">Version 2.9.0</span></div>
     <div class="dlg-body">
       <label class="lbl">Clé API TMDB (v3) ou jeton d'accès en lecture (v4)</label>
       <div class="row-flex">
@@ -1038,6 +1060,12 @@ https://www.imdb.com/title/tt0110912/"></textarea>
         <label class="chk" id="wRewatchWrap"><input type="checkbox" id="wRewatch"> Re-visionnage</label>
       </div>
       <div id="wGroups"></div>
+      <details class="w-tech w-art" id="wArt" hidden="">
+        <summary>Fan art de ce visionnage <span>facultatif</span></summary>
+        <p class="w-art-hint" id="wArtHint"></p>
+        <div class="w-art-grid" id="wArtGrid"></div>
+        <button type="button" class="btn sm" id="wArtMore" hidden="">Charger toutes les images TMDB</button>
+      </details>
       <details class="w-tech" id="wTech">
         <summary>Détails techniques <span>facultatif</span></summary>
         <div class="w-nfo" id="tNfoZone">
@@ -4673,7 +4701,8 @@ function techText(t){
 const hasTech = h => !!techText(h.tech);
 function hentryHTML(h){
   const f = logFilm(h), live = byKey(h.key);
-  const thumb = f.backdrop ? `style="background-image:url('${img(f.backdrop,'w500')}')"` : '';
+  const bd = h.art || f.backdrop;
+  const thumb = bd ? `style="background-image:url('${img(bd,'w500')}')"` : '';
   const logo = f.logo ? `<img loading="lazy" src="${img(f.logo,'w300')}" alt="">` : `<span class="tt">${esc(f.title || '')}</span>`;
   const stars = live && live.myRating && isTitleKind(h) ? `<span class="h-stars">${'★'.repeat(live.myRating)}</span>` : '';
   const sups = supBadges(h) || '<span class="none">Support non précisé — clique sur ✎ pour l\'ajouter</span>';
@@ -4858,8 +4887,9 @@ function updateCounts(){
 
 function render(keepHero){
   updateCounts();
-  document.body.classList.toggle('v-home', view === 'home');
   const inFolder = view.startsWith('folder:');
+  document.body.classList.toggle('v-home', view === 'home');
+  document.body.classList.toggle('v-saga', view === 'folders' || inFolder);
   $$('.tab').forEach(t => t.classList.toggle('active', t.dataset.view === (inFolder ? 'folders' : view)));
   if(view === 'home') renderHome();
   else if(view === 'folders') renderFolders();
@@ -5119,7 +5149,7 @@ function openDetail(k){
     dirty = true;
   });
   if(isTv(f)){
-    openSeasons = new Set();
+    openSeasons = new Set(); seasonArtOpen = null;
     const nx = nextEp(f), rs = regSeasons(f);
     if(nx) openSeasons.add(nx.s); else if(rs.length === 1) openSeasons.add(rs[0].n);
     if(f.seasonsList) renderSeasons(k);
@@ -5244,6 +5274,53 @@ function syncDetailStatus(k){
 
 const CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 
+// Fan art par saison : automatique (photo d'épisode de la saison, sinon diaporama, sinon fanart), personnalisable
+function seasonStills(f, n){
+  const eps = seasonCache[`${f.tmdbId}:${n}:${settings.lang}`] || [];
+  return eps.map(e => e.still).filter(Boolean);
+}
+function seasonArtAuto(f, n){
+  const st = seasonStills(f, n);
+  if(st.length) return st[Math.floor(st.length / 2)];
+  const sl = slidesOf(f, f.backdrop);
+  if(sl.length >= 2) return sl[Math.max(0, n - 1) % sl.length];
+  return f.backdrop || '';
+}
+function seasonArtOf(f, n){ return (f.seasonArt && f.seasonArt[n]) || seasonArtAuto(f, n); }
+function setSeasonArt(f, n, src){
+  f.seasonArt = f.seasonArt || {};
+  if(!src || src === seasonArtAuto(f, n)) delete f.seasonArt[n]; else f.seasonArt[n] = src;
+  if(!Object.keys(f.seasonArt).length) delete f.seasonArt;
+  if(save() === false){ toast('Image trop lourde pour le stockage du navigateur.', 'err', 4000); return; }
+  seasonArtOpen = null; renderSeasons(f.key); applySeasonHero(f);
+}
+function seasonArtCandidates(f, n){
+  const seen = new Set(), out = [];
+  const add = (src, label) => { if(src && !seen.has(src)){ seen.add(src); out.push({ src, label }); } };
+  seasonStills(f, n).forEach((s, i) => add(s, 'Épisode ' + (i + 1)));
+  slidesOf(f, f.backdrop).forEach((s, i) => add(s, i === 0 ? 'Fanart principal' : 'Diaporama ' + i));
+  add(f.backdrop, 'Fanart du titre');
+  return out;
+}
+function seasonArtPickHTML(f, n){
+  const cur = seasonArtOf(f, n), auto = seasonArtAuto(f, n);
+  const cell = (src, label, isAuto) => `<button type="button" class="w-art-pick${cur === src ? ' on' : ''}" data-sart="${n}" data-src="${esc(src)}" title="${esc(label)}">
+      <img loading="lazy" src="${img(src, 'w300')}" alt=""><span class="w-art-lb">${isAuto ? 'Auto · ' : ''}${esc(label)}</span></button>`;
+  let html = `<p class="w-art-hint">Fan art de cette saison — par défaut une image automatique, choisis-en une autre si tu veux.</p>`;
+  html += cell(auto, 'par défaut', true);
+  seasonArtCandidates(f, n).forEach(c => { if(c.src !== auto) html += cell(c.src, c.label, false); });
+  return html;
+}
+function applySeasonHero(f){
+  const h = $('#detailDlg .d-hero'); if(!h || curDetail !== f.key) return;
+  const open = [...openSeasons][openSeasons.size ? openSeasons.size - 1 : 0];
+  const src = openSeasons.size ? seasonArtOf(f, open) : f.backdrop;
+  if(!openSeasons.size){ h.style.backgroundImage = `url('${img(f.backdrop, 'w1280')}')`; startDetailSlides(f); return; }
+  clearInterval(dSlideTimer); dSlideTimer = null;
+  const lay = h.querySelector('.d-slide'); if(lay) lay.style.opacity = 0;
+  h.style.backgroundImage = `url('${img(src, 'w1280')}')`;
+}
+let seasonArtOpen = null;
 function renderSeasons(k){
   const f = byKey(k), box = $('#detailDlg #dSeasons'); if(!f || !box) return;
   detailKey = k;
@@ -5273,7 +5350,11 @@ function renderSeasons(k){
         ${a ? `<button class="btn sm s-all" data-sall="${s.n}">${done ? `${ICON.undo} <span>Décocher</span>` : `${CHECK} <span>Saison vue</span>`}</button>` : ''}
         <span class="chev">›</span>
       </div>
-      ${open ? `<div class="s-eps" data-eps="${s.n}">${episodesHTML(f, s)}</div>` : ''}
+      ${open ? `<div class="s-art" style="background-image:url('${img(seasonArtOf(f, s.n), 'w780')}')">
+        <div class="s-art-in"><div class="s-art-nm">${esc(label)}<small>Fan art de la saison</small></div>
+          <button class="btn sm" data-sartedit="${s.n}">${seasonArtOpen === s.n ? 'Fermer' : '✎ Changer le fan art'}</button></div>
+      </div>${seasonArtOpen === s.n ? `<div class="s-artpick" data-sartgrid="${s.n}">${seasonArtPickHTML(f, s.n)}</div>` : ''}
+      <div class="s-eps" data-eps="${s.n}">${episodesHTML(f, s)}</div>` : ''}
     </div>`;
   }
   box.innerHTML = html + '</div>';
@@ -5314,10 +5395,16 @@ function onSeasonsClick(e){
   else if((b = t.closest('[data-sall]'))){ toggleSeason(f, +b.dataset.sall); changed = true; }
   else if((b = t.closest('[data-ep]'))){ const [n, ep] = b.dataset.ep.split(':').map(Number); toggleEp(f, n, ep); changed = true; }
   else if((b = t.closest('[data-upto]'))){ const [n, ep] = b.dataset.upto.split(':').map(Number); markUpTo(f, n, ep); changed = true; }
+  else if((b = t.closest('[data-sart]'))){ setSeasonArt(f, +b.dataset.sart, b.dataset.src); return; }
+  else if((b = t.closest('[data-sartedit]'))){
+    const n = +b.dataset.sartedit; seasonArtOpen = seasonArtOpen === n ? null : n;
+    renderSeasons(detailKey); return;
+  }
   else if((b = t.closest('[data-sh]'))){
     const n = +b.dataset.sh;
     openSeasons.has(n) ? openSeasons.delete(n) : openSeasons.add(n);
-    renderSeasons(detailKey);
+    if(seasonArtOpen !== null && !openSeasons.has(seasonArtOpen)) seasonArtOpen = null;
+    renderSeasons(detailKey); applySeasonHero(f);
     const h = $(`#detailDlg [data-sh="${n}"]`); if(h) h.focus({ preventScroll:true });
     return;
   }
@@ -6176,6 +6263,7 @@ function showWatchDialog(){
   $('#wGroups').innerHTML = wGroupsHTML();
   nfoTracks = null; nfoTrack = null;
   showTech();
+  renderWatchArt();
   $('#wDel').hidden = !wDraft.id;
   $('#wSave').textContent = 'Enregistrer';
   if(!$('#mWatch').classList.contains('open')) openModal('mWatch');
@@ -6187,6 +6275,48 @@ $('#wPick').addEventListener('input', e => {
   if(!f) return;
   Object.assign(wDraft, defaultSupport(f), { key:f.key, kind:f.type === 'tv' ? 'title' : 'movie', snap:snapOf(f), rewatch:logs.some(x => x.key === f.key && isTitleKind(x)) });
   showWatchDialog();
+});
+// Fan art de ce visionnage : « Par défaut » + images du diaporama + (au besoin) tout le lot TMDB
+let wArtPool = {};
+function wArtCandidates(f){
+  const seen = new Set(), out = [];
+  const add = (src, label) => { if(src && !seen.has(src)){ seen.add(src); out.push({ src, label }); } };
+  slidesOf(f, f.backdrop).forEach((s, i) => add(s, i === 0 ? 'Principal' : 'Diaporama ' + i));
+  (f.shots || []).forEach((s, i) => add(s, 'Capture ' + (i + 1)));
+  (wArtPool[f.key] || []).forEach(x => add(x.src, x.label));
+  return out;
+}
+function renderWatchArt(){
+  const box = $('#wArt'); if(!box) return;
+  const f = wDraft && wDraft.key ? byKey(wDraft.key) : null;
+  if(!f || !f.backdrop){ box.hidden = true; return; }
+  box.hidden = false;
+  const cur = wDraft.art || '', slide = slidesOf(f, f.backdrop).length >= 2;
+  $('#wArtHint').textContent = slide
+    ? 'Ton diaporama s’applique par défaut. Choisis un fan art précis pour ce visionnage, ou charge tout le lot.'
+    : 'Par défaut, le fan art du titre. Choisis-en un autre juste pour ce visionnage.';
+  const cell = (src, label, isDef) => `<button type="button" class="w-art-pick${(cur || '') === (src || '') ? ' on' : ''}${isDef ? ' def' : ''}" data-art="${esc(src)}" title="${esc(label || 'Par défaut')}">
+      ${src ? `<img loading="lazy" src="${img(src, 'w300')}" alt="">` : '<span class="w-art-def">Par défaut</span>'}
+      ${label ? `<span class="w-art-lb">${esc(label)}</span>` : ''}</button>`;
+  let html = cell('', '', true);
+  wArtCandidates(f).forEach(c => { if(c.src !== f.backdrop) html += cell(c.src, c.label, false); });
+  $('#wArtGrid').innerHTML = html;
+  const open = wArtPool[f.key] === undefined;
+  $('#wArtMore').hidden = !open || !settings.key || !f.tmdbId || (f.type !== 'movie' && f.type !== 'tv');
+  $('#wArtMore').disabled = false; $('#wArtMore').textContent = 'Charger toutes les images TMDB';
+}
+$('#wArtGrid').addEventListener('click', e => {
+  const b = e.target.closest('[data-art]'); if(!b) return;
+  const v = b.getAttribute('data-art'), f = byKey(wDraft.key);
+  if(!v || (f && v === f.backdrop)) delete wDraft.art; else wDraft.art = v;
+  renderWatchArt();
+});
+$('#wArtMore').addEventListener('click', async () => {
+  const f = byKey(wDraft.key); if(!f || !f.tmdbId) return;
+  $('#wArtMore').disabled = true; $('#wArtMore').textContent = 'Chargement…';
+  try{ const r = await tmdb(`/${f.type}/${f.tmdbId}/images`); wArtPool[f.key] = tmdbImgList(r.backdrops); }
+  catch(err){ wArtPool[f.key] = []; toast('Impossible de charger les images', 'err'); }
+  renderWatchArt();
 });
 // Détails techniques : saisie manuelle, affichage au format MediaInfo
 function showTech(){
@@ -6722,7 +6852,7 @@ self.addEventListener('fetch', e => {
 });`;
 const README_MD = `# 🎬 Cinéthèque
 
-**Version 2.8.4**
+**Version 2.9.0**
 
 **Ton suivi personnel de films, séries et jeux vidéo, dans l'esprit de Kodi (skin Arctic Fuse 3).**
 Une seule app, sur ton PC et ton téléphone, synchronisée entre les deux. Gratuite, sans pub, sans abonnement, et sans compte à créer chez quelqu'un d'autre : **tes données restent chez toi**.
@@ -6733,8 +6863,11 @@ Une seule app, sur ton PC et ton téléphone, synchronisée entre les deux. Grat
 
 ---
 
-## Nouveautés de la 2.8.4
+## Nouveautés de la 2.9.0
 
+- **Fan art par visionnage** : dans la fenêtre de visionnage, tu choisis le fan art de ce visionnage précis. Si tu as préparé un diaporama, ses images sont proposées d'abord ; sinon tu peux charger tout le lot d'images TMDB et prendre celle que tu veux. L'historique affiche la vignette choisie.
+- **Fan art par saison** : chaque saison d'une série reçoit automatiquement son propre fan art (une image de la saison), modifiable d'un clic. De quoi distinguer les saisons d'un coup d'œil.
+- **Bannière mieux cadrée sur téléphone** : la bannière de la fiche est désormais rognée un peu en haut *et* un peu en bas (sa partie centrale) au lieu du haut seulement, pour un rendu plus équilibré.
 - **Réglages privés** : certains réglages personnels des détails techniques restent dans tes données privées (synchronisées avec ton téléphone), avec leur éditeur dans ⚙ Paramètres.
 - **La bonne piste audio** : quand la fiche MediaInfo contient plusieurs pistes, l'app prend le débit de celle qui correspond à tes boutons Son (codec, canaux, Atmos/DTS:X) et Langue (VF, VO…). La liste des pistes s'affiche pour corriger d'un clic.
 - **Import MediaInfo** : importe une fiche MediaInfo (.nfo ou .txt, en glissant le fichier ou en collant le texte) et l'app remplit les détails techniques : codec, débits et taille. Les supports (qualité, son, langue) restent à choisir toi-même.
@@ -7121,7 +7254,9 @@ Les numéros suivent la convention **MAJEUR.MINEUR.CORRECTIF** : une nouveauté 
 
 | Version | Contenu |
 |---|---|
-| **2.8.4** | Synchro des réglages privés fiabilisée : les listes de tes deux appareils sont fusionnées, un appareil vide n'efface plus l'autre |
+| **2.9.0** | Fan art par visionnage (choisi dans l'historique), fan art par saison (automatique, modifiable), et bannière de la fiche mieux cadrée sur téléphone (rognée haut *et* bas) |
+| **2.8.5** | Vues Saga : fondu du bas allégé pour ne plus laisser de zone noire quand il y a peu de films |
+| 2.8.4 | Synchro des réglages privés fiabilisée : les listes de tes deux appareils sont fusionnées, un appareil vide n'efface plus l'autre |
 | 2.8.3 | Nouvelles captures d'écran (PC et téléphone) et bouton « Envoyer des captures » ; les réglages privés passent aussi au téléphone quand un ancien appareil les avait oubliés |
 | 2.8.2 | Textes du guide simplifiés ; détails techniques plus sobres pour un nouvel utilisateur |
 | 2.8.1 | Correction de l'import d'un fichier de réglages depuis « Sauvegarde → Importer » |
@@ -7153,9 +7288,7 @@ Les numéros suivent la convention **MAJEUR.MINEUR.CORRECTIF** : une nouveauté 
 | 1.3.0 à 1.3.2 | DCP et 3D cumulables, bouton HDR, ordre fixe des badges, DTS:X avant les canaux |
 | 1.2.0 | IMAX cumulable avec la qualité |
 | 1.1.0 à 1.1.2 | Catégorie Lecteur, Shield, couleur HDR10+, correction des bords des badges |
-| 1.0.0 | Première version complète : bibliothèque, séries, sagas, historique, images, jeux, synchronisation, application en ligne |
-
-`;
+| 1.0.0 | Première version complète : bibliothèque, séries, sagas, historique, images, jeux, synchronisation, application en ligne |`;
 function iconDataURL(size, maskable){
   const c = document.createElement('canvas'); c.width = c.height = size;
   const x = c.getContext('2d'), r = maskable ? 0 : size * 0.22;
