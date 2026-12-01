@@ -1,6 +1,6 @@
 # 🎬 Cinéthèque
 
-**Version 2.8.4**
+**Version 2.9.0**
 
 **Ton suivi personnel de films, séries et jeux vidéo, dans l'esprit de Kodi (skin Arctic Fuse 3).**
 Une seule app, sur ton PC et ton téléphone, synchronisée entre les deux. Gratuite, sans pub, sans abonnement, et sans compte à créer chez quelqu'un d'autre : **tes données restent chez toi**.
@@ -11,8 +11,11 @@ Une seule app, sur ton PC et ton téléphone, synchronisée entre les deux. Grat
 
 ---
 
-## Nouveautés de la 2.8.4
+## Nouveautés de la 2.9.0
 
+- **Fan art par visionnage** : dans la fenêtre de visionnage, tu choisis le fan art de ce visionnage précis. Si tu as préparé un diaporama, ses images sont proposées d'abord ; sinon tu peux charger tout le lot d'images TMDB et prendre celle que tu veux. L'historique affiche la vignette choisie.
+- **Fan art par saison** : chaque saison d'une série reçoit automatiquement son propre fan art (une image de la saison), modifiable d'un clic. De quoi distinguer les saisons d'un coup d'œil.
+- **Bannière mieux cadrée sur téléphone** : la bannière de la fiche est désormais rognée un peu en haut *et* un peu en bas (sa partie centrale) au lieu du haut seulement, pour un rendu plus équilibré.
 - **Réglages privés** : certains réglages personnels des détails techniques restent dans tes données privées (synchronisées avec ton téléphone), avec leur éditeur dans ⚙ Paramètres.
 - **La bonne piste audio** : quand la fiche MediaInfo contient plusieurs pistes, l'app prend le débit de celle qui correspond à tes boutons Son (codec, canaux, Atmos/DTS:X) et Langue (VF, VO…). La liste des pistes s'affiche pour corriger d'un clic.
 - **Import MediaInfo** : importe une fiche MediaInfo (.nfo ou .txt, en glissant le fichier ou en collant le texte) et l'app remplit les détails techniques : codec, débits et taille. Les supports (qualité, son, langue) restent à choisir toi-même.
@@ -399,7 +402,9 @@ Les numéros suivent la convention **MAJEUR.MINEUR.CORRECTIF** : une nouveauté 
 
 | Version | Contenu |
 |---|---|
-| **2.8.4** | Synchro des réglages privés fiabilisée : les listes de tes deux appareils sont fusionnées, un appareil vide n'efface plus l'autre |
+| **2.9.0** | Fan art par visionnage (choisi dans l'historique), fan art par saison (automatique, modifiable), et bannière de la fiche mieux cadrée sur téléphone (rognée haut *et* bas) |
+| **2.8.5** | Vues Saga : fondu du bas allégé pour ne plus laisser de zone noire quand il y a peu de films |
+| 2.8.4 | Synchro des réglages privés fiabilisée : les listes de tes deux appareils sont fusionnées, un appareil vide n'efface plus l'autre |
 | 2.8.3 | Nouvelles captures d'écran (PC et téléphone) et bouton « Envoyer des captures » ; les réglages privés passent aussi au téléphone quand un ancien appareil les avait oubliés |
 | 2.8.2 | Textes du guide simplifiés ; détails techniques plus sobres pour un nouvel utilisateur |
 | 2.8.1 | Correction de l'import d'un fichier de réglages depuis « Sauvegarde → Importer » |
@@ -432,4 +437,3 @@ Les numéros suivent la convention **MAJEUR.MINEUR.CORRECTIF** : une nouveauté 
 | 1.2.0 | IMAX cumulable avec la qualité |
 | 1.1.0 à 1.1.2 | Catégorie Lecteur, Shield, couleur HDR10+, correction des bords des badges |
 | 1.0.0 | Première version complète : bibliothèque, séries, sagas, historique, images, jeux, synchronisation, application en ligne |
-
