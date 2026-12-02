@@ -960,7 +960,7 @@ https://www.imdb.com/title/tt0110912/"></textarea>
 <div class="modal" id="mSettings">
   <div class="dialog">
     <button class="icon-btn close" data-close=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
-    <div class="dlg-head"><h2>Paramètres</h2><span class="app-ver" title="Version de Kinothèque">Version 2.14.0</span></div>
+    <div class="dlg-head"><h2>Paramètres</h2><span class="app-ver" title="Version de Kinothèque">Version 2.14.1</span></div>
     <div class="dlg-body">
       <label class="lbl">Clé API TMDB (v3) ou jeton d'accès en lecture (v4)</label>
       <div class="row-flex">
@@ -6354,10 +6354,12 @@ function showWatchDialog(){
   nfoTracks = null; nfoTrack = null;
   showTech();
   renderWatchArt();
+  $('#wArt').open = false;
   $('#wDel').hidden = !wDraft.id;
   $('#wSave').textContent = 'Enregistrer';
   if(!$('#mWatch').classList.contains('open')) openModal('mWatch');
-  setTimeout(() => (pick ? $('#wPick') : $('#wSave')).focus(), 60);
+  const wdlg = $('#mWatch .dialog'); if(wdlg) wdlg.scrollTop = 0;
+  setTimeout(() => { (pick ? $('#wPick') : $('#wSave')).focus({ preventScroll: true }); const d = $('#mWatch .dialog'); if(d) d.scrollTop = 0; }, 60);
 }
 $('#wPick').addEventListener('input', e => {
   const v = e.target.value;
@@ -6417,7 +6419,7 @@ function showTech(){
   $('#tRel').value = t.rel || '';
   $('#tNfoPaste').hidden = true;
   renderTracks();
-  $('#wTech').open = !!techText(t);
+  $('#wTech').open = false;
   techPreview(); techChips();
 }
 function techChips(){
@@ -6942,7 +6944,7 @@ self.addEventListener('fetch', e => {
 });`;
 const README_MD = `# Kinothèque
 
-**Version 2.14.0**
+**Version 2.14.1**
 
 **Ton suivi personnel de films, séries et jeux vidéo, dans l'esprit de Kodi (skin Arctic Fuse 3).**
 Une seule app, sur ton PC et ton téléphone, synchronisée entre les deux. Gratuite, sans pub, sans abonnement, et sans compte à créer chez quelqu'un d'autre : **tes données restent chez toi**.
@@ -6953,8 +6955,9 @@ Une seule app, sur ton PC et ton téléphone, synchronisée entre les deux. Grat
 
 ---
 
-## Nouveautés de la 2.14.0
+## Nouveautés de la 2.14.1
 
+- **Correctif fiche de visionnage** : en ouvrant un visionnage depuis l'historique (bouton ✎), la fenêtre s'affiche désormais **en haut**, menus « Détails techniques » et « Fan art » repliés — fini l'ouverture tout en bas sur le menu déroulant.
 - **Nouvelle identité : Kinothèque** 🎉 — l'application change de nom (ex-« Cinéthèque ») et adopte un nouveau logo : un monogramme « K » sur fond sombre, au bleu de l'interface. Il est repris partout : en-tête, onglet du navigateur, icône d'application (PWA) et favicon.
 - **Ajustements fiche** : le fan art de saison est un peu plus haut (on en voit davantage), et la marge intérieure de la fiche est symétrique à gauche et à droite (la barre de défilement ne décale plus le contenu).
 - **Fiche réorganisée (surtout sur PC)** : les sections *Saisons & épisodes* et *Distribution* s'étendent désormais sur **toute la largeur** (fini le vide à gauche). Les blocs du haut sont compactés (Priorité passe sous Statut, Collection sous Ma note). *Dossiers* et *Historique de visionnage* sont repliés dans des menus déroulants, et les tags des lignes d'historique sont alignés de façon régulière. L'onglet du navigateur s'appelle maintenant « Cinéthèque ».
@@ -7350,6 +7353,7 @@ Les numéros suivent la convention **MAJEUR.MINEUR.CORRECTIF** : une nouveauté 
 
 | Version | Contenu |
 |---|---|
+| **2.14.1** | Correctif : la fiche de visionnage s'ouvre en haut (menus techniques/fan art repliés) au lieu d'être scrollée tout en bas |
 | **2.14.0** | Nouvelle identité « Kinothèque » : nom et logo (monogramme K) repris dans l'en-tête, l'onglet, l'icône PWA et le favicon |
 | **2.13.1** | Fan art de saison plus haut + marge intérieure de la fiche symétrique (barre de défilement) |
 | **2.13.0** | Fiche réorganisée : Saisons & Distribution en pleine largeur, blocs du haut compactés, Dossiers et Historique repliables, tags d'historique alignés |
