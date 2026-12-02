@@ -1,6 +1,6 @@
 {
-  "name": "Cinéthèque",
-  "short_name": "Cinéthèque",
+  "name": "Kinothèque",
+  "short_name": "Kinothèque",
   "description": "Films, séries et jeux à voir — suivi personnel",
   "start_url": "./",
   "scope": "./",
