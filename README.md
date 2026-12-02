@@ -1,18 +1,22 @@
-# 🎬 Cinéthèque
+# Kinothèque
 
-**Version 2.11.0**
+**Version 2.14.0**
 
 **Ton suivi personnel de films, séries et jeux vidéo, dans l'esprit de Kodi (skin Arctic Fuse 3).**
 Une seule app, sur ton PC et ton téléphone, synchronisée entre les deux. Gratuite, sans pub, sans abonnement, et sans compte à créer chez quelqu'un d'autre : **tes données restent chez toi**.
 
 > Tu as reçu un lien vers l'app ? Va directement au [Démarrage](#démarrage-une-seule-fois-environ-10-minutes). Tu arrives sur une app **vide** : personne ne voit ta liste, et tu ne vois celle de personne.
 
-![Accueil de la Cinéthèque](captures/01-accueil.webp)
+![Accueil de Kinothèque](captures/01-accueil.webp)
 
 ---
 
-## Nouveautés de la 2.11.0
+## Nouveautés de la 2.14.0
 
+- **Nouvelle identité : Kinothèque** 🎉 — l'application change de nom (ex-« Cinéthèque ») et adopte un nouveau logo : un monogramme « K » sur fond sombre, au bleu de l'interface. Il est repris partout : en-tête, onglet du navigateur, icône d'application (PWA) et favicon.
+- **Ajustements fiche** : le fan art de saison est un peu plus haut (on en voit davantage), et la marge intérieure de la fiche est symétrique à gauche et à droite (la barre de défilement ne décale plus le contenu).
+- **Fiche réorganisée (surtout sur PC)** : les sections *Saisons & épisodes* et *Distribution* s'étendent désormais sur **toute la largeur** (fini le vide à gauche). Les blocs du haut sont compactés (Priorité passe sous Statut, Collection sous Ma note). *Dossiers* et *Historique de visionnage* sont repliés dans des menus déroulants, et les tags des lignes d'historique sont alignés de façon régulière. L'onglet du navigateur s'appelle maintenant « Cinéthèque ».
+- **Cadrage du fan art de saison** : le fan art affiché quand tu déplies une saison était parfois trop rogné (têtes coupées), surtout sur PC. Désormais il est cadré un peu plus haut par défaut, et tu peux l'ajuster toi-même : ouvre une saison, clique **✎ Fan art**, puis règle le curseur **« Cadrage ↕ »** (Haut ↔ Bas) — l'image se recadre en direct. Un bouton **Auto** revient au cadrage par défaut. Réglable saison par saison.
 - **Jaquette par saison (Planning)** : dans le Planning, chaque visionnage prévu d'une série affiche la jaquette de **sa** saison (saison 2 → jaquette de la saison 2), au lieu d'une seule jaquette pour toute la série. C'est automatique (jaquette TMDB de la saison) et modifiable : dans la fiche, ouvre une saison puis **✎ Jaquette**. Les autres onglets (Accueil, À voir, Tous, Saga) gardent la jaquette générale.
 - **Jaquette de la fiche** : tu peux choisir, juste pour la fiche ouverte, une affiche **sans texte** (le logo est déjà affiché en haut), via « 🖼 Modifier les images » → onglet **Jaquette de la fiche**. Les grilles (Accueil, À voir, En cours, Tous, Saga…) gardent ta jaquette principale avec son logo. Par défaut, la fiche reprend la jaquette principale : rien ne change tant que tu ne choisis pas une affiche sobre.
 - **Fan art par visionnage** : dans la fenêtre de visionnage, tu choisis le fan art de ce visionnage précis. Si tu as préparé un diaporama, ses images sont proposées d'abord ; sinon tu peux charger tout le lot d'images TMDB et prendre celle que tu veux. L'historique affiche la vignette choisie.
@@ -404,6 +408,10 @@ Les numéros suivent la convention **MAJEUR.MINEUR.CORRECTIF** : une nouveauté 
 
 | Version | Contenu |
 |---|---|
+| **2.14.0** | Nouvelle identité « Kinothèque » : nom et logo (monogramme K) repris dans l'en-tête, l'onglet, l'icône PWA et le favicon |
+| **2.13.1** | Fan art de saison plus haut + marge intérieure de la fiche symétrique (barre de défilement) |
+| **2.13.0** | Fiche réorganisée : Saisons & Distribution en pleine largeur, blocs du haut compactés, Dossiers et Historique repliables, tags d'historique alignés |
+| **2.12.0** | Cadrage vertical réglable du fan art de saison (curseur « Cadrage ↕ » dans ✎ Fan art), cadrage par défaut un peu plus haut |
 | **2.11.0** | Jaquette par saison dans le Planning : chaque épisode prévu affiche la jaquette de sa saison (auto TMDB, modifiable via ✎ Jaquette dans la fiche) |
 | **2.10.0** | Jaquette propre à la fiche du film : une affiche sans texte sur la fiche, sans toucher aux jaquettes des grilles (onglet « Jaquette de la fiche » dans Modifier les images) |
 | **2.9.0** | Fan art par visionnage (choisi dans l'historique), fan art par saison (automatique, modifiable), et bannière de la fiche mieux cadrée sur téléphone (rognée haut *et* bas) |
