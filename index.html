@@ -6,10 +6,10 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Cinéthèque">
+<meta name="apple-mobile-web-app-title" content="Kinothèque">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
-<title>Films à voir</title>
+<title>Kinothèque</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet">
@@ -49,7 +49,7 @@ a{color:inherit;text-decoration:none}
 #topbar{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;gap:28px;padding:calc(20px + env(safe-area-inset-top)) max(var(--pad), env(safe-area-inset-right)) 20px max(var(--pad), env(safe-area-inset-left));transition:background .3s,backdrop-filter .3s}
 #topbar.solid{background:rgba(7,9,12,.72);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
 .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.18em;font-size:.92rem;text-transform:uppercase;white-space:nowrap}
-.brand-mark{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,var(--accent),#8a5cff);display:grid;place-items:center;box-shadow:0 6px 18px rgba(61,155,255,.35)}
+.brand-mark{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,#16203a,#0a0f1c);box-shadow:0 6px 18px rgba(61,155,255,.28)}
 .brand-mark svg{width:16px;height:16px}
 nav#tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
 nav#tabs::-webkit-scrollbar{display:none}
@@ -173,7 +173,7 @@ footer .tmdb{font-weight:800;letter-spacing:.08em;background:linear-gradient(90d
 .modal.open{display:flex;animation:fade .2s ease}
 @keyframes fade{from{opacity:0}to{opacity:1}}
 @keyframes pop{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
-.dialog{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:16px;width:min(720px,96vw);max-height:94vh;overflow:auto;box-shadow:0 40px 120px rgba(0,0,0,.7);animation:pop .25s cubic-bezier(.2,.8,.2,1)}
+.dialog{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:16px;width:min(720px,96vw);max-height:94vh;overflow:auto;scrollbar-gutter:stable both-edges;box-shadow:0 40px 120px rgba(0,0,0,.7);animation:pop .25s cubic-bezier(.2,.8,.2,1)}
 .dialog.wide{width:min(1180px,96vw)}
 .dlg-head{display:flex;align-items:center;gap:12px;padding:22px 26px 0}
 .dlg-head h2{font-size:1.25rem;font-weight:700}
@@ -232,8 +232,18 @@ footer .tmdb{font-weight:800;letter-spacing:.08em;background:linear-gradient(90d
 .d-logo img{max-height:130px;max-width:440px;object-fit:contain;object-position:left bottom;filter:drop-shadow(0 4px 16px rgba(0,0,0,.6))}
 .d-logo h1{font-size:2.6rem;font-weight:800;letter-spacing:-.02em;line-height:1.05}
 .d-orig{color:var(--dim);font-size:.88rem;margin:10px 0 12px}
-.d-body{display:grid;grid-template-columns:230px minmax(0,1fr);gap:34px;padding:8px 34px 34px}
-.d-body > div{min-width:0}
+.d-body{padding:8px 34px 34px}
+.d-top{display:grid;grid-template-columns:230px minmax(0,1fr);gap:34px}
+.d-top > div{min-width:0}
+.d-full{margin-top:26px;display:flex;flex-direction:column;gap:20px}
+.d-full > div{min-width:0}
+.d-sect{border:1px solid var(--line);border-radius:10px;padding:0 14px;background:rgba(255,255,255,.02)}
+.d-sect > summary{cursor:pointer;padding:13px 0;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);font-weight:700;list-style:none;outline:none}
+.d-sect > summary::-webkit-details-marker{display:none}
+.d-sect > summary::before{content:'▸';display:inline-block;margin-right:8px;transition:.15s}
+.d-sect[open] > summary::before{transform:rotate(90deg)}
+.d-sect > summary .n{text-transform:none;letter-spacing:0;font-weight:400;color:var(--dim2);margin-left:6px}
+.d-sect-body{padding:2px 0 14px}
 .dialog{overflow-x:hidden}
 .d-poster{width:100%;border-radius:12px;aspect-ratio:2/3;object-fit:cover;background:#151a21;box-shadow:0 20px 50px rgba(0,0,0,.6)}
 .d-links{display:flex;flex-direction:column;gap:8px;margin-top:16px}
@@ -286,7 +296,7 @@ footer .tmdb{font-weight:800;letter-spacing:.08em;background:linear-gradient(90d
 .chev{color:var(--dim);font-size:1.4rem;line-height:1;transition:transform .2s;width:14px;text-align:center}
 .season.open .chev{transform:rotate(90deg)}
 .s-eps{border-top:1px solid var(--line);background:rgba(0,0,0,.18)}
-.s-art{position:relative;height:150px;background:#0d1117 center/cover no-repeat;border-bottom:1px solid var(--line)}
+.s-art{position:relative;height:210px;background:#0d1117 center/cover no-repeat;border-bottom:1px solid var(--line)}
 .s-art::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,17,23,.78),rgba(13,17,23,.15) 55%,transparent)}
 .s-art-in{position:absolute;inset:0;display:flex;align-items:flex-end;gap:10px;padding:12px 14px;z-index:1}
 .s-art-nm{font-weight:800;font-size:1.02rem;text-shadow:0 2px 8px rgba(0,0,0,.7);flex:1 1 auto;min-width:0}
@@ -294,8 +304,12 @@ footer .tmdb{font-weight:800;letter-spacing:.08em;background:linear-gradient(90d
 .s-art .btn{position:relative;z-index:1;backdrop-filter:blur(3px);background:rgba(13,17,23,.55)}
 .s-artpick{display:flex;flex-wrap:wrap;gap:8px;padding:12px 14px;background:rgba(0,0,0,.28);border-bottom:1px solid var(--line)}
 .w-art-pick.poster{width:84px;aspect-ratio:2/3}
+.s-crop{flex-basis:100%;display:flex;align-items:center;gap:10px;margin-top:4px;padding-top:10px;border-top:1px solid var(--line)}
+.s-crop label{font-size:.8rem;color:var(--dim2);white-space:nowrap}
+.s-crop label b{color:var(--accent2);font-weight:700}
+.s-crop input[type=range]{flex:1 1 auto;accent-color:var(--accent);height:4px}
 .s-artpick .w-art-hint{flex-basis:100%;margin:0 0 4px}
-@media(max-width:600px){.s-art{height:118px}.s-art-nm{font-size:.9rem}}
+@media(max-width:600px){.s-art{height:150px}.s-art-nm{font-size:.9rem}}
 .ep{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;grid-template-areas:"chk img info btn";align-items:center;gap:14px;padding:10px 14px;border-bottom:1px solid rgba(255,255,255,.04)}
 .ep>.ep-check{grid-area:chk}.ep>img,.ep>.ph{grid-area:img}.ep>.ep-info{grid-area:info}.ep>.ep-upto{grid-area:btn}
 .ep:last-child{border-bottom:0}
@@ -456,7 +470,7 @@ footer .tmdb{font-weight:800;letter-spacing:.08em;background:linear-gradient(90d
 .h-tech{display:none;margin-top:8px;padding:7px 10px;border-radius:8px;background:rgba(0,0,0,.35);border:1px solid var(--line);font-size:.8rem;color:var(--dim)}
 .h-tech.open{display:table}
 .h-tech b{color:var(--txt);font-weight:600}
-.dh .icon-btn.info{width:28px;height:28px;margin-left:auto;flex:none}
+.dh .icon-btn.info{width:28px;height:28px;flex:none}
 .dh .icon-btn.info svg{width:15px;height:15px}
 .w-tech{margin-top:16px;border:1px solid var(--line);border-radius:10px;padding:0 14px}
 .w-tech summary{cursor:pointer;padding:12px 0;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);font-weight:700;list-style:none}
@@ -522,8 +536,7 @@ footer .tmdb{font-weight:800;letter-spacing:.08em;background:linear-gradient(90d
 .dh{display:flex;align-items:center;gap:12px;padding:9px 12px;border-radius:10px;background:rgba(255,255,255,.04);border:1px solid var(--line);cursor:pointer;flex-wrap:wrap}
 .dh:hover{border-color:rgba(255,255,255,.25)}
 .dh .d{font-weight:700;font-size:.85rem;min-width:118px}
-.dh .k{font-size:.8rem;color:var(--dim);min-width:0;flex:0 1 auto}
-.dh .h-sups{margin-left:auto}
+.dh .k{font-size:.8rem;color:var(--dim);flex:0 1 auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:300px}
 .more-btn{display:block;margin:10px auto 0}
 @media (max-width:900px){
   .h-panels{grid-template-columns:1fr}
@@ -680,7 +693,8 @@ footer .tmdb{font-weight:800;letter-spacing:.08em;background:linear-gradient(90d
   .hero-logo{height:110px}.hero-logo img{max-height:110px}
   .card{width:124px}.card.land{width:240px}
   .wall{grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:16px 12px}
-  .d-body{grid-template-columns:minmax(0,1fr)}
+  .d-top{grid-template-columns:minmax(0,1fr)}
+  .d-full{margin-top:18px}
   .d-poster{width:160px}
   .box-grid{grid-template-columns:minmax(0,1fr)}
   .field input{width:140px}
@@ -853,7 +867,7 @@ body:not(.v-home) #appFoot{display:none}
 <div id="bg"><div class="bg-layer" id="bgA"></div><div class="bg-layer" id="bgB"></div><div class="bg-shade"></div><div class="bg-grain"></div></div>
 
 <header id="topbar">
-  <div class="brand"><div class="brand-mark"><svg viewBox="0 0 24 24" fill="#fff"><path d="M8 5.5v13l10.5-6.5z"></path></svg></div>Cinéthèque</div>
+  <div class="brand"><div class="brand-mark" id="brandMark"></div>Kinothèque</div>
   <nav id="tabs">
     <button class="tab active" data-view="home">Accueil</button>
     <button class="tab" data-view="towatch">À voir<span class="n" id="n-towatch"></span></button>
@@ -946,7 +960,7 @@ https://www.imdb.com/title/tt0110912/"></textarea>
 <div class="modal" id="mSettings">
   <div class="dialog">
     <button class="icon-btn close" data-close=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
-    <div class="dlg-head"><h2>Paramètres</h2><span class="app-ver" title="Version de Cinéthèque">Version 2.11.0</span></div>
+    <div class="dlg-head"><h2>Paramètres</h2><span class="app-ver" title="Version de Kinothèque">Version 2.14.0</span></div>
     <div class="dlg-body">
       <label class="lbl">Clé API TMDB (v3) ou jeton d'accès en lecture (v4)</label>
       <div class="row-flex">
@@ -5089,46 +5103,50 @@ function openDetail(k){
       </div>
     </div>
     <div class="d-body">
-      <div>
-        ${f.poster ? `<img class="d-poster editable" data-art="posterDetail" title="Changer la jaquette de la fiche" src="${img(detailCover(f),'w500')}" alt="">` : `<div class="d-poster editable" data-art="posterDetail" title="Choisir une jaquette"></div>`}
-        <div class="d-links">
-          <button class="btn" data-art="poster">🖼 Modifier les images</button>
-          <button class="btn" data-plan-open="${esc(k)}">${planBtnLabel(f)}</button>
-          ${f.trailer ? `<a class="btn primary" href="https://www.youtube.com/watch?v=${esc(f.trailer)}" target="_blank" rel="noopener">${ICON.play} Bande-annonce</a>` : ''}
-          ${f.imdbId ? `<a class="btn" href="https://www.imdb.com/title/${esc(f.imdbId)}/" target="_blank" rel="noopener">${ICON.ext} IMDb</a>` : ''}
-          <a class="btn" href="https://www.themoviedb.org/${f.type}/${f.tmdbId}" target="_blank" rel="noopener">${ICON.ext} TMDB</a>
+      <div class="d-top">
+        <div>
+          ${f.poster ? `<img class="d-poster editable" data-art="posterDetail" title="Changer la jaquette de la fiche" src="${img(detailCover(f),'w500')}" alt="">` : `<div class="d-poster editable" data-art="posterDetail" title="Choisir une jaquette"></div>`}
+          <div class="d-links">
+            <button class="btn" data-art="poster">🖼 Modifier les images</button>
+            <button class="btn" data-plan-open="${esc(k)}">${planBtnLabel(f)}</button>
+            ${f.trailer ? `<a class="btn primary" href="https://www.youtube.com/watch?v=${esc(f.trailer)}" target="_blank" rel="noopener">${ICON.play} Bande-annonce</a>` : ''}
+            ${f.imdbId ? `<a class="btn" href="https://www.imdb.com/title/${esc(f.imdbId)}/" target="_blank" rel="noopener">${ICON.ext} IMDb</a>` : ''}
+            <a class="btn" href="https://www.themoviedb.org/${f.type}/${f.tmdbId}" target="_blank" rel="noopener">${ICON.ext} TMDB</a>
+          </div>
         </div>
-      </div>
-      <div>
-        ${f.tagline ? `<div class="hero-tagline" style="margin-bottom:10px">${esc(f.tagline)}</div>` : ''}
-        <div class="d-ov">${esc(f.overview || 'Aucun résumé disponible.')}</div>
-        <div class="d-facts" id="dFacts">${facts}</div>
-        <div class="box">
-          <div class="box-grid">
-            <div>
-              <div class="k lbl" style="margin-top:0">Statut</div>
-              <div class="seg" id="dStatus">${Object.entries(STATUS).map(([s,l]) => `<button data-st="${s}"${f.status===s?' class="on"':''}>${l}</button>`).join('')}</div>
-              <div id="dWatchedWrap" ${f.status==='watched'?'':'hidden'}>
-                <div class="lbl">Vu le</div>
-                <input type="date" class="inp" id="dWatched" value="${esc(f.watchedAt||'')}" style="max-width:200px;color-scheme:dark">
+        <div>
+          ${f.tagline ? `<div class="hero-tagline" style="margin-bottom:10px">${esc(f.tagline)}</div>` : ''}
+          <div class="d-ov">${esc(f.overview || 'Aucun résumé disponible.')}</div>
+          <div class="d-facts" id="dFacts">${facts}</div>
+          <div class="box">
+            <div class="box-grid">
+              <div>
+                <div class="k lbl" style="margin-top:0">Statut</div>
+                <div class="seg" id="dStatus">${Object.entries(STATUS).map(([s,l]) => `<button data-st="${s}"${f.status===s?' class="on"':''}>${l}</button>`).join('')}</div>
+                <div id="dWatchedWrap" ${f.status==='watched'?'':'hidden'}>
+                  <div class="lbl">Vu le</div>
+                  <input type="date" class="inp" id="dWatched" value="${esc(f.watchedAt||'')}" style="max-width:200px;color-scheme:dark">
+                </div>
+                <div class="lbl">Priorité</div>
+                <button class="btn sm" id="dPin">${ICON.pin} ${f.pinned ? 'Retirer la priorité' : 'Mettre en tête de file'}</button>
+              </div>
+              <div>
+                <div class="lbl" style="margin-top:0">Ma note</div>
+                <div class="stars" id="dStars">${stars}</div>
+                <div class="lbl">Collection</div>
+                <div id="dSteel">${steelHTML(f)}</div>
               </div>
             </div>
-            <div>
-              <div class="lbl" style="margin-top:0">Ma note</div>
-              <div class="stars" id="dStars">${stars}</div>
-              <div class="lbl">Priorité</div>
-              <button class="btn sm" id="dPin">${ICON.pin} ${f.pinned ? 'Retirer la priorité' : 'Mettre en tête de file'}</button>
-              <div class="lbl">Collection</div>
-              <div id="dSteel">${steelHTML(f)}</div>
-            </div>
+            <div class="lbl">Notes perso</div>
+            <textarea class="ta" id="dNotes" style="min-height:80px;font-family:inherit" placeholder="Version à regarder, recommandé par…, avis…">${esc(f.notes||'')}</textarea>
           </div>
-          <div class="lbl">Notes perso</div>
-          <textarea class="ta" id="dNotes" style="min-height:80px;font-family:inherit" placeholder="Version à regarder, recommandé par…, avis…">${esc(f.notes||'')}</textarea>
         </div>
+      </div>
+      <div class="d-full">
         <div id="dFolders"></div>
         <div id="dHistory"></div>
         ${isTv(f) ? '<div id="dSeasons"></div>' : ''}
-        ${cast}
+        ${cast ? `<div>${cast}</div>` : ''}
         <div class="d-actions">
           <button class="btn sm" id="dRefresh">${ICON.refresh} Rafraîchir les métadonnées</button>
           <button class="btn sm danger" id="dDelete" style="margin-left:auto">${ICON.trash} Retirer de la liste</button>
@@ -5165,6 +5183,8 @@ function openDetail(k){
     }
     dlg.querySelector('#dSeasons').addEventListener('click', onSeasonsClick);
     dlg.querySelector('#dSeasons').addEventListener('keydown', e => { if(e.key === 'Enter' && e.target.matches('.s-head')) onSeasonsClick(e); });
+    dlg.querySelector('#dSeasons').addEventListener('input', e => { const r = e.target.closest('[data-scrop]'); if(r){ const f = byKey(detailKey); if(f) liveSeasonCrop(f, +r.dataset.scrop, +r.value); } });
+    dlg.querySelector('#dSeasons').addEventListener('change', e => { const r = e.target.closest('[data-scrop]'); if(r){ const f = byKey(detailKey); if(f){ setSeasonArtPos(f, +r.dataset.scrop, +r.value); dirty = true; } } });
   }
   renderDetailFolders(k);
   dlg.querySelector('#dFolders').addEventListener('click', onDetailFoldersClick);
@@ -5235,9 +5255,13 @@ function renderDetailFolders(k){
     const on = fo.items.includes(k);
     return `<button class="fchip${on ? ' on' : ''}" data-fchip="${esc(fo.id)}">${on ? CHECK : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>'}${esc(fo.name)}</button>`;
   }).join('');
-  box.innerHTML = `<label class="lbl">Dossiers</label>${saga}
-    <div class="chips">${chips}<button class="fchip new" data-fnew>＋ Nouveau dossier</button></div>
-    <div class="row-flex" id="dfNew" hidden style="margin-top:10px"><input class="inp" id="dfNewName" placeholder="Nom du dossier" style="flex:1;max-width:320px"><button class="btn sm primary" id="dfNewOk">Créer et ranger</button></div>`;
+  const inN = sortedFolders().filter(fo => fo.items.includes(k)).length;
+  box.innerHTML = `<details class="d-sect">
+    <summary>Dossiers<span class="n">${inN ? '· dans ' + inN : '· aucun'}</span></summary>
+    <div class="d-sect-body">${saga}
+      <div class="chips">${chips}<button class="fchip new" data-fnew>＋ Nouveau dossier</button></div>
+      <div class="row-flex" id="dfNew" hidden style="margin-top:10px"><input class="inp" id="dfNewName" placeholder="Nom du dossier" style="flex:1;max-width:320px"><button class="btn sm primary" id="dfNewOk">Créer et ranger</button></div>
+    </div></details>`;
 }
 
 async function onDetailFoldersClick(e){
@@ -5310,7 +5334,28 @@ function seasonArtPickHTML(f, n){
   let html = `<p class="w-art-hint">Fan art de cette saison — par défaut une image automatique, choisis-en une autre si tu veux.</p>`;
   html += cell(auto, 'par défaut', true);
   seasonArtCandidates(f, n).forEach(c => { if(c.src !== auto) html += cell(c.src, c.label, false); });
+  const pos = seasonArtPosOf(f, n);
+  html += `<div class="s-crop">
+    <label>Cadrage ↕ <b data-scropv="${n}">${cropLabel(pos)}</b></label>
+    <input type="range" min="0" max="100" value="${pos}" data-scrop="${n}" aria-label="Cadrage vertical du fan art">
+    <button type="button" class="btn sm" data-scropauto="${n}">Auto</button>
+  </div>`;
   return html;
+}
+// Cadrage vertical du fan art de saison (par défaut légèrement vers le haut), réglable par saison
+const SART_POS_DEF = 35;
+function seasonArtPosOf(f, n){ return (f.seasonArtPos && f.seasonArtPos[n] != null) ? f.seasonArtPos[n] : SART_POS_DEF; }
+function setSeasonArtPos(f, n, v){
+  v = Math.max(0, Math.min(100, Math.round(v)));
+  f.seasonArtPos = f.seasonArtPos || {};
+  if(v === SART_POS_DEF) delete f.seasonArtPos[n]; else f.seasonArtPos[n] = v;
+  if(!Object.keys(f.seasonArtPos).length) delete f.seasonArtPos;
+  if(save() === false) toast('Stockage du navigateur plein.', 'err', 3000);
+}
+const cropLabel = v => v <= 33 ? 'Haut' : v >= 67 ? 'Bas' : 'Milieu';
+function liveSeasonCrop(f, n, v){
+  const el = $(`#detailDlg [data-sart-banner="${n}"]`); if(el) el.style.backgroundPosition = `center ${v}%`;
+  const lb = $(`#detailDlg [data-scropv="${n}"]`); if(lb) lb.textContent = cropLabel(v);
 }
 // Jaquette (cover) par saison — auto = jaquette TMDB de la saison, modifiable. Affichée dans le Planning.
 function seasonPosterAuto(f, n){
@@ -5378,7 +5423,7 @@ function renderSeasons(k){
         ${a ? `<button class="btn sm s-all" data-sall="${s.n}">${done ? `${ICON.undo} <span>Décocher</span>` : `${CHECK} <span>Saison vue</span>`}</button>` : ''}
         <span class="chev">›</span>
       </div>
-      ${open ? `<div class="s-art" style="background-image:url('${img(seasonArtOf(f, s.n), 'w780')}')">
+      ${open ? `<div class="s-art" data-sart-banner="${s.n}" style="background-image:url('${img(seasonArtOf(f, s.n), 'w780')}');background-position:center ${seasonArtPosOf(f, s.n)}%">
         <div class="s-art-in"><div class="s-art-nm">${esc(label)}<small>Fan art de la saison</small></div>
           <button class="btn sm" data-spedit="${s.n}">${seasonPosterOpen === s.n ? 'Fermer' : '✎ Jaquette'}</button>
           <button class="btn sm" data-sartedit="${s.n}">${seasonArtOpen === s.n ? 'Fermer' : '✎ Fan art'}</button></div>
@@ -5426,6 +5471,7 @@ function onSeasonsClick(e){
   else if((b = t.closest('[data-upto]'))){ const [n, ep] = b.dataset.upto.split(':').map(Number); markUpTo(f, n, ep); changed = true; }
   else if((b = t.closest('[data-sart]'))){ setSeasonArt(f, +b.dataset.sart, b.dataset.src); return; }
   else if((b = t.closest('[data-sp]'))){ setSeasonPoster(f, +b.dataset.sp, b.dataset.src); return; }
+  else if((b = t.closest('[data-scropauto]'))){ const n = +b.dataset.scropauto; setSeasonArtPos(f, n, SART_POS_DEF); dirty = true; renderSeasons(detailKey); return; }
   else if((b = t.closest('[data-sartedit]'))){
     const n = +b.dataset.sartedit; seasonArtOpen = seasonArtOpen === n ? null : n; seasonPosterOpen = null;
     renderSeasons(detailKey); return;
@@ -6197,9 +6243,12 @@ function renderDetailHistory(k){
       <span class="d">${h.date ? fmtDate(h.date) : 'Date inconnue'}</span>
       <span class="k">${esc(kindLabel(h))}${viewLabel(h) ? ' · ' + viewLabel(h).toLowerCase() : ''}</span>
       <span class="h-sups">${supBadges(h)}</span>${hasTech(h) ? `<button class="icon-btn info" data-hinfo="${esc(h.id)}" title="Détails techniques">${ICON_INFO}</button><div class="h-tech" style="flex-basis:100%">${techText(h.tech)}</div>` : ''}</div>`).join('');
-  box.innerHTML = `<label class="lbl">Historique de visionnage${list.length ? ` · ${list.length}` : ''}</label>
-    ${rows ? `<div class="dh-list">${rows}</div>` : '<p class="hint" style="margin:0 0 10px">Aucun visionnage enregistré pour ce titre.</p>'}
-    <div class="row-flex"><button class="btn sm" data-hadd>＋ Ajouter un visionnage</button>${list.length > 6 ? `<button class="btn sm" data-hall>Tout voir (${list.length})</button>` : ''}</div>`;
+  box.innerHTML = `<details class="d-sect">
+    <summary>Historique de visionnage<span class="n">${list.length ? '· ' + list.length : '· aucun'}</span></summary>
+    <div class="d-sect-body">
+      ${rows ? `<div class="dh-list">${rows}</div>` : '<p class="hint" style="margin:0 0 10px">Aucun visionnage enregistré pour ce titre.</p>'}
+      <div class="row-flex"><button class="btn sm" data-hadd>＋ Ajouter un visionnage</button>${list.length > 6 ? `<button class="btn sm" data-hall>Tout voir (${list.length})</button>` : ''}</div>
+    </div></details>`;
 }
 
 let wDraft = null, wIsNew = false;
@@ -6874,7 +6923,7 @@ async function activateSync(token, fromLink){
 /* --- Publication de l'app (GitHub Pages) --- */
 const REPO = 'cinetheque';
 const MANIFEST = JSON.stringify({
-  name:'Cinéthèque', short_name:'Cinéthèque', description:'Films, séries et jeux à voir — suivi personnel',
+  name:'Kinothèque', short_name:'Kinothèque', description:'Films, séries et jeux à voir — suivi personnel',
   start_url:'./', scope:'./', display:'standalone', orientation:'any', background_color:'#07090c', theme_color:'#07090c', lang:'fr',
   icons:[{ src:'icon-192.png', sizes:'192x192', type:'image/png' }, { src:'icon-512.png', sizes:'512x512', type:'image/png' }, { src:'icon-maskable-512.png', sizes:'512x512', type:'image/png', purpose:'maskable' }]
 }, null, 2);
@@ -6891,21 +6940,25 @@ self.addEventListener('fetch', e => {
     e.respondWith(caches.open(IMGS).then(async x => { const m = await x.match(e.request); if(m) return m; const r = await fetch(e.request); if(r.ok || r.type === 'opaque') x.put(e.request, r.clone()); return r; }));
   }
 });`;
-const README_MD = `# 🎬 Cinéthèque
+const README_MD = `# Kinothèque
 
-**Version 2.11.0**
+**Version 2.14.0**
 
 **Ton suivi personnel de films, séries et jeux vidéo, dans l'esprit de Kodi (skin Arctic Fuse 3).**
 Une seule app, sur ton PC et ton téléphone, synchronisée entre les deux. Gratuite, sans pub, sans abonnement, et sans compte à créer chez quelqu'un d'autre : **tes données restent chez toi**.
 
 > Tu as reçu un lien vers l'app ? Va directement au [Démarrage](#démarrage-une-seule-fois-environ-10-minutes). Tu arrives sur une app **vide** : personne ne voit ta liste, et tu ne vois celle de personne.
 
-![Accueil de la Cinéthèque](captures/01-accueil.webp)
+![Accueil de Kinothèque](captures/01-accueil.webp)
 
 ---
 
-## Nouveautés de la 2.11.0
+## Nouveautés de la 2.14.0
 
+- **Nouvelle identité : Kinothèque** 🎉 — l'application change de nom (ex-« Cinéthèque ») et adopte un nouveau logo : un monogramme « K » sur fond sombre, au bleu de l'interface. Il est repris partout : en-tête, onglet du navigateur, icône d'application (PWA) et favicon.
+- **Ajustements fiche** : le fan art de saison est un peu plus haut (on en voit davantage), et la marge intérieure de la fiche est symétrique à gauche et à droite (la barre de défilement ne décale plus le contenu).
+- **Fiche réorganisée (surtout sur PC)** : les sections *Saisons & épisodes* et *Distribution* s'étendent désormais sur **toute la largeur** (fini le vide à gauche). Les blocs du haut sont compactés (Priorité passe sous Statut, Collection sous Ma note). *Dossiers* et *Historique de visionnage* sont repliés dans des menus déroulants, et les tags des lignes d'historique sont alignés de façon régulière. L'onglet du navigateur s'appelle maintenant « Cinéthèque ».
+- **Cadrage du fan art de saison** : le fan art affiché quand tu déplies une saison était parfois trop rogné (têtes coupées), surtout sur PC. Désormais il est cadré un peu plus haut par défaut, et tu peux l'ajuster toi-même : ouvre une saison, clique **✎ Fan art**, puis règle le curseur **« Cadrage ↕ »** (Haut ↔ Bas) — l'image se recadre en direct. Un bouton **Auto** revient au cadrage par défaut. Réglable saison par saison.
 - **Jaquette par saison (Planning)** : dans le Planning, chaque visionnage prévu d'une série affiche la jaquette de **sa** saison (saison 2 → jaquette de la saison 2), au lieu d'une seule jaquette pour toute la série. C'est automatique (jaquette TMDB de la saison) et modifiable : dans la fiche, ouvre une saison puis **✎ Jaquette**. Les autres onglets (Accueil, À voir, Tous, Saga) gardent la jaquette générale.
 - **Jaquette de la fiche** : tu peux choisir, juste pour la fiche ouverte, une affiche **sans texte** (le logo est déjà affiché en haut), via « 🖼 Modifier les images » → onglet **Jaquette de la fiche**. Les grilles (Accueil, À voir, En cours, Tous, Saga…) gardent ta jaquette principale avec son logo. Par défaut, la fiche reprend la jaquette principale : rien ne change tant que tu ne choisis pas une affiche sobre.
 - **Fan art par visionnage** : dans la fenêtre de visionnage, tu choisis le fan art de ce visionnage précis. Si tu as préparé un diaporama, ses images sont proposées d'abord ; sinon tu peux charger tout le lot d'images TMDB et prendre celle que tu veux. L'historique affiche la vignette choisie.
@@ -7297,6 +7350,10 @@ Les numéros suivent la convention **MAJEUR.MINEUR.CORRECTIF** : une nouveauté 
 
 | Version | Contenu |
 |---|---|
+| **2.14.0** | Nouvelle identité « Kinothèque » : nom et logo (monogramme K) repris dans l'en-tête, l'onglet, l'icône PWA et le favicon |
+| **2.13.1** | Fan art de saison plus haut + marge intérieure de la fiche symétrique (barre de défilement) |
+| **2.13.0** | Fiche réorganisée : Saisons & Distribution en pleine largeur, blocs du haut compactés, Dossiers et Historique repliables, tags d'historique alignés |
+| **2.12.0** | Cadrage vertical réglable du fan art de saison (curseur « Cadrage ↕ » dans ✎ Fan art), cadrage par défaut un peu plus haut |
 | **2.11.0** | Jaquette par saison dans le Planning : chaque épisode prévu affiche la jaquette de sa saison (auto TMDB, modifiable via ✎ Jaquette dans la fiche) |
 | **2.10.0** | Jaquette propre à la fiche du film : une affiche sans texte sur la fiche, sans toucher aux jaquettes des grilles (onglet « Jaquette de la fiche » dans Modifier les images) |
 | **2.9.0** | Fan art par visionnage (choisi dans l'historique), fan art par saison (automatique, modifiable), et bannière de la fiche mieux cadrée sur téléphone (rognée haut *et* bas) |
@@ -7335,17 +7392,16 @@ Les numéros suivent la convention **MAJEUR.MINEUR.CORRECTIF** : une nouveauté 
 | 1.1.0 à 1.1.2 | Catégorie Lecteur, Shield, couleur HDR10+, correction des bords des badges |
 | 1.0.0 | Première version complète : bibliothèque, séries, sagas, historique, images, jeux, synchronisation, application en ligne |
 `;
+const K_SRC = 'data:image/png;base64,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';
+const kImg = new Image(); kImg.src = K_SRC;
 function iconDataURL(size, maskable){
   const c = document.createElement('canvas'); c.width = c.height = size;
   const x = c.getContext('2d'), r = maskable ? 0 : size * 0.22;
-  const g = x.createLinearGradient(0, 0, size, size); g.addColorStop(0, '#3d9bff'); g.addColorStop(1, '#8a5cff');
-  x.fillStyle = maskable ? '#2a3a8f' : 'rgba(0,0,0,0)'; x.fillRect(0, 0, size, size);
+  const g = x.createLinearGradient(0, 0, 0, size); g.addColorStop(0, '#16203a'); g.addColorStop(1, '#0a0f1c');
   x.fillStyle = g; x.beginPath();
-  if(maskable) x.rect(0, 0, size, size); else { x.moveTo(r,0); x.arcTo(size,0,size,size,r); x.arcTo(size,size,0,size,r); x.arcTo(0,size,0,0,r); x.arcTo(0,0,size,0,r); }
+  if(maskable){ x.rect(0, 0, size, size); } else { x.moveTo(r,0); x.arcTo(size,0,size,size,r); x.arcTo(size,size,0,size,r); x.arcTo(0,size,0,0,r); x.arcTo(0,0,size,0,r); }
   x.fill();
-  const k = maskable ? 0.62 : 0.78, cx = size / 2, h = size * 0.42 * k * 1.25;
-  x.fillStyle = '#fff'; x.beginPath();
-  x.moveTo(cx - h * 0.38, cx - h * 0.55); x.lineTo(cx - h * 0.38, cx + h * 0.55); x.lineTo(cx + h * 0.55, cx); x.closePath(); x.fill();
+  if(kImg.complete && kImg.naturalWidth){ const k = maskable ? 0.70 : 0.82, w = size * k; x.drawImage(kImg, (size - w) / 2, (size - w) / 2, w, w); }
   return c.toDataURL('image/png');
 }
 function b64utf8(str){
@@ -7360,7 +7416,7 @@ async function publishApp(onStep){
   catch(e){
     if(e.status !== 404) throw e;
     onStep('Création du dépôt…');
-    repo = await gh('/user/repos', { method:'POST', body:{ name:REPO, description:'Cinéthèque — suivi films, séries et jeux', auto_init:true, has_issues:false, has_wiki:false, has_projects:false } });
+    repo = await gh('/user/repos', { method:'POST', body:{ name:REPO, description:'Kinothèque — suivi films, séries et jeux', auto_init:true, has_issues:false, has_wiki:false, has_projects:false } });
     await new Promise(r => setTimeout(r, 2000));
   }
   const branch = repo.default_branch || 'main';
@@ -7373,7 +7429,7 @@ async function publishApp(onStep){
     const n = names[i]; onStep(`Envoi des fichiers ${i + 1}/${names.length}…`);
     let sha;
     try{ sha = (await gh(`${slug}/contents/${n}?ref=${branch}`)).sha; }catch(e){ if(e.status !== 404) throw e; }
-    await gh(`${slug}/contents/${n}`, { method:'PUT', body:Object.assign({ message:`Cinéthèque ${APP_VERSION} : ${n}`, content:files[n], branch }, sha ? { sha } : {}) });
+    await gh(`${slug}/contents/${n}`, { method:'PUT', body:Object.assign({ message:`Kinothèque ${APP_VERSION} : ${n}`, content:files[n], branch }, sha ? { sha } : {}) });
   }
   onStep('Activation de GitHub Pages…');
   let pagesNote = '';
@@ -7520,7 +7576,13 @@ function initSync(){
 }
 $('#btnSync').addEventListener('click', () => { openSettings(); setTimeout(() => { const b = $('#syncBox'); if(b) b.scrollIntoView({ block:'center', behavior:'smooth' }); }, 120); });
 if('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
-try{ const fav = document.createElement('link'); fav.rel = 'icon'; fav.href = iconDataURL(64); document.head.appendChild(fav); }catch(e){}
+try{
+  const setBrand = () => {
+    const fav = document.createElement('link'); fav.rel = 'icon'; fav.href = iconDataURL(64); document.head.appendChild(fav);
+    const bm = document.getElementById('brandMark'); if(bm) bm.style.background = 'url("' + K_SRC + '") center/76% no-repeat, linear-gradient(135deg,#16203a,#0a0f1c)';
+  };
+  if(kImg.complete && kImg.naturalWidth) setBrand(); else kImg.addEventListener('load', setBrand);
+}catch(e){}
 
 /* ================= Global events ================= */
 $('#tabs').addEventListener('click', e => { const t = e.target.closest('.tab'); if(t){ view = t.dataset.view; render(); window.scrollTo({ top:0, behavior:'smooth' }); } });
