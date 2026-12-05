@@ -1,6 +1,6 @@
 # Kinothèque
 
-**Version 2.15.0**
+**Version 2.15.1**
 
 **Ton suivi personnel de films, séries et jeux vidéo, dans l'esprit de Kodi (skin Arctic Fuse 3).**
 Une seule app, sur ton PC et ton téléphone, synchronisée entre les deux. Gratuite, sans pub, sans abonnement, et sans compte à créer chez quelqu'un d'autre : **tes données restent chez toi**.
@@ -11,8 +11,9 @@ Une seule app, sur ton PC et ton téléphone, synchronisée entre les deux. Grat
 
 ---
 
-## Nouveautés de la 2.15.0
+## Nouveautés de la 2.15.1
 
+- **Correctif thème Abordage** — le fondu du bas de la bannière suit désormais la couleur du fond du thème : plus de cassure nette en bas de l'image dans la fiche (le dégradé était figé sur la teinte du thème par défaut).
 - **Thèmes (skins) + nouveau thème « Abordage »** 🏴‍☠️ — un sélecteur de thème dans Paramètres permet de changer toute l'apparence de l'interface. Le thème **Abordage** adopte une ambiance pirate : palette bleu nuit + or cuivré, chiffres en police « registre de bord », titres dorés, et un vocabulaire d'équipage (Le Pont, À l'abordage, Les Convois, Le Sillage, Embarquer…). Le choix est synchronisé PC ↔ téléphone. Les recherches/paramètres gardent une info-bulle avec leur nom habituel.
 - **Fiche : « Dossiers » renommé « Sagas »** (et « Les Convois » en thème Abordage).
 - **Interface épurée** : les textes d'aide des Paramètres (clés API, synchro, mise en ligne, sauvegarde, diaporama…) sont raccourcis à une ligne ou retirés, pour alléger l'écran — surtout sur mobile.
@@ -412,6 +413,7 @@ Les numéros suivent la convention **MAJEUR.MINEUR.CORRECTIF** : une nouveauté 
 
 | Version | Contenu |
 |---|---|
+| **2.15.1** | Correctif : fondu de bannière de la fiche adapté à la couleur du thème (Abordage) |
 | **2.15.0** | Système de thèmes + thème pirate « Abordage » (palette, polices, vocabulaire d'équipage), sélecteur dans Paramètres, synchronisé ; « Dossiers » renommé « Sagas » dans la fiche |
 | **2.14.2** | Textes d'aide des Paramètres raccourcis (une ligne) ou retirés, pour une interface plus épurée |
 | **2.14.1** | Correctif : la fiche de visionnage s'ouvre en haut (menus techniques/fan art repliés) au lieu d'être scrollée tout en bas |
