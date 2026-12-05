@@ -12,7 +12,7 @@
 <title>Kinothèque</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;600&amp;family=Cormorant+SC:wght@600;700&amp;display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#07090c; --panel:rgba(16,20,26,.86); --panel2:rgba(255,255,255,.05);
@@ -860,6 +860,26 @@ body:not(.v-home) #appFoot{display:none}
 .team-box summary::before{content:'▸ ';}
 .team-box[open] summary::before{content:'▾ ';}
 .team-box #teamCount{text-transform:none;letter-spacing:0;color:var(--dim2);font-weight:500}
+/* ===== Sélecteur de thème (Paramètres) ===== */
+.skin-picker{display:flex;gap:10px;flex-wrap:wrap}
+.skin-card{display:flex;align-items:center;gap:10px;padding:9px 13px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);color:var(--txt);cursor:pointer;font:inherit}
+.skin-card.on{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.sk-sw{width:26px;height:26px;border-radius:7px;flex:none;border:1px solid rgba(255,255,255,.12)}
+.sk-default{background:linear-gradient(135deg,#3d9bff,#8a5cff)}
+.sk-abordage{background:linear-gradient(135deg,#c49a6c 0%,#13253a 60%)}
+.sk-nm{font-size:.86rem;font-weight:600}
+
+/* ===== Skin « Abordage » ===== */
+html[data-skin="abordage"]{
+  --bg:#0a1626; --panel:rgba(19,37,58,.92); --panel2:rgba(196,154,108,.07);
+  --line:rgba(196,154,108,.17); --txt:#e9e4da; --dim:#b9a98f; --dim2:#7d8aa0;
+  --accent:#c49a6c; --accent2:#d9b48a; --ok:#39c56e; --warn:#f5b041; --bad:#ef5350;
+}
+html[data-skin="abordage"] body{background:radial-gradient(1100px 560px at 50% -8%,#16304d 0%,var(--bg) 55%) fixed,var(--bg)}
+html[data-skin="abordage"] .lbl{color:var(--accent)}
+html[data-skin="abordage"] .stat .v{font-family:'JetBrains Mono',ui-monospace,monospace;letter-spacing:.01em}
+html[data-skin="abordage"] .d-facts{font-family:'JetBrains Mono',ui-monospace,monospace}
+html[data-skin="abordage"] .h-section,html[data-skin="abordage"] .row-head,html[data-skin="abordage"] .sec-title{color:var(--accent)}
 </style>
 </head>
 <body>
@@ -960,7 +980,7 @@ https://www.imdb.com/title/tt0110912/"></textarea>
 <div class="modal" id="mSettings">
   <div class="dialog">
     <button class="icon-btn close" data-close=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
-    <div class="dlg-head"><h2>Paramètres</h2><span class="app-ver" title="Version de Kinothèque">Version 2.14.1</span></div>
+    <div class="dlg-head"><h2>Paramètres</h2><span class="app-ver" title="Version de Kinothèque">Version 2.15.0</span></div>
     <div class="dlg-body">
       <label class="lbl">Clé API TMDB (v3) ou jeton d'accès en lecture (v4)</label>
       <div class="row-flex">
@@ -968,7 +988,7 @@ https://www.imdb.com/title/tt0110912/"></textarea>
         <button class="btn sm" id="setShow">Afficher</button>
         <button class="btn sm" id="setTest">Tester</button>
       </div>
-      <p class="hint">Disponible sur themoviedb.org → Paramètres → API. La clé reste dans ce navigateur, et dans ta synchronisation GitHub privée si tu l'actives.</p>
+      <p class="hint">À créer sur themoviedb.org → API. Reste dans ton navigateur.</p>
       <label class="lbl">Synchronisation PC ↔ téléphone</label>
       <div class="box" id="syncBox" style="margin-top:0"></div>
       <label class="lbl">Clé API RAWG (jeux vidéo)</label>
@@ -976,7 +996,7 @@ https://www.imdb.com/title/tt0110912/"></textarea>
         <input class="inp" id="setRawg" type="password" placeholder="Facultatif : pour rechercher des jeux" style="flex:1;min-width:220px" autocomplete="off">
         <button class="btn sm" id="setRawgTest">Tester</button>
       </div>
-      <p class="hint">Gratuite sur rawg.io/apidocs (crée un compte puis « Get API key »). Sans clé, tu peux quand même ajouter des jeux manuellement.</p>
+      <p class="hint">Gratuite sur rawg.io → « Get API key ». Sans clé : ajout manuel des jeux.</p>
       <label class="lbl">Clé API SteamGridDB (jaquettes et logos des jeux)</label>
       <div class="row-flex">
         <input class="inp" id="setSgdb" type="password" placeholder="Facultatif : jaquettes, fanarts et logos des jeux" style="flex:1;min-width:220px" autocomplete="off">
@@ -996,6 +1016,12 @@ https://www.imdb.com/title/tt0110912/"></textarea>
       </div>
       <p class="hint">Tes teams et leurs couleurs restent dans tes données privées (synchronisées avec ton téléphone) : elles n'apparaissent pas dans l'app publiée en ligne.</p>
       </details>
+      <label class="lbl">Thème</label>
+      <div class="skin-picker" id="skinPicker">
+        <button type="button" class="skin-card" data-skin=""><span class="sk-sw sk-default"></span><span class="sk-nm">Par défaut</span></button>
+        <button type="button" class="skin-card" data-skin="abordage"><span class="sk-sw sk-abordage"></span><span class="sk-nm">Abordage</span></button>
+      </div>
+      <p class="hint">Change l'apparence de toute l'interface. Synchronisé avec ton téléphone.</p>
       <label class="lbl">Langue des métadonnées</label>
       <select class="sel" id="setLang" style="width:100%">
         <option value="fr-FR">Français (France)</option>
@@ -1004,7 +1030,7 @@ https://www.imdb.com/title/tt0110912/"></textarea>
       </select>
       <label class="lbl" for="setSlide">Défilement des fanarts (diaporama)</label>
       <select class="sel" id="setSlide" style="width:100%"></select>
-      <p class="hint">Pour les titres où tu as coché plusieurs fanarts dans « Modifier les images ».</p>
+      <p class="hint">Pour les titres avec plusieurs fanarts cochés.</p>
       <label class="lbl">Sauvegarde</label>
       <div class="row-flex">
         <button class="btn sm" id="setExport">Exporter (.json)</button>
@@ -1013,7 +1039,7 @@ https://www.imdb.com/title/tt0110912/"></textarea>
         <button class="btn sm" id="setRefresh">Rafraîchir toutes les métadonnées</button>
         <button class="btn sm danger" id="setWipe">Tout effacer</button>
       </div>
-      <p class="hint">Les données sont liées à ce navigateur et à l'emplacement du fichier. Exporte régulièrement pour ne rien perdre (changement de PC, nettoyage du navigateur…).</p>
+      <p class="hint">Données liées à ce navigateur — exporte régulièrement.</p>
       <div class="row-flex" style="margin-top:22px;justify-content:flex-end">
         <button class="btn primary" id="setSave">Enregistrer</button>
       </div>
@@ -3498,6 +3524,28 @@ let syncTimer = null, syncBusy = false, syncAgain = false, changeSeq = 0, syncEr
 
 let films = readLS(LS_FILMS, []);
 let settings = Object.assign({ key:'', lang:'fr-FR' }, readLS(LS_SET, {}));
+const LEXICON = {
+  default:{
+    nav:{home:'Accueil',towatch:'À voir',watching:'En cours',watched:'Vus',all:'Tous',folders:'Saga',planning:'Planning',history:'Historique',games:'Jeux vidéo'},
+    add:'Ajouter', sagas:'Sagas', newSaga:'\uFF0B Nouveau dossier', sagaName:'Nom du dossier',
+    tip:{random:'Au hasard (R)', settings:'Paramètres', add:'Ajouter (A)'}
+  },
+  abordage:{
+    nav:{home:'Le Pont',towatch:"À l'abordage",watching:'En traversée',watched:'Pillés',all:'La Flotte',folders:'Les Convois',planning:'Le Cap',history:'Le Sillage',games:"L'Armurerie"},
+    add:'Embarquer', sagas:'Les Convois', newSaga:'\uFF0B Nouveau convoi', sagaName:'Nom du convoi',
+    tip:{random:'La Courte paille (R)', settings:'Le Gouvernail \u2014 Paramètres', add:'Embarquer (A)'}
+  }
+};
+function skinName(){ return settings.skin === 'abordage' ? 'abordage' : 'default'; }
+function lx(k){ const L = LEXICON[skinName()] || LEXICON.default; return (L[k] !== undefined ? L[k] : LEXICON.default[k]); }
+function applyLex(){
+  const L = LEXICON[skinName()] || LEXICON.default;
+  document.querySelectorAll('#tabs .tab').forEach(t => { const lab = L.nav[t.dataset.view]; if(lab && t.childNodes[0] && t.childNodes[0].nodeType === 3) t.childNodes[0].nodeValue = lab; });
+  const addSpan = document.querySelector('#btnAdd span'); if(addSpan) addSpan.textContent = L.add;
+  const setTip = (id,txt) => { const e = document.getElementById(id); if(e) e.title = txt; };
+  setTip('btnRandom', L.tip.random); setTip('btnSettings', L.tip.settings); setTip('btnAdd', L.tip.add);
+}
+function applySkin(){ document.documentElement.dataset.skin = skinName() === 'default' ? '' : skinName(); applyLex(); }
 const LS_FOLD = 'cinetheque.folders.v1';
 let folders = readLS(LS_FOLD, []);
 const saveFolders = () => writeLS(LS_FOLD, folders);
@@ -5257,10 +5305,10 @@ function renderDetailFolders(k){
   }).join('');
   const inN = sortedFolders().filter(fo => fo.items.includes(k)).length;
   box.innerHTML = `<details class="d-sect">
-    <summary>Dossiers<span class="n">${inN ? '· dans ' + inN : '· aucun'}</span></summary>
+    <summary>${lx('sagas')}<span class="n">${inN ? '· dans ' + inN : '· aucun'}</span></summary>
     <div class="d-sect-body">${saga}
-      <div class="chips">${chips}<button class="fchip new" data-fnew>＋ Nouveau dossier</button></div>
-      <div class="row-flex" id="dfNew" hidden style="margin-top:10px"><input class="inp" id="dfNewName" placeholder="Nom du dossier" style="flex:1;max-width:320px"><button class="btn sm primary" id="dfNewOk">Créer et ranger</button></div>
+      <div class="chips">${chips}<button class="fchip new" data-fnew>${lx('newSaga')}</button></div>
+      <div class="row-flex" id="dfNew" hidden style="margin-top:10px"><input class="inp" id="dfNewName" placeholder="${lx('sagaName')}" style="flex:1;max-width:320px"><button class="btn sm primary" id="dfNewOk">Créer et ranger</button></div>
     </div></details>`;
 }
 
@@ -5669,7 +5717,7 @@ function openSettings(){
   $('#setKey').value = settings.key; $('#setLang').value = settings.lang; $('#setRawg').value = settings.rawgKey || '';
   $('#setSlide').innerHTML = SLIDE_OPTS.map(([v,l]) => `<option value="${v}"${v === slideSec() ? ' selected' : ''}>${l}</option>`).join('');
   $('#setSgdb').value = settings.sgdbKey || ''; $('#setSgdbProxy').value = settings.sgdbProxy || '';
-  renderSyncBox(); renderTeamEd();
+  renderSyncBox(); renderTeamEd(); markSkinCards();
   openModal('mSettings'); setTimeout(() => $('#setKey').focus(), 50);
 }
 $('#setShow').addEventListener('click', e => { const i = $('#setKey'); i.type = i.type === 'password' ? 'text' : 'password'; e.target.textContent = i.type === 'password' ? 'Afficher' : 'Masquer'; });
@@ -6714,7 +6762,7 @@ function openFolderView(id){ view = 'folder:' + id; render(); window.scrollTo({ 
 /* ================= Synchronisation GitHub + app en ligne ================= */
 const SYNC_DESC = 'Cinéthèque — synchronisation (ne pas supprimer)';
 const SYNC_FILE = 'cinetheque-data.json';
-const SYNC_SET_KEYS = ['key','lang','rawgKey','sgdbKey','sgdbProxy','slideSec','teams','teamsDel','customTeams','customSup','lastSupport','customGamePlats','lastGamePlatform','histMigrated','appUrl'];
+const SYNC_SET_KEYS = ['key','lang','rawgKey','sgdbKey','sgdbProxy','slideSec','teams','teamsDel','customTeams','customSup','lastSupport','customGamePlats','lastGamePlatform','histMigrated','appUrl','skin'];
 const S = () => settings.sync || null;
 const syncOn = () => !!(settings.sync && settings.sync.token && settings.sync.gistId);
 const saveSyncMeta = () => { try{ localStorage.setItem(LS_SET, JSON.stringify(settings)); }catch(e){} };
@@ -6944,7 +6992,7 @@ self.addEventListener('fetch', e => {
 });`;
 const README_MD = `# Kinothèque
 
-**Version 2.14.1**
+**Version 2.15.0**
 
 **Ton suivi personnel de films, séries et jeux vidéo, dans l'esprit de Kodi (skin Arctic Fuse 3).**
 Une seule app, sur ton PC et ton téléphone, synchronisée entre les deux. Gratuite, sans pub, sans abonnement, et sans compte à créer chez quelqu'un d'autre : **tes données restent chez toi**.
@@ -6955,8 +7003,11 @@ Une seule app, sur ton PC et ton téléphone, synchronisée entre les deux. Grat
 
 ---
 
-## Nouveautés de la 2.14.1
+## Nouveautés de la 2.15.0
 
+- **Thèmes (skins) + nouveau thème « Abordage »** 🏴‍☠️ — un sélecteur de thème dans Paramètres permet de changer toute l'apparence de l'interface. Le thème **Abordage** adopte une ambiance pirate : palette bleu nuit + or cuivré, chiffres en police « registre de bord », titres dorés, et un vocabulaire d'équipage (Le Pont, À l'abordage, Les Convois, Le Sillage, Embarquer…). Le choix est synchronisé PC ↔ téléphone. Les recherches/paramètres gardent une info-bulle avec leur nom habituel.
+- **Fiche : « Dossiers » renommé « Sagas »** (et « Les Convois » en thème Abordage).
+- **Interface épurée** : les textes d'aide des Paramètres (clés API, synchro, mise en ligne, sauvegarde, diaporama…) sont raccourcis à une ligne ou retirés, pour alléger l'écran — surtout sur mobile.
 - **Correctif fiche de visionnage** : en ouvrant un visionnage depuis l'historique (bouton ✎), la fenêtre s'affiche désormais **en haut**, menus « Détails techniques » et « Fan art » repliés — fini l'ouverture tout en bas sur le menu déroulant.
 - **Nouvelle identité : Kinothèque** 🎉 — l'application change de nom (ex-« Cinéthèque ») et adopte un nouveau logo : un monogramme « K » sur fond sombre, au bleu de l'interface. Il est repris partout : en-tête, onglet du navigateur, icône d'application (PWA) et favicon.
 - **Ajustements fiche** : le fan art de saison est un peu plus haut (on en voit davantage), et la marge intérieure de la fiche est symétrique à gauche et à droite (la barre de défilement ne décale plus le contenu).
@@ -7353,6 +7404,8 @@ Les numéros suivent la convention **MAJEUR.MINEUR.CORRECTIF** : une nouveauté 
 
 | Version | Contenu |
 |---|---|
+| **2.15.0** | Système de thèmes + thème pirate « Abordage » (palette, polices, vocabulaire d'équipage), sélecteur dans Paramètres, synchronisé ; « Dossiers » renommé « Sagas » dans la fiche |
+| **2.14.2** | Textes d'aide des Paramètres raccourcis (une ligne) ou retirés, pour une interface plus épurée |
 | **2.14.1** | Correctif : la fiche de visionnage s'ouvre en haut (menus techniques/fan art repliés) au lieu d'être scrollée tout en bas |
 | **2.14.0** | Nouvelle identité « Kinothèque » : nom et logo (monogramme K) repris dans l'en-tête, l'onglet, l'icône PWA et le favicon |
 | **2.13.1** | Fan art de saison plus haut + marge intérieure de la fiche symétrique (barre de défilement) |
@@ -7487,7 +7540,7 @@ function renderSyncBox(){
   const appBlock = own
     ? `<p style="font-size:.9rem;margin-bottom:10px"><a class="sync-link" href="${esc(own)}" target="_blank" rel="noopener">${esc(own)}</a></p>
        <div class="row-flex"><button class="btn sm" id="syncPublish">Mettre à jour l'app en ligne</button><button class="btn sm" id="syncShots">Envoyer des captures (README)</button><input type="file" id="syncShotsIn" accept="image/webp,image/png,image/jpeg" multiple hidden><span class="hint" id="pubStep" style="margin:0"></span></div>
-       <p class="hint">Après une mise à jour, GitHub met environ une minute à la mettre en ligne. Les captures choisies vont dans le dossier « captures » du dépôt, sous le même nom de fichier (une capture du même nom est remplacée).</p>`
+       <p class="hint">Mise en ligne : environ 1 minute.</p>`
     : here
     ? `<p style="font-size:.9rem;margin-bottom:10px">Tu utilises l'app en ligne : <a class="sync-link" href="${esc(here)}" target="_blank" rel="noopener">${esc(here)}</a></p>
        <div class="row-flex"><button class="btn sm" id="syncPublish">Créer ma propre copie sur mon GitHub (facultatif)</button><span class="hint" id="pubStep" style="margin:0"></span></div>
@@ -7503,7 +7556,7 @@ function renderSyncBox(){
       <button class="btn sm" id="syncRecover">Récupérer des données perdues</button>
     </div>
     <span class="hint" id="recStep" style="display:block;margin:6px 0 0"></span>
-    <p class="hint">Cherche dans les anciennes versions de ta synchro (14 derniers jours) les steelbooks, plannings et détails techniques qui ont disparu, et te propose de les remettre.</p>
+    <p class="hint">Récupère steelbooks, plannings et détails disparus (14 derniers jours).</p>
     <div class="lbl">Application en ligne</div>
     ${appBlock}
     <div id="qrBox"></div>`;
@@ -8067,7 +8120,14 @@ function migrateData(){
   films.forEach(f => { if(f.lastSupport && fix(f.lastSupport)) setChanged = true; });
   if(setChanged){ saveSettings(); save(); }
 }
+// Sélecteur de thème (skins)
+function markSkinCards(){ document.querySelectorAll('#skinPicker .skin-card').forEach(c => c.classList.toggle('on', (c.dataset.skin||'') === (settings.skin||''))); }
+document.getElementById('skinPicker').addEventListener('click', e => {
+  const c = e.target.closest('.skin-card'); if(!c) return;
+  settings.skin = c.dataset.skin || ''; saveSettings(); applySkin(); markSkinCards(); render(true);
+});
 migrateData();
+applySkin();
 const viaSyncLink = location.hash.startsWith('#sync=');
 render();
 initSync();
