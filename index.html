@@ -227,7 +227,7 @@ footer .tmdb{font-weight:800;letter-spacing:.08em;background:linear-gradient(90d
 .art-slides select.sel{width:auto;height:32px;padding:0 10px;font-size:.82rem}
 .bg-layer.slow{transition:opacity 2.2s ease-in-out,transform 12s ease-out}
 .d-slide{position:absolute;inset:0;background:center 20%/cover no-repeat;opacity:0;transition:opacity 2.2s ease-in-out}
-.d-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,18,24,.96) 0%,rgba(14,18,24,.6) 45%,rgba(14,18,24,.1) 100%),linear-gradient(0deg,rgba(var(--panel-rgb),1) 0%,rgba(var(--panel-rgb),0) 55%)}
+.d-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(var(--panel-rgb),.96) 0%,rgba(var(--panel-rgb),.6) 45%,rgba(var(--panel-rgb),.1) 100%),linear-gradient(0deg,rgba(var(--panel-rgb),1) 0%,rgba(var(--panel-rgb),0) 55%)}
 .d-hero-in{position:relative;z-index:1;padding:28px 34px;max-width:720px}
 .d-logo img{max-height:130px;max-width:440px;object-fit:contain;object-position:left bottom;filter:drop-shadow(0 4px 16px rgba(0,0,0,.6))}
 .d-logo h1{font-size:2.6rem;font-weight:800;letter-spacing:-.02em;line-height:1.05}
@@ -980,7 +980,7 @@ https://www.imdb.com/title/tt0110912/"></textarea>
 <div class="modal" id="mSettings">
   <div class="dialog">
     <button class="icon-btn close" data-close=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
-    <div class="dlg-head"><h2>Paramètres</h2><span class="app-ver" title="Version de Kinothèque">Version 2.15.1</span></div>
+    <div class="dlg-head"><h2>Paramètres</h2><span class="app-ver" title="Version de Kinothèque">Version 2.15.2</span></div>
     <div class="dlg-body">
       <label class="lbl">Clé API TMDB (v3) ou jeton d'accès en lecture (v4)</label>
       <div class="row-flex">
@@ -6992,7 +6992,7 @@ self.addEventListener('fetch', e => {
 });`;
 const README_MD = `# Kinothèque
 
-**Version 2.15.1**
+**Version 2.15.2**
 
 **Ton suivi personnel de films, séries et jeux vidéo, dans l'esprit de Kodi (skin Arctic Fuse 3).**
 Une seule app, sur ton PC et ton téléphone, synchronisée entre les deux. Gratuite, sans pub, sans abonnement, et sans compte à créer chez quelqu'un d'autre : **tes données restent chez toi**.
@@ -7003,8 +7003,9 @@ Une seule app, sur ton PC et ton téléphone, synchronisée entre les deux. Grat
 
 ---
 
-## Nouveautés de la 2.15.1
+## Nouveautés de la 2.15.2
 
+- **Correctif thème Abordage (suite)** — l'assombrissement latéral gauche de la bannière (lisibilité du titre) suit lui aussi la couleur du thème : le côté gauche se fond désormais dans le fond du thème au lieu de former un bloc quasi-noir. Fondu uniforme gauche/droite/bas, sur PC et téléphone.
 - **Correctif thème Abordage** — le fondu du bas de la bannière suit désormais la couleur du fond du thème : plus de cassure nette en bas de l'image dans la fiche (le dégradé était figé sur la teinte du thème par défaut).
 - **Thèmes (skins) + nouveau thème « Abordage »** 🏴‍☠️ — un sélecteur de thème dans Paramètres permet de changer toute l'apparence de l'interface. Le thème **Abordage** adopte une ambiance pirate : palette bleu nuit + or cuivré, chiffres en police « registre de bord », titres dorés, et un vocabulaire d'équipage (Le Pont, À l'abordage, Les Convois, Le Sillage, Embarquer…). Le choix est synchronisé PC ↔ téléphone. Les recherches/paramètres gardent une info-bulle avec leur nom habituel.
 - **Fiche : « Dossiers » renommé « Sagas »** (et « Les Convois » en thème Abordage).
@@ -7405,6 +7406,7 @@ Les numéros suivent la convention **MAJEUR.MINEUR.CORRECTIF** : une nouveauté 
 
 | Version | Contenu |
 |---|---|
+| **2.15.2** | Correctif : assombrissement gauche de la bannière adapté au thème (fondu uniforme en Abordage) |
 | **2.15.1** | Correctif : fondu de bannière de la fiche adapté à la couleur du thème (Abordage) |
 | **2.15.0** | Système de thèmes + thème pirate « Abordage » (palette, polices, vocabulaire d'équipage), sélecteur dans Paramètres, synchronisé ; « Dossiers » renommé « Sagas » dans la fiche |
 | **2.14.2** | Textes d'aide des Paramètres raccourcis (une ligne) ou retirés, pour une interface plus épurée |
