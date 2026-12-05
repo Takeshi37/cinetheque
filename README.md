@@ -1,6 +1,6 @@
 # Kinothèque
 
-**Version 2.16.0**
+**Version 2.17.1**
 
 **Ton suivi personnel de films, séries et jeux vidéo, dans l'esprit de Kodi (skin Arctic Fuse 3).**
 Une seule app, sur ton PC et ton téléphone, synchronisée entre les deux. Gratuite, sans pub, sans abonnement, et sans compte à créer chez quelqu'un d'autre : **tes données restent chez toi**.
@@ -11,8 +11,9 @@ Une seule app, sur ton PC et ton téléphone, synchronisée entre les deux. Grat
 
 ---
 
-## Nouveautés de la 2.16.0
+## Nouveautés de la 2.17.1
 
+- **Retrait de la photo de team** ajoutée en 2.17.0 : les teams gardent uniquement leur nom, leur type et leurs couleurs.
 - **Historique : regroupement des épisodes** — quand plusieurs épisodes d'une même série et d'une même saison sont vus le même jour, ils sont réunis en une seule entrée dépliable (repliée par défaut) au lieu d'empiler des lignes identiques. L'entête affiche la plage (ex. « Saison 3 · épisodes 1 à 8 ») et le nombre d'épisodes ; un clic déplie le détail de chaque épisode (toujours modifiable/supprimable), un autre clic replie. L'état plié/déplié est conservé.
 - **Garde-fou « Marquer comme vu » (séries)** — cliquer « Vu » sur une série multi-saisons demande désormais une confirmation indiquant le nombre d'épisodes restants qui seront cochés (ex. « Cela cochera les 8 épisodes qu'il te reste à voir, sur 10 au total »). Un appui accidentel ne peut plus cocher toute une série d'un coup. Pas de confirmation quand il ne reste qu'un seul épisode.
 - **Correctif thème Abordage (suite)** — l'assombrissement latéral gauche de la bannière (lisibilité du titre) suit lui aussi la couleur du thème : le côté gauche se fond désormais dans le fond du thème au lieu de former un bloc quasi-noir. Fondu uniforme gauche/droite/bas, sur PC et téléphone.
@@ -416,6 +417,8 @@ Les numéros suivent la convention **MAJEUR.MINEUR.CORRECTIF** : une nouveauté 
 
 | Version | Contenu |
 |---|---|
+| **2.17.1** | Retrait de la photo de team |
+| **2.17.0** | Photo de team (retirée en 2.17.1) |
 | **2.16.0** | Historique : épisodes d'une même série/saison vus le même jour regroupés en une entrée dépliable (plage « S3 · ép. 1 à 8 ») |
 | **2.15.3** | Garde-fou : confirmation avant de marquer une série multi-saisons entièrement vue (évite les cochages accidentels) |
 | **2.15.2** | Correctif : assombrissement gauche de la bannière adapté au thème (fondu uniforme en Abordage) |
