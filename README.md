@@ -1,6 +1,6 @@
 # Kinothèque
 
-**Version 2.15.1**
+**Version 2.15.2**
 
 **Ton suivi personnel de films, séries et jeux vidéo, dans l'esprit de Kodi (skin Arctic Fuse 3).**
 Une seule app, sur ton PC et ton téléphone, synchronisée entre les deux. Gratuite, sans pub, sans abonnement, et sans compte à créer chez quelqu'un d'autre : **tes données restent chez toi**.
@@ -11,8 +11,9 @@ Une seule app, sur ton PC et ton téléphone, synchronisée entre les deux. Grat
 
 ---
 
-## Nouveautés de la 2.15.1
+## Nouveautés de la 2.15.2
 
+- **Correctif thème Abordage (suite)** — l'assombrissement latéral gauche de la bannière (lisibilité du titre) suit lui aussi la couleur du thème : le côté gauche se fond désormais dans le fond du thème au lieu de former un bloc quasi-noir. Fondu uniforme gauche/droite/bas, sur PC et téléphone.
 - **Correctif thème Abordage** — le fondu du bas de la bannière suit désormais la couleur du fond du thème : plus de cassure nette en bas de l'image dans la fiche (le dégradé était figé sur la teinte du thème par défaut).
 - **Thèmes (skins) + nouveau thème « Abordage »** 🏴‍☠️ — un sélecteur de thème dans Paramètres permet de changer toute l'apparence de l'interface. Le thème **Abordage** adopte une ambiance pirate : palette bleu nuit + or cuivré, chiffres en police « registre de bord », titres dorés, et un vocabulaire d'équipage (Le Pont, À l'abordage, Les Convois, Le Sillage, Embarquer…). Le choix est synchronisé PC ↔ téléphone. Les recherches/paramètres gardent une info-bulle avec leur nom habituel.
 - **Fiche : « Dossiers » renommé « Sagas »** (et « Les Convois » en thème Abordage).
@@ -413,6 +414,7 @@ Les numéros suivent la convention **MAJEUR.MINEUR.CORRECTIF** : une nouveauté 
 
 | Version | Contenu |
 |---|---|
+| **2.15.2** | Correctif : assombrissement gauche de la bannière adapté au thème (fondu uniforme en Abordage) |
 | **2.15.1** | Correctif : fondu de bannière de la fiche adapté à la couleur du thème (Abordage) |
 | **2.15.0** | Système de thèmes + thème pirate « Abordage » (palette, polices, vocabulaire d'équipage), sélecteur dans Paramètres, synchronisé ; « Dossiers » renommé « Sagas » dans la fiche |
 | **2.14.2** | Textes d'aide des Paramètres raccourcis (une ligne) ou retirés, pour une interface plus épurée |
