@@ -1,6 +1,6 @@
 # Kinothèque
 
-**Version 2.15.2**
+**Version 2.15.3**
 
 **Ton suivi personnel de films, séries et jeux vidéo, dans l'esprit de Kodi (skin Arctic Fuse 3).**
 Une seule app, sur ton PC et ton téléphone, synchronisée entre les deux. Gratuite, sans pub, sans abonnement, et sans compte à créer chez quelqu'un d'autre : **tes données restent chez toi**.
@@ -11,8 +11,9 @@ Une seule app, sur ton PC et ton téléphone, synchronisée entre les deux. Grat
 
 ---
 
-## Nouveautés de la 2.15.2
+## Nouveautés de la 2.15.3
 
+- **Garde-fou « Marquer comme vu » (séries)** — cliquer « Vu » sur une série multi-saisons demande désormais une confirmation indiquant le nombre d'épisodes restants qui seront cochés (ex. « Cela cochera les 8 épisodes qu'il te reste à voir, sur 10 au total »). Un appui accidentel ne peut plus cocher toute une série d'un coup. Pas de confirmation quand il ne reste qu'un seul épisode.
 - **Correctif thème Abordage (suite)** — l'assombrissement latéral gauche de la bannière (lisibilité du titre) suit lui aussi la couleur du thème : le côté gauche se fond désormais dans le fond du thème au lieu de former un bloc quasi-noir. Fondu uniforme gauche/droite/bas, sur PC et téléphone.
 - **Correctif thème Abordage** — le fondu du bas de la bannière suit désormais la couleur du fond du thème : plus de cassure nette en bas de l'image dans la fiche (le dégradé était figé sur la teinte du thème par défaut).
 - **Thèmes (skins) + nouveau thème « Abordage »** 🏴‍☠️ — un sélecteur de thème dans Paramètres permet de changer toute l'apparence de l'interface. Le thème **Abordage** adopte une ambiance pirate : palette bleu nuit + or cuivré, chiffres en police « registre de bord », titres dorés, et un vocabulaire d'équipage (Le Pont, À l'abordage, Les Convois, Le Sillage, Embarquer…). Le choix est synchronisé PC ↔ téléphone. Les recherches/paramètres gardent une info-bulle avec leur nom habituel.
@@ -414,6 +415,7 @@ Les numéros suivent la convention **MAJEUR.MINEUR.CORRECTIF** : une nouveauté 
 
 | Version | Contenu |
 |---|---|
+| **2.15.3** | Garde-fou : confirmation avant de marquer une série multi-saisons entièrement vue (évite les cochages accidentels) |
 | **2.15.2** | Correctif : assombrissement gauche de la bannière adapté au thème (fondu uniforme en Abordage) |
 | **2.15.1** | Correctif : fondu de bannière de la fiche adapté à la couleur du thème (Abordage) |
 | **2.15.0** | Système de thèmes + thème pirate « Abordage » (palette, polices, vocabulaire d'équipage), sélecteur dans Paramètres, synchronisé ; « Dossiers » renommé « Sagas » dans la fiche |
