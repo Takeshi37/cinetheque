@@ -980,7 +980,7 @@ https://www.imdb.com/title/tt0110912/"></textarea>
 <div class="modal" id="mSettings">
   <div class="dialog">
     <button class="icon-btn close" data-close=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
-    <div class="dlg-head"><h2>Paramètres</h2><span class="app-ver" title="Version de Kinothèque">Version 2.15.2</span></div>
+    <div class="dlg-head"><h2>Paramètres</h2><span class="app-ver" title="Version de Kinothèque">Version 2.15.3</span></div>
     <div class="dlg-body">
       <label class="lbl">Clé API TMDB (v3) ou jeton d'accès en lecture (v4)</label>
       <div class="row-flex">
@@ -3837,7 +3837,11 @@ function userSetStatus(k, st){
   const f = byKey(k); if(!f) return false;
   const prev = f.status; let entry = null;
   if(hasSeasons(f)){
-    if(st === 'watched') entry = applyEps(f, () => markAll(f)).entry;
+    if(st === 'watched'){
+      const { w, t } = tvProgress(f), rem = t - w;
+      if(rem > 1 && prev !== 'watched' && !confirm(`Marquer « ${f.title} » comme vue en entier ?\n\nCela cochera les ${rem} épisodes qu'il te reste à voir (sur ${t} au total).`)) return false;
+      entry = applyEps(f, () => markAll(f)).entry;
+    }
     else if(st === 'towatch' && tvProgress(f).w > 0){
       if(!confirm('Remettre la série « À voir » efface ta progression des épisodes (l\'historique est conservé). Continuer ?')) return false;
       applyEps(f, () => { f.eps = {}; }, { keepHistory:true });
@@ -6992,7 +6996,7 @@ self.addEventListener('fetch', e => {
 });`;
 const README_MD = `# Kinothèque
 
-**Version 2.15.2**
+**Version 2.15.3**
 
 **Ton suivi personnel de films, séries et jeux vidéo, dans l'esprit de Kodi (skin Arctic Fuse 3).**
 Une seule app, sur ton PC et ton téléphone, synchronisée entre les deux. Gratuite, sans pub, sans abonnement, et sans compte à créer chez quelqu'un d'autre : **tes données restent chez toi**.
@@ -7003,8 +7007,9 @@ Une seule app, sur ton PC et ton téléphone, synchronisée entre les deux. Grat
 
 ---
 
-## Nouveautés de la 2.15.2
+## Nouveautés de la 2.15.3
 
+- **Garde-fou « Marquer comme vu » (séries)** — cliquer « Vu » sur une série multi-saisons demande désormais une confirmation indiquant le nombre d'épisodes restants qui seront cochés (ex. « Cela cochera les 8 épisodes qu'il te reste à voir, sur 10 au total »). Un appui accidentel ne peut plus cocher toute une série d'un coup. Pas de confirmation quand il ne reste qu'un seul épisode.
 - **Correctif thème Abordage (suite)** — l'assombrissement latéral gauche de la bannière (lisibilité du titre) suit lui aussi la couleur du thème : le côté gauche se fond désormais dans le fond du thème au lieu de former un bloc quasi-noir. Fondu uniforme gauche/droite/bas, sur PC et téléphone.
 - **Correctif thème Abordage** — le fondu du bas de la bannière suit désormais la couleur du fond du thème : plus de cassure nette en bas de l'image dans la fiche (le dégradé était figé sur la teinte du thème par défaut).
 - **Thèmes (skins) + nouveau thème « Abordage »** 🏴‍☠️ — un sélecteur de thème dans Paramètres permet de changer toute l'apparence de l'interface. Le thème **Abordage** adopte une ambiance pirate : palette bleu nuit + or cuivré, chiffres en police « registre de bord », titres dorés, et un vocabulaire d'équipage (Le Pont, À l'abordage, Les Convois, Le Sillage, Embarquer…). Le choix est synchronisé PC ↔ téléphone. Les recherches/paramètres gardent une info-bulle avec leur nom habituel.
@@ -7406,6 +7411,7 @@ Les numéros suivent la convention **MAJEUR.MINEUR.CORRECTIF** : une nouveauté 
 
 | Version | Contenu |
 |---|---|
+| **2.15.3** | Garde-fou : confirmation avant de marquer une série multi-saisons entièrement vue (évite les cochages accidentels) |
 | **2.15.2** | Correctif : assombrissement gauche de la bannière adapté au thème (fondu uniforme en Abordage) |
 | **2.15.1** | Correctif : fondu de bannière de la fiche adapté à la couleur du thème (Abordage) |
 | **2.15.0** | Système de thèmes + thème pirate « Abordage » (palette, polices, vocabulaire d'équipage), sélecteur dans Paramètres, synchronisé ; « Dossiers » renommé « Sagas » dans la fiche |
