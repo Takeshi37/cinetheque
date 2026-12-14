@@ -455,4 +455,3 @@ Les numéros suivent la convention **MAJEUR.MINEUR.CORRECTIF** : une nouveauté 
 | 1.2.0 | IMAX cumulable avec la qualité |
 | 1.1.0 à 1.1.2 | Catégorie Lecteur, Shield, couleur HDR10+, correction des bords des badges |
 | 1.0.0 | Première version complète : bibliothèque, séries, sagas, historique, images, jeux, synchronisation, application en ligne |
-
