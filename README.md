@@ -13,53 +13,9 @@ Une seule app, sur ton PC et ton téléphone, synchronisée entre les deux. Grat
 
 ## Nouveautés de la 2.18.3
 
-- **Lanceur MPC-BE invisible** — un petit relais lance PowerShell sans aucune fenêtre : seul MPC-BE apparaît. À réinstaller une fois. Astuce : si Chrome était ouvert pendant l'installation, ferme-le complètement puis relance-le.
-- **Regarder** — le bouton vert prend toute la largeur, comme les autres boutons de la fiche. Chaque version du menu est désormais un vrai lien, transmis directement par le navigateur au lanceur MPC-BE.
-- **Disques de films, retouches** — sur les affiches, le badge « Disque » est remplacé par un simple symbole de disque en haut à droite. Dans la fiche, le bouton vert **Regarder** (avec le même symbole) ouvre un menu déroulant : les versions disponibles, puis « Associer un autre fichier ». Le lanceur MPC-BE est fiabilisé (appel direct de PowerShell, message en cas d'erreur, journal `lanceur.log`) : il faut le réinstaller une fois.
-- **Disques de films (PC)** — dans ⚙ Paramètres › Disques de films, ajoute le dossier racine de chacun de tes disques externes (Chrome ou Edge) : Kinothèque lit tous les sous-dossiers, reconnaît les films d'après le nom des fichiers (titre français ou original + année) et affiche un badge **Disque** sur leurs affiches. Dans la fiche, **▶ Regarder** ouvre le film dans MPC-BE ; s'il existe plusieurs versions (Remux, 4KLight…), tu choisis laquelle (définition, source, HDR, audio, langue, taille, disque). Un fichier non reconnu peut être associé à la main. Le résultat du scan reste sur ton PC (jamais synchronisé ni publié).
-- **Lanceur MPC-BE** — à installer une fois : bouton « ⬇ Lanceur MPC-BE », puis double-clic sur le fichier téléchargé (sans droits administrateur). Il retrouve tout seul le disque même si sa lettre change.
-- **Retrait de la photo de team** ajoutée en 2.17.0 : les teams gardent uniquement leur nom, leur type et leurs couleurs.
-- **Historique : regroupement des épisodes** — quand plusieurs épisodes d'une même série et d'une même saison sont vus le même jour, ils sont réunis en une seule entrée dépliable (repliée par défaut) au lieu d'empiler des lignes identiques. L'entête affiche la plage (ex. « Saison 3 · épisodes 1 à 8 ») et le nombre d'épisodes ; un clic déplie le détail de chaque épisode (toujours modifiable/supprimable), un autre clic replie. L'état plié/déplié est conservé.
-- **Garde-fou « Marquer comme vu » (séries)** — cliquer « Vu » sur une série multi-saisons demande désormais une confirmation indiquant le nombre d'épisodes restants qui seront cochés (ex. « Cela cochera les 8 épisodes qu'il te reste à voir, sur 10 au total »). Un appui accidentel ne peut plus cocher toute une série d'un coup. Pas de confirmation quand il ne reste qu'un seul épisode.
-- **Correctif thème Abordage (suite)** — l'assombrissement latéral gauche de la bannière (lisibilité du titre) suit lui aussi la couleur du thème : le côté gauche se fond désormais dans le fond du thème au lieu de former un bloc quasi-noir. Fondu uniforme gauche/droite/bas, sur PC et téléphone.
-- **Correctif thème Abordage** — le fondu du bas de la bannière suit désormais la couleur du fond du thème : plus de cassure nette en bas de l'image dans la fiche (le dégradé était figé sur la teinte du thème par défaut).
-- **Thèmes (skins) + nouveau thème « Abordage »** 🏴‍☠️ — un sélecteur de thème dans Paramètres permet de changer toute l'apparence de l'interface. Le thème **Abordage** adopte une ambiance pirate : palette bleu nuit + or cuivré, chiffres en police « registre de bord », titres dorés, et un vocabulaire d'équipage (Le Pont, À l'abordage, Les Convois, Le Sillage, Embarquer…). Le choix est synchronisé PC ↔ téléphone. Les recherches/paramètres gardent une info-bulle avec leur nom habituel.
-- **Fiche : « Dossiers » renommé « Sagas »** (et « Les Convois » en thème Abordage).
-- **Interface épurée** : les textes d'aide des Paramètres (clés API, synchro, mise en ligne, sauvegarde, diaporama…) sont raccourcis à une ligne ou retirés, pour alléger l'écran — surtout sur mobile.
-- **Correctif fiche de visionnage** : en ouvrant un visionnage depuis l'historique (bouton ✎), la fenêtre s'affiche désormais **en haut**, menus « Détails techniques » et « Fan art » repliés — fini l'ouverture tout en bas sur le menu déroulant.
-- **Nouvelle identité : Kinothèque** 🎉 — l'application change de nom (ex-« Cinéthèque ») et adopte un nouveau logo : un monogramme « K » sur fond sombre, au bleu de l'interface. Il est repris partout : en-tête, onglet du navigateur, icône d'application (PWA) et favicon.
-- **Ajustements fiche** : le fan art de saison est un peu plus haut (on en voit davantage), et la marge intérieure de la fiche est symétrique à gauche et à droite (la barre de défilement ne décale plus le contenu).
-- **Fiche réorganisée (surtout sur PC)** : les sections *Saisons & épisodes* et *Distribution* s'étendent désormais sur **toute la largeur** (fini le vide à gauche). Les blocs du haut sont compactés (Priorité passe sous Statut, Collection sous Ma note). *Dossiers* et *Historique de visionnage* sont repliés dans des menus déroulants, et les tags des lignes d'historique sont alignés de façon régulière. L'onglet du navigateur s'appelle maintenant « Cinéthèque ».
-- **Cadrage du fan art de saison** : le fan art affiché quand tu déplies une saison était parfois trop rogné (têtes coupées), surtout sur PC. Désormais il est cadré un peu plus haut par défaut, et tu peux l'ajuster toi-même : ouvre une saison, clique **✎ Fan art**, puis règle le curseur **« Cadrage ↕ »** (Haut ↔ Bas) — l'image se recadre en direct. Un bouton **Auto** revient au cadrage par défaut. Réglable saison par saison.
-- **Jaquette par saison (Planning)** : dans le Planning, chaque visionnage prévu d'une série affiche la jaquette de **sa** saison (saison 2 → jaquette de la saison 2), au lieu d'une seule jaquette pour toute la série. C'est automatique (jaquette TMDB de la saison) et modifiable : dans la fiche, ouvre une saison puis **✎ Jaquette**. Les autres onglets (Accueil, À voir, Tous, Saga) gardent la jaquette générale.
-- **Jaquette de la fiche** : tu peux choisir, juste pour la fiche ouverte, une affiche **sans texte** (le logo est déjà affiché en haut), via « 🖼 Modifier les images » → onglet **Jaquette de la fiche**. Les grilles (Accueil, À voir, En cours, Tous, Saga…) gardent ta jaquette principale avec son logo. Par défaut, la fiche reprend la jaquette principale : rien ne change tant que tu ne choisis pas une affiche sobre.
-- **Fan art par visionnage** : dans la fenêtre de visionnage, tu choisis le fan art de ce visionnage précis. Si tu as préparé un diaporama, ses images sont proposées d'abord ; sinon tu peux charger tout le lot d'images TMDB et prendre celle que tu veux. L'historique affiche la vignette choisie.
-- **Fan art par saison** : chaque saison d'une série reçoit automatiquement son propre fan art (une image de la saison), modifiable d'un clic. De quoi distinguer les saisons d'un coup d'œil.
-- **Bannière mieux cadrée sur téléphone** : la bannière de la fiche est désormais rognée un peu en haut *et* un peu en bas (sa partie centrale) au lieu du haut seulement, pour un rendu plus équilibré.
-- **Réglages privés** : certains réglages personnels des détails techniques restent dans tes données privées (synchronisées avec ton téléphone), avec leur éditeur dans ⚙ Paramètres.
-- **La bonne piste audio** : quand la fiche MediaInfo contient plusieurs pistes, l'app prend le débit de celle qui correspond à tes boutons Son (codec, canaux, Atmos/DTS:X) et Langue (VF, VO…). La liste des pistes s'affiche pour corriger d'un clic.
-- **Import MediaInfo** : importe une fiche MediaInfo (.nfo ou .txt, en glissant le fichier ou en collant le texte) et l'app remplit les détails techniques : codec, débits et taille. Les supports (qualité, son, langue) restent à choisir toi-même.
-- **Diaporama de fanarts** : coche autant de fanarts que tu veux pour un film, une série, un jeu ou une Saga. Ils défilent en fondu sur l'Accueil et dans la fiche, au rythme choisi (30 secondes par défaut, de 10 secondes à 10 minutes).
-- **Jaquettes et logos des jeux avec SteamGridDB** : avec une clé gratuite, chaque jeu reçoit automatiquement une jaquette verticale et un logo, et l'éditeur d'images propose toutes les jaquettes, fanarts et logos de SteamGridDB.
-- **Planning toujours à jour** : un film ou un épisode marqué vu depuis n'importe où (Accueil, fiche, Historique…) quitte aussi le planning. Plus de faux « En retard » ni de faux revisionnage.
-- **Bloc d'épisodes** : prévois plusieurs épisodes le même soir en une seule entrée (« S02E09 → E11 »). « C'est vu » les coche tous d'un coup.
-- **« Décaler la suite »** : un épisode en retard se reporte à aujourd'hui en un clic, et tous les épisodes prévus ensuite suivent. En changeant la date d'un épisode, une case permet aussi de décaler ceux d'après.
-- **Planning des séries épisode par épisode** : tu peux prévoir plusieurs épisodes d'une même série, chacun à sa date (S02E09 demain, S02E10 après-demain…). L'épisode suivant et le jour suivant sont proposés automatiquement, et un épisode coché vu quitte tout seul le planning.
-- **Synchro plus sûre** : un appareil resté longtemps sans être ouvert ne peut plus écraser les modifications faites sur l'autre. À l'ouverture, il récupère d'abord la version en ligne.
-- **« Récupérer des données perdues »** (⚙ Paramètres → Synchronisation) : retrouve dans les anciennes versions de ta synchro les steelbooks, plannings et détails techniques disparus, et te propose de les remettre.
-- **Séries : détails techniques par saison** : les débits et le codec notés sur un seul épisode s'appliquent tout seuls aux autres épisodes de la même saison, déjà vus ou cochés ensuite. Une correction suit sur toute la saison ; un épisode où tu as mis d'autres valeurs n'est pas modifié.
-- **Codecs x265 et x264** ajoutés à côté de HEVC et AVC, pour noter l'encodeur vidéo utilisé.
-- **Saisie plus simple** : « 58,2 » ou « 58200 » donnent tous les deux « 58,2 Mb/s », et la taille du fichier s'affiche avec son unité (Go pour un film ; pour un épisode, Mo à partir de 100, Go en dessous).
-- **Planning** : un nouvel onglet pour planifier tes prochains visionnages, en liste (par mois et par jour) ou en calendrier. Bouton « C'est vu » en un clic, titres en retard signalés, rangée « Prochainement » sur l'accueil, et les sorties de tes films « À voir » affichées à leur date.
-- **Onglet « Saga »** : l'ancien onglet « Dossiers » change de nom, s'affiche bien mieux sur téléphone, et propose beaucoup plus de fanarts (dont des fanarts sans texte, choisis par défaut).
-- **Steelbook** : indique sur la fiche les titres que tu as en steelbook (4K, Blu-ray ou DVD). Une pastille argentée « STEELBOOK » apparaît à côté du statut.
-- **Équipe technique** : le directeur de la photo, le compositeur et le créateur (pour les séries) s'affichent sur la fiche.
-- **Débits audio et vidéo** : une section « Détails techniques » (facultative) dans la fenêtre de visionnage, au format MediaInfo, consultable avec le bouton ⓘ.
-- **Plateformes** : ajout de **Jellyfin** et **Emby** ; Apple TV+ devient **Apple TV** et Max devient **HBO Max**, comme les services officiels.
-- **Numéro de visionnage automatique** : « 2ᵉ visionnage », « 3ᵉ visionnage »… au-dessus du titre dans l'historique.
-- Et depuis la dernière version du guide : catégorie **Lecteur**, formats cumulables (**IMAX, Open Matte, DCP, 3D**), bouton **HDR**, badges son fusionnés (**« TrueHD 7.1 Atmos »**, **« DTS:X 7.1 »**), **Bravia Core**, **Movies Anywhere**, **Kodi**, et un affichage téléphone entièrement revu (vertical et horizontal).
+- **Lanceur MPC-BE invisible** : ▶ Regarder ouvre directement MPC-BE, sans fenêtre PowerShell. Réinstalle le lanceur une fois (⚙ Paramètres › Disques de films › ⬇ Lanceur MPC-BE), puis ferme complètement Chrome et relance-le.
 
-Le détail de chaque version est dans l'[Historique des versions](#historique-des-versions).
+Les fonctions sont décrites dans [Ce que fait l'application](#ce-que-fait-lapplication) ; le détail de chaque version est dans l'[Historique des versions](#historique-des-versions).
 
 ---
 
@@ -120,6 +76,8 @@ Le détail de chaque version est dans l'[Historique des versions](#historique-de
   - le **planifier** à une date précise (bouton « Planifier » sous la jaquette) ;
   - indiquer que tu l'as en **Steelbook**, avec son format (4K, Blu-ray ou DVD) : une pastille argentée « STEELBOOK 4K » s'affiche alors à côté du statut ;
   - écrire des **notes perso** (version à regarder, qui te l'a conseillé…).
+- **Jaquette de la fiche** : « 🖼 Modifier les images » → onglet **Jaquette de la fiche** permet d'afficher, dans la fiche seulement, une affiche **sans texte** (le logo est déjà en haut). Les grilles gardent ta jaquette principale.
+- Sur PC, *Saisons & épisodes* et *Distribution* prennent toute la largeur ; *Sagas* et *Historique de visionnage* sont rangés dans des menus repliables.
 - Les fiches ajoutées avant la 2.0.0 récupèrent toutes seules le directeur de la photo et le compositeur à leur première ouverture.
 
 ![Fiche d'un film](captures/04-fiche-film.webp)
@@ -138,6 +96,9 @@ Le détail de chaque version est dans l'[Historique des versions](#historique-de
   - elle passe en « Vu » quand tu es à jour ;
   - elle repasse en « En cours » quand de nouveaux épisodes sortent.
 - Sur l'accueil, le bouton **« Marquer S02E05 vu »** te permet d'avancer sans ouvrir la fiche.
+- **Garde-fou** : cliquer « Vu » sur une série à plusieurs saisons demande une confirmation, avec le nombre d'épisodes restants qui seront cochés. Un appui accidentel ne coche plus toute la série.
+- **Fan art de saison** : chaque saison a son propre fan art, affiché quand tu la déplies. **✎ Fan art** le change, et le curseur **« Cadrage ↕ »** règle la partie visible (bouton **Auto** pour revenir au cadrage par défaut).
+- **Jaquette de saison** : **✎ Jaquette** dans une saison change la jaquette utilisée pour cette saison dans le Planning.
 
 ![Saisons et épisodes](captures/13-episodes.webp)
 *Les saisons et épisodes d'une série : progression, prochain épisode, « Saison vue », image et résumé de chaque épisode.*
@@ -167,6 +128,7 @@ Le détail de chaque version est dans l'[Historique des versions](#historique-de
   - **✕** retire ce visionnage du planning.
 - Un épisode coché vu depuis la fiche de la série quitte aussi le planning tout seul. De même, un film marqué vu depuis l'Accueil, sa fiche ou l'Historique quitte le planning (s'il était prévu au plus tard deux jours après la date du visionnage ; un revisionnage prévu plus loin reste en place).
 - Un titre dont la date est passée sans avoir été vu apparaît dans **« En retard »**, en orange.
+- Chaque épisode prévu affiche la **jaquette de sa saison** (automatique, modifiable dans la fiche de la série).
 - Les films « À voir » qui ne sont **pas encore sortis** apparaissent automatiquement à leur date de sortie TMDB, avec un contour en pointillés.
 
 ![Planning en liste](captures/11-planning-liste.webp)
@@ -191,7 +153,8 @@ Le détail de chaque version est dans l'[Historique des versions](#historique-de
   - pour une série, ces réglages suivent eux aussi toute la saison.
 
   Chaque liste a un bouton « + Autre » pour ajouter tes propres choix. La fenêtre est **pré-remplie avec ton dernier support**.
-- Les épisodes de séries sont enregistrés automatiquement, sans fenêtre.
+- Dans la fenêtre de visionnage, tu peux aussi choisir le **fan art de ce visionnage** (d'abord ceux de ton diaporama, sinon toutes les images TMDB) : l'historique affiche cette vignette.
+- Les épisodes de séries sont enregistrés automatiquement, sans fenêtre. Plusieurs épisodes d'une même saison vus le même jour sont **regroupés en une seule entrée** dépliable (« Saison 3 · épisodes 1 à 8 ») ; un clic déplie le détail de chaque épisode, toujours modifiable.
 - La page Historique affiche :
   - une **frise** par mois et par jour, avec des badges colorés, toujours dans le même ordre (DCP, qualité, IMAX, Open Matte, 3D). Les noms longs sont abrégés sur les cartes : « MA » pour Movies Anywhere, « Max » pour HBO Max, « OM » pour Open Matte ;
   - au-dessus du titre, la pastille violette **« 2ᵉ visionnage »**, « 3ᵉ visionnage »… calculée automatiquement d'après tes dates ;
@@ -207,6 +170,17 @@ Le détail de chaque version est dans l'[Historique des versions](#historique-de
 
 ![Fenêtre de visionnage](captures/08-visionnage.webp)
 *La fenêtre de visionnage : date, source, qualité, écran, son et langue.*
+
+### Disques de films (PC) : regarder dans MPC-BE
+- Sur PC, dans **Chrome ou Edge**, ajoute le dossier racine de chacun de tes disques dans **⚙ Paramètres › Disques de films**. Kinothèque lit tous les sous-dossiers (catégories, genres…), ignore les séries, et reconnaît les films d'après le nom des fichiers (titre français ou original + année). Le scan se refait tout seul à l'ouverture.
+- Un petit **symbole de disque** apparaît en haut à droite de l'affiche des films disponibles.
+- Dans la fiche, le bouton vert **Regarder** ouvre un menu avec chaque version trouvée (définition, source, HDR, audio, langue, dossier, taille) : un clic lance le film dans **MPC-BE**. « ＋ Associer un autre fichier » relie à la main un fichier non reconnu.
+- Seuls les films déjà présents dans ta Kinothèque sont reconnus ; un film ajouté ensuite est reconnu tout de suite, sans rescanner.
+- **Lanceur MPC-BE** (une seule fois) : **⬇ Lanceur MPC-BE**, puis double-clic sur le fichier téléchargé, sans droits administrateur. Il trouve MPC-BE tout seul (ou te demande où il est) et retrouve le disque même si sa lettre change. Ferme ensuite complètement Chrome et relance-le.
+- Le résultat du scan reste sur ton PC : il n'est ni synchronisé ni publié.
+
+### Thèmes
+- **⚙ Paramètres › Thème** change toute l'apparence. Le thème **Abordage** 🏴‍☠️ adopte une ambiance pirate : bleu nuit et or cuivré, chiffres façon registre de bord, et un vocabulaire d'équipage (Le Pont, À l'abordage, Les Convois, Le Sillage…). Une info-bulle rappelle le nom habituel de chaque onglet. Le choix est synchronisé entre tes appareils.
 
 ### Jeux vidéo
 - Les jeux s'ajoutent par une recherche dans une base de plus de 500 000 jeux (RAWG), ou manuellement.
@@ -234,6 +208,7 @@ Le détail de chaque version est dans l'[Historique des versions](#historique-de
   - orange : un envoi est en attente ;
   - rouge : il y a un problème.
 - Les images déjà vues sont gardées en mémoire, et l'app s'ouvre même sans connexion.
+- Un appareil resté longtemps fermé récupère d'abord la version en ligne : il ne peut pas écraser ce que tu as fait sur l'autre.
 
 ![Sur téléphone](captures/14-telephone.webp)
 *Sur téléphone : accueil, historique, planning en liste et en calendrier, fiche d'un film.*
@@ -323,6 +298,7 @@ Ouvre le lien de l'app dans **Chrome** ou **Edge**, puis clique sur l'icône **�
 | Indiquer un steelbook | Dans la fiche, bloc Statut → **Collection** → « Steelbook », puis le format |
 | Changer une jaquette, un fanart ou un logo | Dans la fiche, clique sur la jaquette ou sur **« Modifier les images »** |
 | Corriger le support d'un visionnage | Dans l'onglet **Historique**, survole la ligne puis clique sur le crayon ✎ |
+| Regarder un film de ton disque (PC) | Dans la fiche, bouton vert **Regarder**, puis choisis la version |
 | Ne pas savoir quoi regarder | Bouton **dé** (ou touche R) |
 | Forcer la synchronisation | **⚙ Paramètres → Synchronisation → « Synchroniser maintenant »** |
 | Retrouver des données disparues | **⚙ Paramètres → Synchronisation → « Récupérer des données perdues »** |
@@ -398,6 +374,9 @@ export default {
 ```
 Le relais ne stocke rien : il transmet seulement ta demande à SteamGridDB, avec ta clé, et renvoie la réponse.
 
+**« Regarder » ne lance pas MPC-BE**
+Installe le lanceur (⚙ Paramètres › Disques de films › ⬇ Lanceur MPC-BE), puis **ferme complètement Chrome** (toutes les fenêtres, et l'icône près de l'horloge s'il y en a une) et relance-le. Au premier clic, Chrome demande l'autorisation d'ouvrir le lanceur : coche « Toujours autoriser ». En cas d'erreur, un message s'affiche et le détail est noté dans `%LOCALAPPDATA%\Kinotheque\lanceur.log`.
+
 **Une nouvelle version de l'app est sortie, mais je vois l'ancienne**
 Ferme l'app et rouvre-la, ou recharge la page. Elle se met à jour toute seule dès que la version en ligne change. Le numéro de version est affiché en haut des ⚙ Paramètres.
 
@@ -426,8 +405,8 @@ Les numéros suivent la convention **MAJEUR.MINEUR.CORRECTIF** : une nouveauté 
 | **2.18.2** | Bouton « Regarder » pleine largeur, versions en liens directs vers le lanceur |
 | **2.18.1** | Symbole de disque discret sur les affiches, menu déroulant « Regarder », lanceur MPC-BE fiabilisé |
 | **2.18.0** | Disques de films : scan de disques externes, badge « Disque », ▶ Regarder dans MPC-BE avec choix de la version, lanceur à installer |
-| **2.17.1** | Retrait de la photo de team |
-| **2.17.0** | Photo de team (retirée en 2.17.1) |
+| **2.17.1** | Ajustement des réglages privés |
+| **2.17.0** | Réglages privés : option ajoutée puis retirée en 2.17.1 |
 | **2.16.0** | Historique : épisodes d'une même série/saison vus le même jour regroupés en une entrée dépliable (plage « S3 · ép. 1 à 8 ») |
 | **2.15.3** | Garde-fou : confirmation avant de marquer une série multi-saisons entièrement vue (évite les cochages accidentels) |
 | **2.15.2** | Correctif : assombrissement gauche de la bannière adapté au thème (fondu uniforme en Abordage) |
@@ -476,3 +455,4 @@ Les numéros suivent la convention **MAJEUR.MINEUR.CORRECTIF** : une nouveauté 
 | 1.2.0 | IMAX cumulable avec la qualité |
 | 1.1.0 à 1.1.2 | Catégorie Lecteur, Shield, couleur HDR10+, correction des bords des badges |
 | 1.0.0 | Première version complète : bibliothèque, séries, sagas, historique, images, jeux, synchronisation, application en ligne |
+
