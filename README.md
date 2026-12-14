@@ -1,6 +1,6 @@
 # Kinothèque
 
-**Version 2.17.1**
+**Version 2.18.3**
 
 **Ton suivi personnel de films, séries et jeux vidéo, dans l'esprit de Kodi (skin Arctic Fuse 3).**
 Une seule app, sur ton PC et ton téléphone, synchronisée entre les deux. Gratuite, sans pub, sans abonnement, et sans compte à créer chez quelqu'un d'autre : **tes données restent chez toi**.
@@ -11,8 +11,13 @@ Une seule app, sur ton PC et ton téléphone, synchronisée entre les deux. Grat
 
 ---
 
-## Nouveautés de la 2.17.1
+## Nouveautés de la 2.18.3
 
+- **Lanceur MPC-BE invisible** — un petit relais lance PowerShell sans aucune fenêtre : seul MPC-BE apparaît. À réinstaller une fois. Astuce : si Chrome était ouvert pendant l'installation, ferme-le complètement puis relance-le.
+- **Regarder** — le bouton vert prend toute la largeur, comme les autres boutons de la fiche. Chaque version du menu est désormais un vrai lien, transmis directement par le navigateur au lanceur MPC-BE.
+- **Disques de films, retouches** — sur les affiches, le badge « Disque » est remplacé par un simple symbole de disque en haut à droite. Dans la fiche, le bouton vert **Regarder** (avec le même symbole) ouvre un menu déroulant : les versions disponibles, puis « Associer un autre fichier ». Le lanceur MPC-BE est fiabilisé (appel direct de PowerShell, message en cas d'erreur, journal `lanceur.log`) : il faut le réinstaller une fois.
+- **Disques de films (PC)** — dans ⚙ Paramètres › Disques de films, ajoute le dossier racine de chacun de tes disques externes (Chrome ou Edge) : Kinothèque lit tous les sous-dossiers, reconnaît les films d'après le nom des fichiers (titre français ou original + année) et affiche un badge **Disque** sur leurs affiches. Dans la fiche, **▶ Regarder** ouvre le film dans MPC-BE ; s'il existe plusieurs versions (Remux, 4KLight…), tu choisis laquelle (définition, source, HDR, audio, langue, taille, disque). Un fichier non reconnu peut être associé à la main. Le résultat du scan reste sur ton PC (jamais synchronisé ni publié).
+- **Lanceur MPC-BE** — à installer une fois : bouton « ⬇ Lanceur MPC-BE », puis double-clic sur le fichier téléchargé (sans droits administrateur). Il retrouve tout seul le disque même si sa lettre change.
 - **Retrait de la photo de team** ajoutée en 2.17.0 : les teams gardent uniquement leur nom, leur type et leurs couleurs.
 - **Historique : regroupement des épisodes** — quand plusieurs épisodes d'une même série et d'une même saison sont vus le même jour, ils sont réunis en une seule entrée dépliable (repliée par défaut) au lieu d'empiler des lignes identiques. L'entête affiche la plage (ex. « Saison 3 · épisodes 1 à 8 ») et le nombre d'épisodes ; un clic déplie le détail de chaque épisode (toujours modifiable/supprimable), un autre clic replie. L'état plié/déplié est conservé.
 - **Garde-fou « Marquer comme vu » (séries)** — cliquer « Vu » sur une série multi-saisons demande désormais une confirmation indiquant le nombre d'épisodes restants qui seront cochés (ex. « Cela cochera les 8 épisodes qu'il te reste à voir, sur 10 au total »). Un appui accidentel ne peut plus cocher toute une série d'un coup. Pas de confirmation quand il ne reste qu'un seul épisode.
@@ -417,6 +422,10 @@ Les numéros suivent la convention **MAJEUR.MINEUR.CORRECTIF** : une nouveauté 
 
 | Version | Contenu |
 |---|---|
+| **2.18.3** | Lanceur MPC-BE sans fenêtre PowerShell visible |
+| **2.18.2** | Bouton « Regarder » pleine largeur, versions en liens directs vers le lanceur |
+| **2.18.1** | Symbole de disque discret sur les affiches, menu déroulant « Regarder », lanceur MPC-BE fiabilisé |
+| **2.18.0** | Disques de films : scan de disques externes, badge « Disque », ▶ Regarder dans MPC-BE avec choix de la version, lanceur à installer |
 | **2.17.1** | Retrait de la photo de team |
 | **2.17.0** | Photo de team (retirée en 2.17.1) |
 | **2.16.0** | Historique : épisodes d'une même série/saison vus le même jour regroupés en une entrée dépliable (plage « S3 · ép. 1 à 8 ») |
@@ -467,3 +476,4 @@ Les numéros suivent la convention **MAJEUR.MINEUR.CORRECTIF** : une nouveauté 
 | 1.2.0 | IMAX cumulable avec la qualité |
 | 1.1.0 à 1.1.2 | Catégorie Lecteur, Shield, couleur HDR10+, correction des bords des badges |
 | 1.0.0 | Première version complète : bibliothèque, séries, sagas, historique, images, jeux, synchronisation, application en ligne |
+

@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html lang="fr"><head>
+<html lang="fr">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#07090c">
@@ -11,8 +12,8 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <title>Kinothèque</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;600&amp;family=Cormorant+SC:wght@600;700&amp;display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&family=Cormorant+SC:wght@600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#07090c; --panel:rgba(16,20,26,.86); --panel-rgb:16,20,26; --panel2:rgba(255,255,255,.05);
@@ -891,6 +892,43 @@ html[data-skin="abordage"] .lbl{color:var(--accent)}
 html[data-skin="abordage"] .stat .v{font-family:'JetBrains Mono',ui-monospace,monospace;letter-spacing:.01em}
 html[data-skin="abordage"] .d-facts{font-family:'JetBrains Mono',ui-monospace,monospace}
 html[data-skin="abordage"] .h-section,html[data-skin="abordage"] .row-head,html[data-skin="abordage"] .sec-title{color:var(--accent)}
+
+.avail{position:absolute;top:8px;right:8px;width:19px;height:19px;color:#fff;filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.95)) drop-shadow(0 0 5px rgba(0,0,0,.55));z-index:2;pointer-events:none}
+.avail svg{width:100%;height:100%;display:block}
+.flag ~ .avail{top:11px;right:40px}
+.card.land .avail{top:10px;right:10px}
+.card.land .flag ~ .avail{right:42px}
+.btn.watch{background:linear-gradient(135deg,#1f9d63,#16804f);color:#fff;border-color:transparent}
+.btn.watch:hover{filter:brightness(1.1)}
+.wwrap{position:relative;width:100%}
+.wwrap > .btn{width:100%;box-sizing:border-box}
+.btn.watch{position:relative}
+.btn.watch > svg:first-child{width:18px;height:18px;flex:none}
+.btn.watch .wcar{width:16px;height:16px;flex:none;opacity:.85;transition:transform .2s}
+.wwrap.open .wcar{transform:rotate(180deg)}
+.btn.wlink{font-size:.82rem;opacity:.85}
+.btn.wlink svg{width:16px;height:16px;flex:none}
+.wmenu{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:30;display:flex;flex-direction:column;gap:5px;padding:6px;border-radius:10px;background:var(--bg);border:1px solid var(--line);box-shadow:0 14px 40px rgba(0,0,0,.6)}
+.wmenu[hidden]{display:none}
+.wver{text-decoration:none;position:relative;display:flex;flex-direction:column;align-items:flex-start;text-align:left;padding:9px 30px 9px 12px;border-radius:8px;background:var(--panel2);border:1px solid var(--line);color:var(--txt);font:inherit;cursor:pointer;transition:.15s}
+.wver:hover{border-color:#1f9d63}
+.wver b{font-size:.8rem;line-height:1.3}
+.wver small{font-size:.7rem;color:var(--dim);margin-top:2px}
+.wver.wadd{align-items:center;padding-right:12px;color:var(--dim);font-size:.78rem}
+.wun{position:absolute;top:7px;right:9px;color:var(--dim);font-size:.78rem}
+.wun:hover{color:var(--bad)}
+.droot{display:flex;align-items:center;gap:8px;padding:9px 10px;margin-bottom:8px;border-radius:10px;background:var(--panel2);border:1px solid var(--line)}
+.droot-t{flex:1;min-width:0;display:flex;flex-direction:column}
+.droot-t b{font-size:.86rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.droot-t small{font-size:.74rem;color:var(--dim)}
+.dpick{position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.62);display:grid;place-items:center;padding:20px}
+.dpick-in{width:min(700px,100%);max-height:80vh;display:flex;flex-direction:column;gap:10px;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.dpick-h{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.dpick-l{overflow:auto;display:flex;flex-direction:column;gap:6px}
+.dpick-l button{display:flex;flex-direction:column;align-items:flex-start;text-align:left;padding:9px 12px;border-radius:8px;background:var(--panel2);border:1px solid var(--line);color:var(--txt);font:inherit;cursor:pointer}
+.dpick-l button:hover{border-color:var(--accent)}
+.dpick-l b{font-size:.82rem;word-break:break-all}
+.dpick-l small{color:var(--dim);font-size:.72rem;word-break:break-all;margin-top:2px}
 </style>
 </head>
 <body>
@@ -911,10 +949,10 @@ html[data-skin="abordage"] .h-section,html[data-skin="abordage"] .row-head,html[
     <button class="tab" data-view="games">Jeux vidéo<span class="n" id="n-games"></span></button>
   </nav>
   <div class="top-right">
-    <button class="icon-btn sync-btn off" id="btnSync" title="Synchronisation désactivée"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 8.5a4 4 0 0 1-.5 9.5z"></path></svg><i class="dot"></i></button>
-    <button class="icon-btn" id="btnRandom" title="Au hasard (R)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"></rect><circle cx="8.5" cy="8.5" r="1.2" fill="currentColor"></circle><circle cx="15.5" cy="15.5" r="1.2" fill="currentColor"></circle><circle cx="15.5" cy="8.5" r="1.2" fill="currentColor"></circle><circle cx="8.5" cy="15.5" r="1.2" fill="currentColor"></circle></svg></button>
-    <button class="icon-btn" id="btnSettings" title="Paramètres"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></button>
-    <button class="add-btn" id="btnAdd" title="Ajouter (A)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg><span>Ajouter</span></button>
+    <button class="icon-btn sync-btn off" id="btnSync" title="Synchronisation désactivée"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 8.5a4 4 0 0 1-.5 9.5z"/></svg><i class="dot"></i></button>
+    <button class="icon-btn" id="btnRandom" title="Au hasard (R)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.2" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.2" fill="currentColor"/><circle cx="15.5" cy="8.5" r="1.2" fill="currentColor"/><circle cx="8.5" cy="15.5" r="1.2" fill="currentColor"/></svg></button>
+    <button class="icon-btn" id="btnSettings" title="Paramètres"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
+    <button class="add-btn" id="btnAdd" title="Ajouter (A)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span>Ajouter</span></button>
     <div class="clock"><div class="t" id="clockT"></div><div class="d" id="clockD"></div></div>
   </div>
 </header>
@@ -933,7 +971,7 @@ html[data-skin="abordage"] .h-section,html[data-skin="abordage"] .row-head,html[
 <!-- Add modal -->
 <div class="modal" id="mAdd">
   <div class="dialog">
-    <button class="icon-btn close" data-close=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+    <button class="icon-btn close" data-close><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     <div class="dlg-head"><h2>Ajouter des films</h2></div>
     <div class="subtabs">
       <button class="subtab on" data-pane="pCode">Code TMDB / IMDb</button>
@@ -954,11 +992,7 @@ html[data-skin="abordage"] .h-section,html[data-skin="abordage"] .row-head,html[
       </div>
       <div class="pane" id="pBulk">
         <label class="lbl">Un film par ligne</label>
-        <textarea class="ta" id="bulkInput" placeholder="tt0068646
-tt0071562
-550
-tv:1396
-https://www.imdb.com/title/tt0110912/"></textarea>
+        <textarea class="ta" id="bulkInput" placeholder="tt0068646&#10;tt0071562&#10;550&#10;tv:1396&#10;https://www.imdb.com/title/tt0110912/"></textarea>
         <p class="hint">Formats acceptés : <code>tt0068646</code>, <code>550</code> (TMDB, type par défaut ci-dessous), <code>tv:1396</code> / <code>film:550</code>, liens IMDb ou TMDB. Tout ce qui suit l'identifiant sur la ligne est ignoré (ex. <code>tt0068646 Le Parrain</code>). L'ordre de la liste est conservé comme file d'attente.</p>
         <div class="row-flex" style="margin-top:14px">
           <span class="hint" style="margin:0">Codes numériques :</span>
@@ -967,7 +1001,7 @@ https://www.imdb.com/title/tt0110912/"></textarea>
           <select class="sel" id="bulkStatus"><option value="towatch">À voir</option><option value="watched">Déjà vu</option></select>
           <button class="btn primary" id="bulkGo" style="margin-left:auto">Importer</button>
         </div>
-        <div class="progress" id="bulkProg" hidden=""><i></i></div>
+        <div class="progress" id="bulkProg" hidden><i></i></div>
         <div class="log" id="bulkLog"></div>
       </div>
       <div class="pane" id="pSearch">
@@ -990,8 +1024,8 @@ https://www.imdb.com/title/tt0110912/"></textarea>
 <!-- Settings modal -->
 <div class="modal" id="mSettings">
   <div class="dialog">
-    <button class="icon-btn close" data-close=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
-    <div class="dlg-head"><h2>Paramètres</h2><span class="app-ver" title="Version de Kinothèque">Version 2.17.1</span></div>
+    <button class="icon-btn close" data-close><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div class="dlg-head"><h2>Paramètres</h2><span class="app-ver" title="Version de Kinothèque">Version 2.18.3</span></div>
     <div class="dlg-body">
       <label class="lbl">Clé API TMDB (v3) ou jeton d'accès en lecture (v4)</label>
       <div class="row-flex">
@@ -1023,7 +1057,7 @@ https://www.imdb.com/title/tt0110912/"></textarea>
         <button type="button" class="btn sm" id="teamAdd">＋ Ajouter une team</button>
         <button type="button" class="btn sm" id="teamImp">Importer (.json)</button>
         <button type="button" class="btn sm" id="teamExp">Exporter (.json)</button>
-        <input type="file" id="teamImpIn" accept=".json,application/json" hidden="">
+        <input type="file" id="teamImpIn" accept=".json,application/json" hidden>
       </div>
       <p class="hint">Tes teams et leurs couleurs restent dans tes données privées (synchronisées avec ton téléphone) : elles n'apparaissent pas dans l'app publiée en ligne.</p>
       </details>
@@ -1042,11 +1076,13 @@ https://www.imdb.com/title/tt0110912/"></textarea>
       <label class="lbl" for="setSlide">Défilement des fanarts (diaporama)</label>
       <select class="sel" id="setSlide" style="width:100%"></select>
       <p class="hint">Pour les titres avec plusieurs fanarts cochés.</p>
+      <label class="lbl">Disques de films (PC)</label>
+      <div id="diskBox"></div>
       <label class="lbl">Sauvegarde</label>
       <div class="row-flex">
         <button class="btn sm" id="setExport">Exporter (.json)</button>
         <button class="btn sm" id="setImport">Importer (.json)</button>
-        <input type="file" id="setImportFile" accept=".json,application/json" hidden="">
+        <input type="file" id="setImportFile" accept=".json,application/json" hidden>
         <button class="btn sm" id="setRefresh">Rafraîchir toutes les métadonnées</button>
         <button class="btn sm danger" id="setWipe">Tout effacer</button>
       </div>
@@ -1061,7 +1097,7 @@ https://www.imdb.com/title/tt0110912/"></textarea>
 <!-- Folder create/edit modal -->
 <div class="modal" id="mFolder">
   <div class="dialog">
-    <button class="icon-btn close" data-close=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+    <button class="icon-btn close" data-close><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     <div class="dlg-head"><h2 id="fmTitle">Nouveau dossier</h2></div>
     <div class="dlg-body">
       <label class="lbl" style="margin-top:0">Nom</label>
@@ -1085,10 +1121,10 @@ https://www.imdb.com/title/tt0110912/"></textarea>
 <!-- Folder picker modal -->
 <div class="modal" id="mPick">
   <div class="dialog">
-    <button class="icon-btn close" data-close=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+    <button class="icon-btn close" data-close><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     <div class="dlg-head"><h2 id="pkTitle">Ajouter depuis ma liste</h2></div>
     <div class="dlg-body">
-      <label class="field" style="width:100%"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg><input id="pkQ" placeholder="Filtrer par titre…" style="width:100%"></label>
+      <label class="field" style="width:100%"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="pkQ" placeholder="Filtrer par titre…" style="width:100%"></label>
       <p class="hint">Coche les titres à ranger dans ce dossier. Les changements sont enregistrés immédiatement.</p>
       <div class="pk-list" id="pkList"></div>
     </div>
@@ -1098,10 +1134,10 @@ https://www.imdb.com/title/tt0110912/"></textarea>
 <!-- Viewing log modal -->
 <div class="modal" id="mWatch">
   <div class="dialog">
-    <button class="icon-btn close" data-close=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+    <button class="icon-btn close" data-close><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     <div class="w-head" id="wHead"></div>
     <div class="dlg-body">
-      <div id="wPickWrap" hidden="">
+      <div id="wPickWrap" hidden>
         <label class="lbl" style="margin-top:0">Titre</label>
         <input class="inp" id="wPick" list="wTitles" placeholder="Commence à taper un titre de ta liste…">
         <datalist id="wTitles"></datalist>
@@ -1112,11 +1148,11 @@ https://www.imdb.com/title/tt0110912/"></textarea>
         <label class="chk" id="wRewatchWrap"><input type="checkbox" id="wRewatch"> Re-visionnage</label>
       </div>
       <div id="wGroups"></div>
-      <details class="w-tech w-art" id="wArt" hidden="">
+      <details class="w-tech w-art" id="wArt" hidden>
         <summary>Fan art de ce visionnage <span>facultatif</span></summary>
         <p class="w-art-hint" id="wArtHint"></p>
         <div class="w-art-grid" id="wArtGrid"></div>
-        <button type="button" class="btn sm" id="wArtMore" hidden="">Charger toutes les images TMDB</button>
+        <button type="button" class="btn sm" id="wArtMore" hidden>Charger toutes les images TMDB</button>
       </details>
       <details class="w-tech" id="wTech">
         <summary>Détails techniques <span>facultatif</span></summary>
@@ -1124,9 +1160,9 @@ https://www.imdb.com/title/tt0110912/"></textarea>
           <button type="button" class="btn sm" id="tNfoFile">📄 Importer un NFO</button>
           <button type="button" class="btn sm" id="tNfoPasteBtn">Coller un NFO</button>
           <span class="w-nfo-h">ou glisse le fichier .nfo ici</span>
-          <input type="file" id="tNfoIn" accept=".nfo,.txt,text/plain" hidden="">
+          <input type="file" id="tNfoIn" accept=".nfo,.txt,text/plain" hidden>
         </div>
-        <div class="w-nfo-paste" id="tNfoPaste" hidden="">
+        <div class="w-nfo-paste" id="tNfoPaste" hidden>
           <textarea class="ta" id="tNfoTxt" placeholder="Colle ici le texte du NFO ou de MediaInfo (Général / Vidéo / Audio…)"></textarea>
           <button type="button" class="btn sm primary" id="tNfoGo">Analyser</button>
         </div>
@@ -1138,7 +1174,7 @@ https://www.imdb.com/title/tt0110912/"></textarea>
           <label>Débit audio<input class="inp" id="tAbr" inputmode="decimal" placeholder="Ex. 640"><small id="tAbrF"></small></label>
         </div>
         <div class="w-tech-q" id="tAbrQ"></div>
-        <div class="w-tech-full" id="tTracks" hidden=""></div>
+        <div class="w-tech-full" id="tTracks" hidden></div>
         <div class="w-tech-grid">
           <label>Codec vidéo<span class="w-tech-chips" id="tVcodec"></span></label>
           <label>Taille du fichier<input class="inp" id="tSize" inputmode="decimal" placeholder="Ex. 58,4 ou 850"><small id="tSizeF"></small></label>
@@ -1157,7 +1193,7 @@ https://www.imdb.com/title/tt0110912/"></textarea>
 <!-- Art editor modal -->
 <div class="modal" id="mArt">
   <div class="dialog wide">
-    <button class="icon-btn close" data-close=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+    <button class="icon-btn close" data-close><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     <div class="dlg-head"><h2 id="artTitle">Images</h2></div>
     <div class="subtabs" id="artTabs"></div>
     <div class="dlg-body">
@@ -1166,10 +1202,10 @@ https://www.imdb.com/title/tt0110912/"></textarea>
         <input class="inp" id="artUrl" placeholder="Coller l'URL d'une image (fanart.tv, SteamGridDB, TMDB, Google Images…)" style="flex:1;min-width:240px">
         <button class="btn" id="artUrlGo">Utiliser l'URL</button>
         <button class="btn" id="artFile">Importer depuis le PC</button>
-        <input type="file" id="artFileIn" accept="image/*" hidden="">
+        <input type="file" id="artFileIn" accept="image/*" hidden>
       </div>
       <p class="hint" id="artHint"></p>
-      <p class="art-slides" id="artSlides" hidden=""></p>
+      <p class="art-slides" id="artSlides" hidden></p>
       <div class="art-chips" id="artLang"></div>
       <div class="art-grid" id="artGrid"></div>
     </div>
@@ -1179,7 +1215,7 @@ https://www.imdb.com/title/tt0110912/"></textarea>
 <!-- Add game modal -->
 <div class="modal" id="mGame">
   <div class="dialog wide">
-    <button class="icon-btn close" data-close=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+    <button class="icon-btn close" data-close><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     <div class="dlg-head"><h2>Ajouter un jeu</h2></div>
     <div class="dlg-body">
       <div class="row-flex">
@@ -1193,7 +1229,7 @@ https://www.imdb.com/title/tt0110912/"></textarea>
         <select class="sel" id="gPlat"></select>
         <button class="btn sm" id="gManualBtn" style="margin-left:auto">Ajouter manuellement</button>
       </div>
-      <div class="row-flex" id="gManual" hidden="" style="margin-top:12px">
+      <div class="row-flex" id="gManual" hidden style="margin-top:12px">
         <input class="inp" id="gmTitle" placeholder="Titre" style="flex:1;min-width:200px">
         <input class="inp" id="gmYear" placeholder="Année" style="width:100px" inputmode="numeric">
         <button class="btn primary" id="gmAdd">Ajouter</button>
@@ -4330,7 +4366,7 @@ function cardHTML(f, opts = {}){
     inner = `<img class="art" loading="lazy" src="${art}" alt="" onload="this.classList.add('ld')">`;
     if(land) inner += `<div class="shade"></div>` + (f.logo ? `<img class="clogo" loading="lazy" src="${img(f.logo,'w300')}" alt="">` : `<div class="ltitle">${esc(f.title)}</div>`);
   } else inner = `<div class="noart">${esc(f.title)}</div>`;
-  return `<div class="card${land?' land':''}${inF?' infolder':''}" tabindex="0" data-key="${esc(f.key)}"${opts.draggable?' draggable="true"':''} title="${esc(f.title)}">${inner}${pin}${idx}${flag}${mine}${prog}${rm}${land?'':`<div class="cap">${esc(f.title)}<small>${esc(sub)}</small></div>`}</div>`;
+  return `<div class="card${land?' land':''}${inF?' infolder':''}" tabindex="0" data-key="${esc(f.key)}"${opts.draggable?' draggable="true"':''} title="${esc(f.title)}">${inner}${pin}${idx}${flag}${mine}${prog}${diskBadge(f)}${rm}${land?'':`<div class="cap">${esc(f.title)}<small>${esc(sub)}</small></div>`}</div>`;
 }
 
 function rowHTML(title, list, opts = {}){
@@ -5184,6 +5220,389 @@ function factsHTML(f){
     ['Ajouté le', fmtDate(f.addedAt)]
   ].filter(x => x[1]).map(([k,v]) => row(k, v)).join('');
 }
+/* ================= DISQUE DE FILMS : scan local + lecture dans MPC-BE (PC) =================
+   Le résultat du scan (noms de fichiers, releases, teams) reste sur CE PC : jamais synchronisé, jamais publié. */
+const LS_DISK = 'cinetheque.disk.v1';
+let disk = Object.assign({ roots:[], files:[], links:{}, launches:0 }, readLS(LS_DISK, {}));
+// roots : [{ id, name, at, n }] — un par disque / dossier choisi ; files : [{ o: id du disque, r: chemin relatif, n: nom, d: dossier parent, s: taille }]
+const fileKey = x => x.o + '|' + x.r;
+const rootOf = x => disk.roots.find(o => o.id === x.o) || { name:'' };
+const saveDisk = () => { try{ localStorage.setItem(LS_DISK, JSON.stringify(disk)); }catch(e){ toast('Stockage plein : scan non enregistré', 'err'); } };
+const VIDEO_EXT = /\.(mkv|mp4|m4v|m2ts|ts|avi|mov|wmv|webm|iso|mpg|mpeg)$/i;
+const fsSupported = typeof window.showDirectoryPicker === 'function';
+
+function kidb(){ return new Promise((res, rej) => { const r = indexedDB.open('kinotheque', 1); r.onupgradeneeded = () => r.result.createObjectStore('kv'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); }); }
+async function kidbGet(k){ try{ const db = await kidb(); return await new Promise(res => { const q = db.transaction('kv').objectStore('kv').get(k); q.onsuccess = () => res(q.result); q.onerror = () => res(undefined); }); }catch(e){ return undefined; } }
+async function kidbSet(k, v){ try{ const db = await kidb(); await new Promise(res => { const tx = db.transaction('kv', 'readwrite'); tx.objectStore('kv').put(v, k); tx.oncomplete = res; tx.onerror = res; }); }catch(e){} }
+
+/** Titre « comparable » : sans accents, ponctuation, majuscules. */
+const ntitle = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, ' ').trim();
+const fmtGo = b => b ? (b / 1e9).toFixed(b >= 10e9 ? 0 : 1).replace('.', ',') + ' Go' : '';
+const RLS_TAGS = /\b(2160p|1080p|720p|480p|4k|uhd|multi|multi ?vf2|french|truefrench|vff|vfq|vfi|vostfr|vo|bluray|blu ray|bdrip|brrip|remux|web ?dl|webrip|web|hdlight|4klight|mhd|hdr|hdr10|dv|x26[45]|h ?26[45]|hevc|avc|imax|extended|director'?s|unrated|remastered|repack|proper)\b/i;
+
+/** Lit un nom de release : titre, année, définition, source, HDR, audio, langue, team. */
+function parseRls(name){
+  const base = name.replace(/\.[a-z0-9]{2,4}$/i, '').replace(/^\d{1,2}\.\s+/, ''); // « 3. The King's Man » → numéro de rangement ignoré
+  const s = base.replace(/[._]+/g, ' ').replace(/\s+/g, ' ').trim();
+  const cut = s.search(RLS_TAGS);
+  const head = cut > 0 ? s.slice(0, cut) : s;
+  const years = [...head.matchAll(/(^|[\s(\[])((?:19|20)\d{2})(?=$|[\s)\]])/g)].filter(m => m.index + m[1].length > 0);
+  let title = head, year = 0;
+  if(years.length){ const m = years[years.length - 1]; year = +m[2]; title = head.slice(0, m.index + m[1].length); }
+  title = title.replace(/[\s(\[\-]+$/, '').trim();
+  const U = ' ' + s.toUpperCase() + ' ';
+  const has = re => re.test(U);
+  const res = has(/\b(2160P|4K|UHD)\b/) ? '2160p' : has(/\b1080P\b/) ? '1080p' : has(/\b720P\b/) ? '720p' : '';
+  const src = has(/\bREMUX\b/) ? 'Remux' : has(/\b4K ?LIGHT\b/) ? '4KLight' : has(/\bHDLIGHT\b/) ? 'HDLight' : has(/\bMHD\b/) ? 'mHD'
+            : has(/\bWEB[ -]?DL\b/) ? 'WEB-DL' : has(/\bWEBRIP\b/) ? 'WEBRip' : has(/\b(BLURAY|BLU RAY|BDRIP|BRRIP)\b/) ? 'BluRay' : '';
+  const hdr = [has(/\b(HDR10\+|HDR10PLUS)/) ? 'HDR10+' : has(/\bHDR(10)?\b/) ? 'HDR' : '', has(/\b(DV|DOVI|DOLBY VISION)\b/) ? 'DV' : ''].filter(Boolean).join(' ');
+  const audio = has(/\bATMOS\b/) ? (has(/\bTRUEHD\b/) ? 'TrueHD Atmos' : has(/\b(DDP|EAC3|DD\+)/) ? 'DD+ Atmos' : 'Atmos')
+              : has(/\bDTS ?HD\b/) ? 'DTS-HD MA' : has(/\bTRUEHD\b/) ? 'TrueHD' : has(/\b(DDP|EAC3)\b/) ? 'DD+' : '';
+  const lang = has(/\bMULTI\b/) ? 'MULTi' : has(/\b(VFF|TRUEFRENCH)\b/) ? 'VFF' : has(/\bVFQ\b/) ? 'VFQ' : has(/\bFRENCH\b/) ? 'FRENCH' : has(/\bVOSTFR\b/) ? 'VOSTFR' : '';
+  const tm = base.match(/-([A-Za-z0-9]{2,})$/);
+  return { title, year, res, src, hdr, audio, lang, team: tm ? tm[1] : '' };
+}
+
+/* Comparaison tolérante des titres : chiffres romains → arabes, pluriels / « e » final ignorés, « 1 » final ignoré. */
+const ROMAN = { i:'1', ii:'2', iii:'3', iv:'4', v:'5', vi:'6', vii:'7', viii:'8', ix:'9', x:'10' };
+function ttoks(s){
+  const t = ntitle(s).split(' ').filter(Boolean).map(w => ROMAN[w] || w).map(w => w.length > 3 ? w.replace(/(es|s|e)$/, '') : w);
+  if(t.length > 1 && t[t.length - 1] === '1') t.pop();
+  return t;
+}
+const looseKey = s => ttoks(s).join(' ');
+const bagKey = s => ttoks(s).filter(w => w.length > 1 || /\d/.test(w)).sort().join(' ');
+
+/** Relie chaque fichier du disque à un film de la bibliothèque (titre FR ou original, année si présente). */
+function diskIndex(){
+  const movies = films.filter(f => f.type === 'movie');
+  const maps = [new Map(), new Map(), new Map()], keyFns = [ntitle, looseKey, bagKey];
+  const toksOf = new Map();
+  for(const f of movies){
+    const titles = [f.title, f.originalTitle].filter(Boolean);
+    toksOf.set(f, titles.map(ttoks));
+    for(const t of titles) keyFns.forEach((fn, i) => { const k = fn(t); if(!k) return; if(!maps[i].has(k)) maps[i].set(k, []); if(!maps[i].get(k).includes(f)) maps[i].get(k).push(f); });
+  }
+  const pick = (cands, year) => {
+    if(!cands || !cands.length) return null;
+    if(year){ const ok = cands.filter(c => !c.year || Math.abs((+c.year || 0) - year) <= 1); return ok[0] || null; } // année écrite : elle doit correspondre (évite les remakes)
+    return cands.length === 1 ? cands[0] : null; // sans année : seulement si le titre est unique
+  };
+  const match = (title, year) => {
+    if(!title) return null;
+    for(let i = 0; i < 3; i++){ const f = pick(maps[i].get(keyFns[i](title)), year); if(f) return f; }
+    // Un numéro de plus dans le nom du fichier (« Harry Potter 3 And The… », « Very Bad Trip I »), sauf numéro final de suite
+    const g = ttoks(title), found = [];
+    for(const [f, tl] of toksOf) for(const ft of tl){
+      if(g.length !== ft.length + 1 || !ft.every(w => g.includes(w))) continue;
+      const extra = g.find(w => !ft.includes(w)), at = g.indexOf(extra);
+      if(/^\d{1,2}$/.test(extra || '') && (extra === '1' || at < g.length - 1)){ found.push(f); break; }
+    }
+    return pick(found, year);
+  };
+  const idx = new Map(), unmatched = [];
+  for(const file of disk.files){
+    let f = disk.links[fileKey(file)] ? byKey(disk.links[fileKey(file)]) : null;
+    if(!f){
+      const p = parseRls(file.n);
+      f = match(p.title, p.year);
+      // nom de fichier vide ou générique (« 13 », « film ») : on regarde le dossier parent
+      if(!f && file.d && (p.title.length < 3 || /^(film|movie|video|\d+)$/i.test(p.title))){ const pd = parseRls(file.d + '.mkv'); f = match(pd.title, pd.year || p.year); }
+    }
+    if(f){ if(!idx.has(f.key)) idx.set(f.key, []); idx.get(f.key).push(file); } else unmatched.push(file);
+  }
+  const rank = x => { const p = parseRls(x.n); return ({ '2160p':3, '1080p':2, '720p':1 }[p.res] || 0) * 1e13 + (x.s || 0); };
+  for(const l of idx.values()) l.sort((a, b) => rank(b) - rank(a));
+  return { idx, unmatched };
+}
+let _diskMap = null, _diskSig = '';
+function diskMap(){
+  const sig = films.length + '|' + disk.files.length + '|' + disk.roots.map(o => o.at).join(',') + '|' + Object.keys(disk.links).length;
+  if(!_diskMap || sig !== _diskSig){ _diskMap = diskIndex(); _diskSig = sig; }
+  return _diskMap;
+}
+const diskFor = k => disk.files.length ? (diskMap().idx.get(k) || []) : [];
+const DISC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="2.6"/><path d="M12 5.6a6.4 6.4 0 0 1 6.4 6.4"/></svg>';
+const diskBadge = f => f.type === 'movie' && diskFor(f.key).length ? `<div class="avail" title="Sur ton disque">${DISC}</div>` : '';
+
+async function diskHandle(id, ask){
+  const h = await kidbGet('disk:' + id); if(!h) return null;
+  try{
+    let p = await h.queryPermission({ mode:'read' });
+    if(p !== 'granted' && ask) p = await h.requestPermission({ mode:'read' });
+    return p === 'granted' ? h : null;
+  }catch(e){ return null; }
+}
+async function diskPick(){
+  if(!fsSupported){ toast('Disponible sur PC, avec Chrome ou Edge.', 'err', 4000); return; }
+  try{
+    const h = await window.showDirectoryPicker({ id:'kino-films', mode:'read' });
+    for(const o of disk.roots){ const old = await kidbGet('disk:' + o.id); if(old && await old.isSameEntry(h)){ await diskScan(o.id, h); return; } }
+    const id = 'd' + Date.now().toString(36);
+    disk.roots.push({ id, name: h.name, at: 0, n: 0 });
+    await kidbSet('disk:' + id, h);
+    await diskScan(id, h);
+  }catch(e){ if(e.name !== 'AbortError') toast('Impossible d\'ouvrir ce dossier.', 'err'); }
+}
+let diskBusy = false;
+async function diskScan(id, h, quiet){
+  if(diskBusy) return; diskBusy = true;
+  const root = disk.roots.find(o => o.id === id); if(!root){ diskBusy = false; return; }
+  const out = [], st = () => document.getElementById('diskStatus');
+  async function walk(dir, rel, depth){
+    if(depth > 10) return;
+    for await (const [name, e] of dir.entries()){
+      if(name.startsWith('.') || name.startsWith('$') || name === 'System Volume Information') continue;
+      if(e.kind === 'directory'){ if(!/^(s[ée]ries?|tv|tv shows?)$/i.test(name.trim())) await walk(e, rel + name + '/', depth + 1); }
+      else if(VIDEO_EXT.test(name) && !/\b(sample|trailer|bande[ -]annonce)\b/i.test(name)){
+        let size = 0; try{ size = (await e.getFile()).size; }catch(_){}
+        if(size && size < 150e6) continue; // extraits, bonus
+        const parts = rel.split('/').filter(Boolean);
+        out.push({ o: id, r: rel + name, n: name, d: parts[parts.length - 1] || '', s: size });
+        if(out.length % 20 === 0 && st()) st().textContent = `Analyse… ${out.length} films`;
+      }
+    }
+  }
+  try{ await walk(h, '', 0); }
+  catch(e){ if(!quiet) toast('Scan interrompu : le disque est-il toujours branché ?', 'err'); diskBusy = false; renderDiskBox(); return; }
+  disk.files = disk.files.filter(x => x.o !== id).concat(out);
+  root.name = h.name; root.at = Date.now(); root.n = out.length; saveDisk();
+  diskBusy = false;
+  const m = diskMap();
+  render(true); renderDiskBox();
+  if(curDetail && $('#mDetail').classList.contains('open')) refreshWatch(curDetail);
+  const mine = m.unmatched.filter(x => x.o === id).length;
+  if(!quiet) toast(`« ${esc(root.name)} » analysé : ${out.length} films, ${out.length - mine} reconnus ✓`, 'ok', 4000);
+}
+
+/** Ouvre le fichier dans MPC-BE via le lanceur installé sur le PC (lien kinotheque://). */
+function diskHref(file){
+  const payload = { r: file.r.replace(/\//g, '\\'), n: rootOf(file).name };
+  return 'kinotheque://play/' + btoa(unescape(encodeURIComponent(JSON.stringify(payload)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+/** Le lien kinotheque:// est un vrai <a href> : c'est le navigateur qui le transmet à Windows (plus fiable qu'un changement d'adresse en JS). */
+function diskLaunch(file, viaLink){
+  if(!viaLink) window.location.href = diskHref(file);
+  disk.launches = (disk.launches || 0) + 1; saveDisk();
+  toast(disk.launches <= 3 ? 'Ouverture dans MPC-BE… <small>Rien ne s\'ouvre ? Installe le lanceur (⚙ › Disques de films).</small>' : 'Ouverture dans MPC-BE…', '', disk.launches <= 3 ? 5000 : 2000);
+}
+
+function versionLabel(x){
+  const p = parseRls(x.n);
+  const cat = x.r.includes('/') ? x.r.split('/')[0] : rootOf(x).name;
+  return { main: [p.res, p.src, p.hdr, p.audio, p.lang].filter(Boolean).join(' · ') || cat || x.n, sub: [cat, fmtGo(x.s), p.team].filter(Boolean).join(' · ') };
+}
+
+/** Bouton « Regarder » de la fiche (films seulement, et seulement sur un appareil qui a scanné un disque). */
+function watchHTML(f){
+  if(f.type !== 'movie' || !disk.files.length) return '';
+  const fs = diskFor(f.key);
+  if(!fs.length) return `<div class="wwrap"><button class="btn wlink" data-watch="link">${DISC} Associer un fichier du disque</button></div>`;
+  return `<div class="wwrap">
+    <button class="btn watch" data-watch="go">${DISC}<span class="pb-l">Regarder<small>${fs.length > 1 ? fs.length + ' versions' : '1 version'}</small></span><svg class="wcar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+    <div class="wmenu" hidden>${fs.map((x, i) => { const v = versionLabel(x); return `<a class="wver" href="${esc(diskHref(x))}" data-watch="v" data-i="${i}" title="${esc(x.r)}"><b>${esc(v.main)}</b><small>${esc(v.sub)}</small> ${disk.links[fileKey(x)] ? `<span class="wun" data-watch="unlink" data-i="${i}" title="Dissocier ce fichier">✕</span>` : ''}</a>`; }).join('')}
+      <button class="wver wadd" data-watch="link">＋ Associer un autre fichier</button></div>
+  </div>`;
+}
+function bindWatch(k){
+  const w = document.querySelector('#detailDlg .wwrap'); if(!w) return;
+  w.addEventListener('click', e => {
+    const b = e.target.closest('[data-watch]'); if(!b) return;
+    const fs = diskFor(k), a = b.dataset.watch;
+    const menu = w.querySelector('.wmenu');
+    if(a === 'go'){ if(menu){ menu.hidden = !menu.hidden; w.classList.toggle('open', !menu.hidden); } }
+    else if(a === 'v'){ if(menu){ menu.hidden = true; w.classList.remove('open'); } diskLaunch(fs[+b.dataset.i], true); }
+    else if(a === 'unlink'){ e.preventDefault(); e.stopPropagation(); delete disk.links[fileKey(fs[+b.dataset.i])]; saveDisk(); _diskMap = null; refreshWatch(k); render(true); }
+    else if(a === 'link') openDiskPick(k);
+  });
+}
+// Ferme le menu « Regarder » quand on clique ailleurs
+document.addEventListener('click', e => {
+  document.querySelectorAll('.wwrap .wmenu:not([hidden])').forEach(m => { const w = m.closest('.wwrap'); if(!w.contains(e.target)){ m.hidden = true; w.classList.remove('open'); } });
+});
+function refreshWatch(k){
+  const w = document.querySelector('#detailDlg .wwrap'), f = byKey(k);
+  if(!f) return;
+  const html = watchHTML(f);
+  if(w){ if(html) w.outerHTML = html; else w.remove(); }
+  bindWatch(k);
+}
+
+/** Associer à la main un fichier du disque à ce film (nom de fichier non reconnu). */
+function openDiskPick(k){
+  const f = byKey(k); if(!f) return;
+  const { unmatched } = diskMap();
+  const all = unmatched.concat(disk.files.filter(x => !unmatched.includes(x)));
+  const ov = document.createElement('div'); ov.className = 'dpick';
+  const first = ntitle(f.originalTitle || f.title).split(' ').find(w => w.length > 3) || '';
+  ov.innerHTML = `<div class="dpick-in"><div class="dpick-h"><b>Associer un fichier à « ${esc(f.title)} »</b><button class="icon-btn" data-x title="Fermer">${ICON.close}</button></div>
+    <input class="inp" placeholder="Filtrer les fichiers…" value="${esc(first)}"><div class="dpick-l"></div></div>`;
+  document.body.appendChild(ov);
+  const inp = ov.querySelector('input'), list = ov.querySelector('.dpick-l');
+  const draw = () => {
+    const q = ntitle(inp.value);
+    const items = all.filter(x => !q || ntitle(x.r).includes(q)).slice(0, 80);
+    list.innerHTML = items.map(x => `<button data-r="${esc(fileKey(x))}"><b>${esc(x.n)}</b><small>${esc(rootOf(x).name)} › ${esc(x.r)}${x.s ? ' · ' + fmtGo(x.s) : ''}${unmatched.includes(x) ? '' : ' · déjà associé à un autre film'}</small></button>`).join('') || '<p class="hint">Aucun fichier ne correspond.</p>';
+  };
+  inp.addEventListener('input', draw); draw(); inp.focus(); inp.select();
+  ov.addEventListener('click', e => {
+    if(e.target === ov || e.target.closest('[data-x]')){ ov.remove(); return; }
+    const b = e.target.closest('[data-r]'); if(!b) return;
+    disk.links[b.dataset.r] = k; saveDisk(); _diskMap = null; ov.remove();
+    refreshWatch(k); render(true); toast('Fichier associé ✓', 'ok');
+  });
+}
+
+/** Bloc « Disques de films » des Paramètres : un ou plusieurs disques / dossiers. */
+function renderDiskBox(){
+  const box = document.getElementById('diskBox'); if(!box) return;
+  if(!fsSupported){ box.innerHTML = '<p class="hint">Disponible sur PC, avec Chrome ou Edge.</p>'; return; }
+  const m = disk.files.length ? diskMap() : { unmatched: [] };
+  const fmtWhen = t => t ? new Date(t).toLocaleString('fr-FR', { day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit' }) : 'jamais';
+  box.innerHTML = `
+    ${disk.roots.map(o => { const un = m.unmatched.filter(x => x.o === o.id).length; return `<div class="droot" data-id="${o.id}">
+      <div class="droot-t"><b>📀 ${esc(o.name)}</b><small>${o.n} films · ${o.n - un} reconnus · ${fmtWhen(o.at)}</small></div>
+      <button class="btn sm" data-d="scan" title="Rescanner">↻</button><button class="btn sm" data-d="del" title="Retirer">✕</button></div>`; }).join('')}
+    <div class="row-flex">
+      <button class="btn sm" id="diskPickBtn">＋ ${disk.roots.length ? 'Ajouter un disque' : 'Choisir le dossier de films'}</button>
+      <button class="btn sm" id="diskLauncher">⬇ Lanceur MPC-BE</button>
+    </div>
+    <p class="hint" id="diskStatus">${disk.roots.length ? 'Choisis le dossier racine de chaque disque : les sous-dossiers sont lus.' : 'Aucun disque ajouté.'}</p>`;
+  box.querySelector('#diskPickBtn').addEventListener('click', diskPick);
+  box.querySelector('#diskLauncher').addEventListener('click', downloadLauncher);
+  box.querySelectorAll('.droot').forEach(row => row.addEventListener('click', async e => {
+    const b = e.target.closest('[data-d]'); if(!b) return;
+    const id = row.dataset.id, o = disk.roots.find(x => x.id === id);
+    if(b.dataset.d === 'scan'){ const h = await diskHandle(id, true); if(h) diskScan(id, h); else toast('Branche le disque « ' + esc(o.name) + ' » puis réessaie.', 'err', 4000); }
+    else if(confirm(`Retirer « ${o.name} » de Kinothèque ?\n\nLes fichiers ne sont pas touchés.`)){
+      disk.roots = disk.roots.filter(x => x.id !== id); disk.files = disk.files.filter(x => x.o !== id); saveDisk(); _diskMap = null; renderDiskBox(); render(true);
+    }
+  }));
+}
+
+/** Installeur du lanceur : un seul fichier .cmd (double-clic, sans droits administrateur). */
+function downloadLauncher(){
+  const lanceur = String.raw`param([string]$Url)
+$dir = Join-Path $env:LOCALAPPDATA 'Kinotheque'
+$log = Join-Path $dir 'lanceur.log'
+function Log([string]$m){ try { Add-Content -LiteralPath $log -Value ((Get-Date -Format 'yyyy-MM-dd HH:mm:ss') + '  ' + $m) -Encoding UTF8 } catch {} }
+function Fail([string]$m){
+  Log ('ERREUR : ' + $m)
+  try { Add-Type -AssemblyName System.Windows.Forms; [System.Windows.Forms.MessageBox]::Show($m, 'Kinothèque') | Out-Null } catch {}
+  exit 1
+}
+Log ('Appel : ' + $Url)
+try {
+  try {
+    $b = ($Url -replace '^kinotheque:/*play/*', '').Trim('/').Trim()
+    $b = $b.Replace('-', '+').Replace('_', '/')
+    switch ($b.Length % 4) { 2 { $b += '==' } 3 { $b += '=' } }
+    $j = [Text.Encoding]::UTF8.GetString([Convert]::FromBase64String($b)) | ConvertFrom-Json
+  } catch { Fail 'Lien invalide.' }
+  $rel = [string]$j.r; $root = [string]$j.n
+  Log ('Fichier : ' + $root + ' > ' + $rel)
+  if ($rel -match '\.\.' -or $rel -match '^[\\/]' -or $rel -match ':' -or $rel -notmatch '\.(mkv|mp4|m4v|m2ts|ts|avi|mov|wmv|webm|iso|mpg|mpeg)$') { Fail 'Fichier refusé.' }
+  $mpcFile = Join-Path $dir 'mpc.txt'
+  $mpc = ''
+  if (Test-Path -LiteralPath $mpcFile) { $mpc = (Get-Content -LiteralPath $mpcFile -Raw -Encoding UTF8).Trim() }
+  if (-not $mpc -or -not (Test-Path -LiteralPath $mpc)) { Fail ('MPC-BE introuvable (' + $mpc + ') : réinstalle le lanceur depuis Kinothèque.') }
+  $cache = Join-Path $dir ('racine-' + ($root -replace '[^A-Za-z0-9]', '_') + '.txt')
+  $path = $null
+  if (Test-Path -LiteralPath $cache) {
+    $c = (Get-Content -LiteralPath $cache -Raw -Encoding UTF8).Trim()
+    if ($c) { $p = Join-Path $c $rel; if (Test-Path -LiteralPath $p) { $path = $p } }
+  }
+  if (-not $path) {
+    foreach ($d in [IO.DriveInfo]::GetDrives()) {
+      if (-not $d.IsReady) { continue }
+      $base = $d.RootDirectory.FullName
+      $tries = @($base)
+      if ($root) {
+        $tries += (Join-Path $base $root)
+        $tries += @(Get-ChildItem -LiteralPath $base -Directory -ErrorAction SilentlyContinue | ForEach-Object { Join-Path $_.FullName $root })
+      }
+      foreach ($t in $tries) {
+        $p = Join-Path $t $rel
+        if (Test-Path -LiteralPath $p) { $path = $p; Set-Content -LiteralPath $cache -Value $t -Encoding UTF8; break }
+      }
+      if ($path) { break }
+    }
+  }
+  if (-not $path) { Fail ('Film introuvable. Le disque est-il branché ?' + [Environment]::NewLine + [Environment]::NewLine + $root + ' > ' + $rel) }
+  Log ('Ouverture : ' + $path)
+  Start-Process -FilePath $mpc -ArgumentList ('"' + $path + '"')
+} catch {
+  Fail ('Erreur du lanceur : ' + $_.Exception.Message)
+}
+`;
+  const install = String.raw`<# : batch portion
+@echo off
+powershell -NoProfile -ExecutionPolicy Bypass -Command "& ([ScriptBlock]::Create((Get-Content -LiteralPath '%~f0' -Raw -Encoding UTF8)))"
+exit /b
+: end batch / begin PowerShell #>
+$ErrorActionPreference = 'Stop'
+Add-Type -AssemblyName System.Windows.Forms
+$dir = Join-Path $env:LOCALAPPDATA 'Kinotheque'
+New-Item -ItemType Directory -Force -Path $dir | Out-Null
+$cands = @(
+  (Join-Path $env:ProgramFiles 'MPC-BE x64\mpc-be64.exe'),
+  (Join-Path $env:ProgramFiles 'MPC-BE\mpc-be64.exe'),
+  (Join-Path ${'$'}{env:ProgramFiles(x86)} 'MPC-BE\mpc-be.exe'),
+  (Join-Path $env:LOCALAPPDATA 'Programs\MPC-BE x64\mpc-be64.exe')
+)
+$mpc = $cands | Where-Object { $_ -and (Test-Path -LiteralPath $_) } | Select-Object -First 1
+if (-not $mpc) {
+  $d = New-Object System.Windows.Forms.OpenFileDialog
+  $d.Title = 'Où est MPC-BE ? (mpc-be64.exe)'
+  $d.Filter = 'MPC-BE (mpc-be*.exe)|mpc-be*.exe|Programmes (*.exe)|*.exe'
+  if ($d.ShowDialog() -ne [System.Windows.Forms.DialogResult]::OK) { [System.Windows.Forms.MessageBox]::Show('Installation annulée.', 'Kinothèque') | Out-Null; exit }
+  $mpc = $d.FileName
+}
+Set-Content -LiteralPath (Join-Path $dir 'mpc.txt') -Value $mpc -Encoding UTF8
+Set-Content -LiteralPath (Join-Path $dir 'lanceur.ps1') -Value ([Text.Encoding]::UTF8.GetString([Convert]::FromBase64String('__PS1__'))) -Encoding UTF8
+$vbs = @'
+' Kinotheque : relais invisible entre le navigateur et lanceur.ps1
+If WScript.Arguments.Count = 0 Then WScript.Quit
+a = WScript.Arguments(0)
+Set re = New RegExp
+re.Pattern = "^kinotheque://[A-Za-z0-9/_=\-]*$"
+re.IgnoreCase = True
+If Not re.Test(a) Then
+  MsgBox "Lien invalide.", 48, "Kinotheque"
+  WScript.Quit
+End If
+Set sh = CreateObject("WScript.Shell")
+ps = sh.ExpandEnvironmentStrings("%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe")
+f = sh.ExpandEnvironmentStrings("%LOCALAPPDATA%\Kinotheque\lanceur.ps1")
+sh.Run """" & ps & """ -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File """ & f & """ """ & a & """", 0, False
+'@
+Set-Content -LiteralPath (Join-Path $dir 'lanceur.vbs') -Value $vbs -Encoding ASCII
+foreach ($t in 'kinotesta','kinotestb') { Remove-Item -Path ('HKCU:\Software\Classes\' + $t) -Recurse -Force -ErrorAction SilentlyContinue }
+foreach ($t in 'test.vbs','test.log') { Remove-Item -LiteralPath (Join-Path $dir $t) -ErrorAction SilentlyContinue }
+Get-ChildItem -LiteralPath $dir -Filter 'racine-*.txt' -ErrorAction SilentlyContinue | Remove-Item -ErrorAction SilentlyContinue
+$k = 'HKCU:\Software\Classes\kinotheque'
+New-Item -Path ($k + '\shell\open\command') -Force | Out-Null
+Set-ItemProperty -Path $k -Name '(default)' -Value 'URL:Kinotheque'
+Set-ItemProperty -Path $k -Name 'URL Protocol' -Value ''
+$ws = Join-Path $env:SystemRoot 'System32\wscript.exe'
+Set-ItemProperty -Path ($k + '\shell\open\command') -Name '(default)' -Value ('"' + $ws + '" "' + (Join-Path $dir 'lanceur.vbs') + '" "%1"')
+[System.Windows.Forms.MessageBox]::Show(('Lanceur installé ✓' + [Environment]::NewLine + [Environment]::NewLine + 'Lecteur : ' + $mpc + [Environment]::NewLine + [Environment]::NewLine + 'Dans Kinothèque, le bouton ▶ Regarder ouvre maintenant les films dans MPC-BE.'), 'Kinothèque') | Out-Null
+`;
+  const b64u = s => btoa(unescape(encodeURIComponent(s)));
+  const text = install.replace('__PS1__', b64u(lanceur)).replace(/\r?\n/g, '\r\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([text], { type:'application/octet-stream' }));
+  a.download = 'Installer-lanceur-Kinotheque.cmd';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  toast('Double-clique sur « Installer-lanceur-Kinotheque.cmd » (une seule fois).', 'ok', 6000);
+}
+
+/** Au démarrage : rescan discret de chaque disque dont l'accès est déjà autorisé. */
+async function diskAutoScan(){
+  for(const o of disk.roots){ const h = await diskHandle(o.id, false); if(h) await diskScan(o.id, h, true); }
+}
+
 function openDetail(k){
   if(k && k.startsWith('game:')) return openGameDetail(k);
   const f = byKey(k); if(!f) return;
@@ -5209,6 +5628,7 @@ function openDetail(k){
           ${f.poster ? `<img class="d-poster editable" data-art="posterDetail" title="Changer la jaquette de la fiche" src="${img(detailCover(f),'w500')}" alt="">` : `<div class="d-poster editable" data-art="posterDetail" title="Choisir une jaquette"></div>`}
           <div class="d-links">
             <button class="btn" data-art="poster">🖼 Modifier les images</button>
+            ${watchHTML(f)}
             <button class="btn" data-plan-open="${esc(k)}">${planBtnLabel(f)}</button>
             ${f.trailer ? `<a class="btn primary" href="https://www.youtube.com/watch?v=${esc(f.trailer)}" target="_blank" rel="noopener">${ICON.play} Bande-annonce</a>` : ''}
             ${f.imdbId ? `<a class="btn" href="https://www.imdb.com/title/${esc(f.imdbId)}/" target="_blank" rel="noopener">${ICON.ext} IMDb</a>` : ''}
@@ -5260,6 +5680,7 @@ function openDetail(k){
   dlg.scrollTop = 0;
   dlg.querySelectorAll('[data-art]').forEach(b => b.addEventListener('click', () => openArt('film', k, b.dataset.art)));
   dlg.querySelector('[data-plan-open]').addEventListener('click', () => openPlanner(k));
+  bindWatch(k);
   dlg.querySelector('#dStatus').addEventListener('click', e => {
     const b = e.target.closest('button[data-st]'); if(!b) return;
     if(!userSetStatus(k, b.dataset.st)) return;
@@ -5772,7 +6193,7 @@ function openSettings(){
   $('#setKey').value = settings.key; $('#setLang').value = settings.lang; $('#setRawg').value = settings.rawgKey || '';
   $('#setSlide').innerHTML = SLIDE_OPTS.map(([v,l]) => `<option value="${v}"${v === slideSec() ? ' selected' : ''}>${l}</option>`).join('');
   $('#setSgdb').value = settings.sgdbKey || ''; $('#setSgdbProxy').value = settings.sgdbProxy || '';
-  renderSyncBox(); renderTeamEd(); markSkinCards();
+  renderSyncBox(); renderTeamEd(); markSkinCards(); renderDiskBox();
   openModal('mSettings'); setTimeout(() => $('#setKey').focus(), 50);
 }
 $('#setShow').addEventListener('click', e => { const i = $('#setKey'); i.type = i.type === 'password' ? 'text' : 'password'; e.target.textContent = i.type === 'password' ? 'Afficher' : 'Masquer'; });
@@ -7047,7 +7468,7 @@ self.addEventListener('fetch', e => {
 });`;
 const README_MD = `# Kinothèque
 
-**Version 2.17.1**
+**Version 2.18.3**
 
 **Ton suivi personnel de films, séries et jeux vidéo, dans l'esprit de Kodi (skin Arctic Fuse 3).**
 Une seule app, sur ton PC et ton téléphone, synchronisée entre les deux. Gratuite, sans pub, sans abonnement, et sans compte à créer chez quelqu'un d'autre : **tes données restent chez toi**.
@@ -7058,8 +7479,13 @@ Une seule app, sur ton PC et ton téléphone, synchronisée entre les deux. Grat
 
 ---
 
-## Nouveautés de la 2.17.1
+## Nouveautés de la 2.18.3
 
+- **Lanceur MPC-BE invisible** — un petit relais lance PowerShell sans aucune fenêtre : seul MPC-BE apparaît. À réinstaller une fois. Astuce : si Chrome était ouvert pendant l'installation, ferme-le complètement puis relance-le.
+- **Regarder** — le bouton vert prend toute la largeur, comme les autres boutons de la fiche. Chaque version du menu est désormais un vrai lien, transmis directement par le navigateur au lanceur MPC-BE.
+- **Disques de films, retouches** — sur les affiches, le badge « Disque » est remplacé par un simple symbole de disque en haut à droite. Dans la fiche, le bouton vert **Regarder** (avec le même symbole) ouvre un menu déroulant : les versions disponibles, puis « Associer un autre fichier ». Le lanceur MPC-BE est fiabilisé (appel direct de PowerShell, message en cas d'erreur, journal \`lanceur.log\`) : il faut le réinstaller une fois.
+- **Disques de films (PC)** — dans ⚙ Paramètres › Disques de films, ajoute le dossier racine de chacun de tes disques externes (Chrome ou Edge) : Kinothèque lit tous les sous-dossiers, reconnaît les films d'après le nom des fichiers (titre français ou original + année) et affiche un badge **Disque** sur leurs affiches. Dans la fiche, **▶ Regarder** ouvre le film dans MPC-BE ; s'il existe plusieurs versions (Remux, 4KLight…), tu choisis laquelle (définition, source, HDR, audio, langue, taille, disque). Un fichier non reconnu peut être associé à la main. Le résultat du scan reste sur ton PC (jamais synchronisé ni publié).
+- **Lanceur MPC-BE** — à installer une fois : bouton « ⬇ Lanceur MPC-BE », puis double-clic sur le fichier téléchargé (sans droits administrateur). Il retrouve tout seul le disque même si sa lettre change.
 - **Retrait de la photo de team** ajoutée en 2.17.0 : les teams gardent uniquement leur nom, leur type et leurs couleurs.
 - **Historique : regroupement des épisodes** — quand plusieurs épisodes d'une même série et d'une même saison sont vus le même jour, ils sont réunis en une seule entrée dépliable (repliée par défaut) au lieu d'empiler des lignes identiques. L'entête affiche la plage (ex. « Saison 3 · épisodes 1 à 8 ») et le nombre d'épisodes ; un clic déplie le détail de chaque épisode (toujours modifiable/supprimable), un autre clic replie. L'état plié/déplié est conservé.
 - **Garde-fou « Marquer comme vu » (séries)** — cliquer « Vu » sur une série multi-saisons demande désormais une confirmation indiquant le nombre d'épisodes restants qui seront cochés (ex. « Cela cochera les 8 épisodes qu'il te reste à voir, sur 10 au total »). Un appui accidentel ne peut plus cocher toute une série d'un coup. Pas de confirmation quand il ne reste qu'un seul épisode.
@@ -7464,6 +7890,10 @@ Les numéros suivent la convention **MAJEUR.MINEUR.CORRECTIF** : une nouveauté 
 
 | Version | Contenu |
 |---|---|
+| **2.18.3** | Lanceur MPC-BE sans fenêtre PowerShell visible |
+| **2.18.2** | Bouton « Regarder » pleine largeur, versions en liens directs vers le lanceur |
+| **2.18.1** | Symbole de disque discret sur les affiches, menu déroulant « Regarder », lanceur MPC-BE fiabilisé |
+| **2.18.0** | Disques de films : scan de disques externes, badge « Disque », ▶ Regarder dans MPC-BE avec choix de la version, lanceur à installer |
 | **2.17.1** | Retrait de la photo de team |
 | **2.17.0** | Photo de team (retirée en 2.17.1) |
 | **2.16.0** | Historique : épisodes d'une même série/saison vus le même jour regroupés en une entrée dépliable (plage « S3 · ép. 1 à 8 ») |
@@ -8195,9 +8625,12 @@ document.getElementById('skinPicker').addEventListener('click', e => {
 });
 migrateData();
 applySkin();
+if(fsSupported && disk.roots.length) diskAutoScan();
 const viaSyncLink = location.hash.startsWith('#sync=');
 render();
 initSync();
 if(!settings.key && !viaSyncLink && !syncOn()) setTimeout(openSettings, 400);
 })();
-</script></body></html>
+</script>
+</body>
+</html>
