@@ -522,6 +522,9 @@ footer .tmdb{font-weight:800;letter-spacing:.08em;background:linear-gradient(90d
 .te-mini{width:24px;height:24px;border-radius:6px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--txt);font-weight:700;cursor:pointer}
 .te-del{margin-left:auto}
 .team-b{display:inline-block;padding:1px 8px;border-radius:5px;background:var(--c);color:var(--tc);font-weight:700;font-size:.78rem;line-height:1.5;vertical-align:baseline}
+/* Texte centré sur la hauteur réelle des majuscules (la ligne de texte réserve de la place sous les lettres) */
+@supports (text-box:trim-both cap alphabetic){.team-b{text-box:trim-both cap alphabetic;padding:6px 8px}}
+@supports not (text-box:trim-both cap alphabetic){.team-b{padding:2px 8px 0}}
 .t-rel{display:block;margin-top:4px;font-size:.72rem;color:var(--dim2);word-break:break-all}
 .w-tech-q{display:flex;flex-wrap:wrap;gap:6px;margin:-4px 0 12px}
 .w-tech-chips{display:flex;flex-wrap:wrap;gap:6px}
@@ -1028,7 +1031,7 @@ https://www.imdb.com/title/tt0110912/"></textarea>
 <div class="modal" id="mSettings">
   <div class="dialog">
     <button class="icon-btn close" data-close=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
-    <div class="dlg-head"><h2>Paramètres</h2><span class="app-ver" title="Version de Kinothèque">Version 2.18.3</span></div>
+    <div class="dlg-head"><h2>Paramètres</h2><span class="app-ver" title="Version de Kinothèque">Version 2.18.4</span></div>
     <div class="dlg-body">
       <label class="lbl">Clé API TMDB (v3) ou jeton d'accès en lecture (v4)</label>
       <div class="row-flex">
@@ -7471,7 +7474,7 @@ self.addEventListener('fetch', e => {
 });`;
 const README_MD = `# Kinothèque
 
-**Version 2.18.3**
+**Version 2.18.4**
 
 **Ton suivi personnel de films, séries et jeux vidéo, dans l'esprit de Kodi (skin Arctic Fuse 3).**
 Une seule app, sur ton PC et ton téléphone, synchronisée entre les deux. Gratuite, sans pub, sans abonnement, et sans compte à créer chez quelqu'un d'autre : **tes données restent chez toi**.
@@ -7482,9 +7485,9 @@ Une seule app, sur ton PC et ton téléphone, synchronisée entre les deux. Grat
 
 ---
 
-## Nouveautés de la 2.18.3
+## Nouveautés de la 2.18.4
 
-- **Lanceur MPC-BE invisible** : ▶ Regarder ouvre directement MPC-BE, sans fenêtre PowerShell. Réinstalle le lanceur une fois (⚙ Paramètres › Disques de films › ⬇ Lanceur MPC-BE), puis ferme complètement Chrome et relance-le.
+- **Pastilles de l'historique** : le texte est maintenant centré en hauteur dans toutes les pastilles des détails techniques.
 
 Les fonctions sont décrites dans [Ce que fait l'application](#ce-que-fait-lapplication) ; le détail de chaque version est dans l'[Historique des versions](#historique-des-versions).
 
@@ -7872,6 +7875,7 @@ Les numéros suivent la convention **MAJEUR.MINEUR.CORRECTIF** : une nouveauté 
 
 | Version | Contenu |
 |---|---|
+| **2.18.4** | Texte des pastilles centré en hauteur dans les détails techniques |
 | **2.18.3** | Lanceur MPC-BE sans fenêtre PowerShell visible |
 | **2.18.2** | Bouton « Regarder » pleine largeur, versions en liens directs vers le lanceur |
 | **2.18.1** | Symbole de disque discret sur les affiches, menu déroulant « Regarder », lanceur MPC-BE fiabilisé |
