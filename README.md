@@ -1,6 +1,6 @@
 # Kinothèque
 
-**Version 2.18.4**
+**Version 2.18.5**
 
 **Ton suivi personnel de films, séries et jeux vidéo, dans l'esprit de Kodi (skin Arctic Fuse 3).**
 Une seule app, sur ton PC et ton téléphone, synchronisée entre les deux. Gratuite, sans pub, sans abonnement, et sans compte à créer chez quelqu'un d'autre : **tes données restent chez toi**.
@@ -11,9 +11,9 @@ Une seule app, sur ton PC et ton téléphone, synchronisée entre les deux. Grat
 
 ---
 
-## Nouveautés de la 2.18.4
+## Nouveautés de la 2.18.5
 
-- **Pastilles de l'historique** : le texte est maintenant centré en hauteur dans toutes les pastilles des détails techniques.
+- **Copier la clé TMDB** : un bouton **Copier** à côté de la clé, dans ⚙ Paramètres, pour la réutiliser dans une autre app.
 
 Les fonctions sont décrites dans [Ce que fait l'application](#ce-que-fait-lapplication) ; le détail de chaque version est dans l'[Historique des versions](#historique-des-versions).
 
@@ -401,6 +401,7 @@ Les numéros suivent la convention **MAJEUR.MINEUR.CORRECTIF** : une nouveauté 
 
 | Version | Contenu |
 |---|---|
+| **2.18.5** | Bouton « Copier » pour la clé TMDB |
 | **2.18.4** | Texte des pastilles centré en hauteur dans les détails techniques |
 | **2.18.3** | Lanceur MPC-BE sans fenêtre PowerShell visible |
 | **2.18.2** | Bouton « Regarder » pleine largeur, versions en liens directs vers le lanceur |
